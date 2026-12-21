@@ -15,6 +15,7 @@ import FinalCTA from './sections/final-cta'
 import InspectionServiceIntro from '@/components/inspection-service-intro'
 import InspectionPaths from '@/components/inspection-paths'
 import FindingsExplained from '@/components/findings-explained'
+import InspectionVideosSection from '@/components/inspection-videos-section'
 
 export default function HomePage() {
   return (
@@ -29,6 +30,7 @@ export default function HomePage() {
         <WhyChooseUs />
         <HowItWorks />
         <WhatWeFind />
+        <InspectionVideosSection />
         <FindingsExplained />
         <InspectionServiceIntro />
         <Testimonials />

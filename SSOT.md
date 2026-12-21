@@ -42,6 +42,15 @@ State in Vercel (key names listed through the Vercel project): `SECOND_OPINION_N
 
 No email address for the staff copy is stored in source. Regular admin recipients are the `ADMIN_EMAILS` list in `lib/notifications.ts` (pre-existing).
 
+## Inspection videos (branch `claude/psi-video-pages`, not released)
+
+| Fact | How it was checked | When |
+| --- | --- | --- |
+| Three silent 15-second clips in `public/videos/` (`root-intrusion-sewer-camera`, `roots-growing-into-sewer-line`, `sewer-line-before-after-hydro-jetting`), each with a poster image. Source: Google Drive `PSI/Inspection Issues/Root Intrusions/Finished Marketing Videos` (made 2026-11-16). Container metadata removed; files unchanged otherwise | `ffprobe`; frames of the camera footage at four per second and at every scene change were looked at: the only overlay is the camera tilt reading and an icon; no address, name, date or job number | 2026-12-21 |
+| Owner instruction 2026-12-21: use any clips that are not from commercial jobs and show no client data. These clips were made 2026-11-16; every commercial job video in Drive is dated 2026-12-10 or later. INFERRED, not proven, that the source job was residential | Drive file dates | 2026-12-21 |
+| Watch pages `/videos/<slug>` (one video each, `VideoObject` structured data, written description because the clips are silent), index `/videos`, home page section after "What we find", sitemap entries with video details | Code on the branch | 2026-12-21 |
+| Site version `1.1.0` in `package.json`; `GET /api/version` returns the version and short commit. Before this branch the site had no version number | Code on the branch | 2026-12-21 |
+
 ## Search-visibility release
 
 Requirements, ledger, evidence and handoff: `docs/seo/`. Baseline: `docs/seo/baseline-2026-12-17.json` (33 pages, robots.txt, llms.txt, sitemap), captured from production after PR #36.
@@ -73,6 +82,7 @@ Requirements, ledger, evidence and handoff: `docs/seo/`. Baseline: `docs/seo/bas
 
 ## Changelog (US Eastern, Indianapolis)
 
+- 2026-12-21 12:28 AM EST: Added the inspection videos on branch `claude/psi-video-pages` (owner instruction: add video to make the site stronger than Sewer Scope's in Google and Bing; clips chosen by the assistant under the owner's rule of no commercial jobs and no client data). Added the site version `1.1.0` and `/api/version`. Not released.
 - 2026-12-21 12:05 AM EST: PR #44 released (owner merge): `main` `b1eb467`, production `dpl_Hriy8f4LqYem653tyZFDTe551ATn`; live site read back with the new availability line. Owner instruction: images for the profile posts come from the website or the Google Business Profile, not Drive job photos; packets P-3 and P-4 corrected in place.
 - 2026-12-20 11:35 PM EST: Owner stated the hours (24/7 by phone and online booking; scheduled slots unchanged; other times arranged by phone). Site availability line and business structured data changed on a branch for a pull request; packet P-5 and the listings record updated. Corrected the `main` and live-deployment rows to `e8ad146` and `dpl_5evC4UW2peLLx5uL2a8iMrLaZiKv` (the PR #43 merge built a new production deployment).
 - 2026-12-20 11:15 PM EST: The owner merged PR #41 (`main` at `4e08e08`) and approved packets P-1 and P-2. Both were applied on the Google Business Profile through the owner's signed-in browser: Google accepted both (read back on a fresh load at 11:16 PM EST). Live deployment row corrected to the PR #41 build. Corrected the Search Console instruction to a URL-prefix property (Codex review finding on PR #41).

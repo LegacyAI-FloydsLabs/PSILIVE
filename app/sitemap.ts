@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db'
 import { withDatabaseFallback } from '@/lib/prisma-timeout'
 import { SERVICE_AREA_LINKS, SITE_URL } from '@/lib/service-areas'
 import { getAllPosts } from '@/lib/blog'
+import { INSPECTION_VIDEOS, absoluteUrl, videoPagePath } from '@/lib/videos'
 
 // Refresh hourly so areas/posts added later surface without a redeploy.
 export const revalidate = 3600
@@ -26,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { path: '/inspection-and-service', changeFrequency: 'monthly' as const, priority: 0.8 },
       { path: '/faq', changeFrequency: 'monthly' as const, priority: 0.7 },
       { path: '/resources', changeFrequency: 'weekly' as const, priority: 0.7 },
+      { path: '/videos', changeFrequency: 'monthly' as const, priority: 0.7 },
       { path: '/support', changeFrequency: 'yearly' as const, priority: 0.4 },
       { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.3 },
     ] as const
@@ -62,5 +64,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     resourceRoutes = []
   }
 
-  return [...staticRoutes, ...areaRoutes, ...resourceRoutes]
+  // One watch page per inspection video, with the video's details for Google and Bing.
+  const videoRoutes: MetadataRoute.Sitemap = INSPECTION_VIDEOS.map((video) => ({
+    url: absoluteUrl(videoPagePath(video)),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    videos: [
+      {
+        title: video.title,
+        thumbnail_loc: absoluteUrl(video.poster),
+        description: video.description,
+        content_loc: absoluteUrl(video.file),
+        duration: 15,
+        publication_date: video.uploadDate,
+        family_friendly: 'yes',
+      },
+    ],
+  }))
+
+  return [...staticRoutes, ...areaRoutes, ...resourceRoutes, ...videoRoutes]
 }
