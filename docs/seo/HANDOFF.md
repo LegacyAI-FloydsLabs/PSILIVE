@@ -29,23 +29,23 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 `EVIDENCE.md`; `baseline-2026-12-17.json`; PRs #33, #35, #36.
 
 ## Remaining work
-- R4: set the two ownership variables once the codes exist. (IndexNow submission sent 2026-12-17.)
-- R11: set `SECOND_OPINION_NOTIFY_EMAIL` in Vercel to the two staff Gmail addresses (comma-separated) and confirm one real delivery to each.
-- R5 Bing Places, R6 Reddit, R7 listing corrections.
-- Next.js 16.5.2 upgrade and triage of the critical and high `npm audit` findings, in its own pull request.
+- R4: `GOOGLE_SITE_VERIFICATION` only, once a Search Console code exists. (IndexNow sent 2026-12-17; Bing tag live and Bing Webmaster Tools verified 2026-12-20.)
+- R11: confirm one real delivery of the staff copy to each of the two addresses (variable set in Vercel 2026-12-17).
+- R5: confirm the Bing Places listing shows as Published (imported and verified 2026-12-20; Bing gives 7 to 12 days). R6 Reddit, R7 listing corrections.
+- Three high `npm audit` findings remain (prisma, `@prisma/config`, `effect`); the only offered fix is a breaking downgrade. (Next.js 16.5.2 released in PR #39.)
 
 ## Blockers
-- EXTERNAL_AUTHORITY: owner sets the three variables in Vercel (R4, R11).
-- EXTERNAL_AUTHORITY: owner sign-ins for Bing Places, Bing Webmaster Tools, listings, Reddit (R5 to R7).
+- EXTERNAL_AUTHORITY: a Search Console verification code for `GOOGLE_SITE_VERIFICATION` (R4).
+- EXTERNAL_AUTHORITY: owner sign-ins for the other listings and Reddit (R6, R7).
 
 ## Next action
-Assistant: Next.js 16.5.2 upgrade and audit triage in its own pull request (in progress 2026-12-17). Owner: supply the two staff Gmail addresses for `SECOND_OPINION_NOTIFY_EMAIL` and the two ownership codes.
+Assistant: check Bing Places for Published status and Bing Webmaster Tools for sitemap processing and index coverage after 2026-12-27. Owner: say whether a labelled test second-opinion request may be sent on the live site to confirm R11 delivery.
 
 ## What could not be verified
 - Why AI assistants recommend the site (no referral or citation data reachable).
-- Whether Bing indexes the site.
+- Whether Bing indexes the site (Bing Webmaster Tools is now verified; data takes days to appear).
 - Google Business Profile, Apple Maps and Indiana Secretary of State records.
-- Delivery of the staff copy from Vercel to the real address (variable not set).
+- Delivery of the staff copy from Vercel to the two real addresses (variable set; no live request sent).
 - The Codex security review result for PR #33 (never reported), and for the final commits of PRs #35 and #36.
 - Each pictured person's permission (owner's responsibility; the owner merged PR #36).
 - Fleet room briefing on `inference` (not reachable from this cloud container).
