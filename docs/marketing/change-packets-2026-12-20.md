@@ -6,8 +6,8 @@ Google rules relied on are from the packages' `shared/GOOGLE-FACTS.md` (each che
 
 | Packet | Finding | Surface | State |
 | --- | --- | --- | --- |
-| P-1 | F-1 | Google Business Profile, description | Draft complete, waiting for approval |
-| P-2 | F-6 | Google Business Profile, website link | Draft complete, waiting for approval |
+| P-1 | F-1 | Google Business Profile, description | Applied 2026-12-20; Google accepted it (read back) |
+| P-2 | F-6 | Google Business Profile, website link | Applied 2026-12-20; Google accepted it (read back) |
 | P-3 | F-10 | Google Business Profile, post (home buyers) | Draft complete, waiting for approval and one photo |
 | P-4 | F-10 | Google Business Profile, post (second opinion) | Draft complete, waiting for approval and one photo |
 | P-5 | F-2 | Hours on the profile and the site | Blocked: MISSING_FACT |
@@ -26,13 +26,13 @@ field_changes:
    before: Precision Sewer Inspection provides professional sewer camera inspections and sewer scope inspections for homeowners, home buyers, and real estate professionals throughout Indianapolis and surrounding counties. Our sewer line inspections help identify root intrusion, cracked or collapsed pipes, blockages, and other hidden sewer problems before they become costly repairs. Because we specialize strictly in sewer inspections and do not perform repairs, our inspections are unbiased and focused on clearly explaining the true condition of the sewer line. Many inspections confirm sewer systems are functioning properly, giving buyers and homeowners confidence in the condition of their sewer line. We proudly serve Marion, Hamilton, Hendricks, Johnso
    after: Precision Sewer Inspections provides sewer camera inspections (sewer scopes) for home buyers, sellers, homeowners, real estate agents, property managers and contractors in Indianapolis and Central Indiana. A standard sewer scope with cleanout access is $159 and includes HD video, written findings in plain language, delivery within one business day and a phone consultation. We record what is visible in the accessible line and explain the limits of every inspection. PSI does not perform repairs. Optional cleaning and repair are quoted separately through our sister company, Indiana Drain Company, only if you ask. InterNACHI member, fully insured. Serving Marion, Hamilton, Hendricks, Johnson, Hancock, Boone, Morgan and Shelby counties.
 evidence: audit F-1. The before text was read from the profile on 2026-12-20 and is 750 characters, ending mid-word; the after text is 741.
-approval: pending
-write_status: not-attempted
-read_back_verified: no
+approval: owner, 2026-12-20 (exact text approved in the session)
+write_status: applied 2026-12-20 11:08 PM EST through the signed-in browser on Mac-mini.local
+read_back_verified: yes. Google first showed the edit as pending review, then showed the new text as the description (11:10 PM EST)
 measure_to_watch: profile interactions per month (baseline: 4 to 13, July to December 2026)
 look_again_on: 28 days after applying
 rollback: restore the before text
-state: Draft complete
+state: Verified
 ```
 
 Pre-flight: name spelled with the final S; no phone, link or offer in the text; every fact is on the live site (price and inclusions on `/pricing`, sister company on `/inspection-and-service`, InterNACHI and insurance on the home page); nothing from another brand except the published PSI/IDC relationship; the eight counties are the profile's own service area. This states facts for Google's Ask feature (price, what is included, delivery time, who does repairs). It does not control what that feature says.
@@ -49,13 +49,13 @@ field_changes:
    before: https://www.precisionsewerinspections.com/
    after: https://precisionsewerinspections.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp-profile
 evidence: audit F-6. The www address answers with a 308 redirect; visits from the profile arrive in Analytics as plain google / organic.
-approval: pending
-write_status: not-attempted
-read_back_verified: no
+approval: owner, 2026-12-20 (exact address approved in the session)
+write_status: applied 2026-12-20 11:10 PM EST through the signed-in browser on Mac-mini.local
+read_back_verified: yes. Google first showed the edit as pending review; a fresh load of the profile at 11:16 PM EST showed the new address alone in the website field
 measure_to_watch: Analytics sessions with campaign gbp-profile (baseline: not measurable today)
 look_again_on: 28 days after applying
 rollback: restore the before address
-state: Draft complete
+state: Verified
 ```
 
 Pre-flight: the after address returns 200 on the canonical host; the page's canonical tag still points to the bare home page, so the tag adds no duplicate page. The profile's "Appointments" link shows `precisionsewerinspections.com`; its full address was not read, so it is not changed in this packet.
@@ -170,5 +170,5 @@ state: Draft complete
 deliverable: docs/marketing/change-packets-2026-12-20.md
 evidence: before values PROBED 2026-12-20 (profile, signed in; live site); P-7 before read 2026-12-16; Bing text INFERRED
 blocker: P-5 MISSING_FACT (hours); P-7 MISSING_ACCESS (Nextdoor sign-in); P-3 and P-4 need one real photo each
-next: the owner approves or edits P-1 and P-2, states the hours, supplies two photos
+next: re-sync Bing Places; the owner states the hours and supplies two photos
 ```
