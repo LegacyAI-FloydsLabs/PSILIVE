@@ -61,6 +61,8 @@ Exact before and after (titles end in " | Precision Sewer Inspections"; lengths 
 | 5 guides | title tag only (new optional `seoTitle` front matter; the H1, Article headline and `llms.txt` keep the full title) | Buying a Home? Why You Need a Sewer Inspection Before Closing (91) · Why Sewer Inspections Matter: Protecting Your Home Investment (91) · 5 Common Sewer Problems in Central Indiana Homes (78) · What to Expect During a Sewer Scope Inspection (76) · Sewer Line Maintenance: 7 Tips Every Homeowner Should Know (88) | Sewer Scope Before Buying a House (63) · Why Sewer Inspections Matter (58) · Sewer Problems in Central Indiana (63) · What to Expect at a Sewer Scope (61) · Sewer Line Maintenance Tips (57) |
 | `why-sewer-inspections-matter` | body link | `https://www.precisionsewerinspections.com` (one extra redirect) | `https://precisionsewerinspections.com` |
 | `llms.txt` | Core pages | no `/realtors` line | "Realtors and Home Buyers" line in the page's own words (HD video, written report within one business day) |
+| `home-buying-sewer-inspection` | body, repair costs | Unsourced "Central Indiana" ranges (root removal $300-$600, spot repair $1,500-$4,000, lining $4,000-$15,000, replacement $8,000-$25,000+); "$159 ... less than 1% of even the cheapest repair option" (false: $159 is about half of $300); "save you tens of thousands of dollars" | HomeGuide's national figures, linked (snaking $200-$500; repairs $150-$3,800; lining $90-$250 per foot; 40-foot replacement $2,000-$10,000, $50-$250 per foot; read 2026-12-21); "$159 ... less than the cheapest clearing job on the list and a small fraction of a lining or replacement job"; "save you thousands of dollars" |
+| `why-sewer-inspections-matter` | body | "property damage costing $10,000 to $25,000 or more in repairs" (unsourced) | "property damage and repairs that cost thousands of dollars" |
 
 Open Graph and Twitter values follow the same text (`lib/page-metadata.ts`). Each page's `WebPage` JSON-LD name follows its title.
 
@@ -80,7 +82,7 @@ Pre-flight: no new fact, price, review, area or address. No new link to Indiana 
 
 1. `/inspection-and-service` names the brand twice ("PSI Inspections and Indiana Drain Company Services | Precision Sewer Inspections", 80 characters), and the business JSON-LD reuses that name. This is the page that discloses the PSI and IDC relationship, so its wording was left to you.
 2. The home H1 "Clear answers. A clearer way forward." names no service or place, and `/inspection-and-service` uses the same H1. May the home H1 name the service, for example "Sewer Scope Inspections in Central Indiana"?
-3. `content/blog/home-buying-sewer-inspection.md` quotes repair price ranges for root removal, spot repair, lining and replacement. These are not PSI's published prices. Please confirm the source, or allow them to be removed.
+3. Answered in this packet: the buyer guide's repair ranges had no source and one comparison was false, so they now quote HomeGuide's linked national figures (table above). If PSI has its own local repair figures it wants to use, say so.
 
 ```
 specialist: search-content-and-pages

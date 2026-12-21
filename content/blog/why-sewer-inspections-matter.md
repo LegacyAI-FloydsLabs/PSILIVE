@@ -12,7 +12,7 @@ readTime: "6 min read"
 
 When most people think about home maintenance, they think about roofs, HVAC systems, and appliances. But there's a critical piece of infrastructure running beneath your property that rarely gets attention until something goes catastrophically wrong: your sewer line.
 
-Your main sewer line connects your home to the city sewer system. It carries every drop of wastewater from your sinks, toilets, showers, and washing machine. When it fails, the consequences range from inconvenient backups to devastating property damage costing $10,000 to $25,000 or more in repairs.
+Your main sewer line connects your home to the city sewer system. It carries every drop of wastewater from your sinks, toilets, showers, and washing machine. When it fails, the consequences range from inconvenient backups to property damage and repairs that cost thousands of dollars.
 
 ## The Cost of Ignoring Your Sewer Line
 
