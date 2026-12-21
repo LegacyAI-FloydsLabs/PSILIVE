@@ -283,7 +283,7 @@ const DEFAULT_DICTIONARY: LocaleDictionary = {
     'Service Area': 'Zona de Servicio',
     'Why Choose Us?': '¿Por Qué Elegirnos?',
     'HD Video & Written Report': 'Video en HD e Informe Escrito',
-    'Available 7 Days a Week': 'Disponible los 7 Días de la Semana',
+    'Call or Book Online 24/7': 'Llame o Reserve en Línea 24/7',
     // Toolbar
     Accessibility: 'Accesibilidad',
     'Accessibility & language options': 'Opciones de accesibilidad e idioma',
