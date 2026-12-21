@@ -14,7 +14,7 @@ R3 | Changed build vs live (container, no database) | 19 pages identical; 13 cit
 R3 | `node scripts/check-secrets.mjs --staged origin/main` | "PASS: 15 changed file snapshot(s) scanned", tree `b069b7e692e2536a7d38bd6e49c415b8385d2065` | PASS
 R4 | Local server with both env vars set | `google-site-verification` and `msvalidate.01` tags render; unset, 0 tags | PASS (local)
 R4 | Production release | PR #33 merged by `CaptainPhantasy` 2026-12-16 2:40 PM as `9be8dd25eccb1ea758ef31dadd1b197285cb2d0c`; deployment `dpl_JCoTh3U7zXYKrFu4Jgkx7Zj7tCck` READY, production, Git source `LegacyAI-FloydsLabs/PSILIVE` `main` | PASS
-R5 | Bing Places | no listing found; needs owner sign-in | OPEN
+R5 | Bing Places (2026-12-20, owner's signed-in browser) | listing "Precision Sewer Inspections" imported from the Google Business Profile; Bing page states "Your verification is done, and now we're publishing your listing", status Pending publish, ETA 7 to 12 days | OPEN until published
 R6 | Reddit | no PSI mention found; needs owner account | OPEN
 R7 | Listing research | 5 listings found, 4 with conflicts (LEDGER section 5) | OPEN
 R8 | This file and LEDGER.md | present | PASS
@@ -36,7 +36,7 @@ R3 | `seo-snapshot.mjs capture https://precisionsewerinspections.com` then `comp
 R4 | Live HTML of the home page | `data-dpl-id="dpl_JCoTh3U7zXYKrFu4Jgkx7Zj7tCck"` | PASS
 R4 | `curl` of the IndexNow key file on the live domain; `seo-snapshot.mjs bots` on production | 200; 15 of 15 ok | PASS
 R4 | Vercel runtime errors, 30 minutes after release | one group, the `pg` SSL-mode warning first seen 2026-10-25; nothing new | PASS
-R4 | Ownership tags on the live home page | 0 rendered; `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` are not set in Vercel | OPEN until owner sets them
+R4 | Ownership tags on the live home page (2026-12-20) | `msvalidate.01` renders after `BING_SITE_VERIFICATION` was set and production redeployed (`dpl_7GSNG1uCsSWrsB3emf2tm466TnSo`); Bing Webmaster Tools accepted it ("Site addition successful") and `sitemap.xml` shows Submitted, Processing; compare against the baseline PASS, 0 regressions. `GOOGLE_SITE_VERIFICATION` is not set | Bing PASS; Google tag OPEN
 R4 | IndexNow submission | not sent: outside service, host not reachable from the cloud environment | OPEN
 R11 | Vercel environment variable names for the project | `SECOND_OPINION_NOTIFY_EMAIL` not present among 66 keys | OPEN until owner sets it
 R3 | Codex review on PR #33 | code review completed, no findings; security review still "running" at merge, never reported | NOT VERIFIED

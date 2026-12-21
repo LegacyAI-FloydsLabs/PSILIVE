@@ -66,8 +66,8 @@ Neither change touches a page, tag, heading, link, JSON-LD block or crawler file
 | O1 | Done 2026-12-16: PR #33 merged by the owner and released | | EVIDENCE R4 |
 | O1b | Decide whether to send the IndexNow submission (`node scripts/indexnow-submit.mjs`) | It posts the site's URLs to an outside service; `api.indexnow.org` is not reachable from the cloud environment | Key file is live (200) |
 | O1a | Add `SECOND_OPINION_NOTIFY_EMAIL` in Vercel (Project `precision_sewer_inspection_website`, Settings, Environment Variables; Production and Preview) with the staff addresses separated by a comma, and redeploy | The addresses are the owner's to choose and must not be in source | `SSOT.md`, section Configuration |
-| O2 | Bing Places listing (Bing Maps) | Needs your Microsoft sign-in and Bing's ownership check | Section 5 |
-| O3 | Bing Webmaster Tools | Same account; import from Search Console verifies in one step | Section 5 |
+| O2 | Bing Places listing (Bing Maps) | Done 2026-12-20: imported from the Google Business Profile, verified, publishing (7 to 12 days) | Section 5 |
+| O3 | Bing Webmaster Tools | Done 2026-12-20: site verified by meta tag, sitemap submitted | Section 5 |
 | O4 | Fix the listings that contradict the site | Each needs the listing owner's login | Section 5 |
 | O5 | Reddit | Posting needs a real, disclosed owner account; fake customer posts would break Reddit's rules and FTC endorsement rules | Thread list and reply rules in section 5 |
 | O6 | Confirm profile URLs to add to `sameAs` (Google Business Profile, Yelp, Nextdoor) | Only you can confirm which profiles you control | One-line code change once confirmed |

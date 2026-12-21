@@ -14,9 +14,9 @@ Single source of truth for this repository. Every fact carries how and when it w
 | Fact | How it was checked | When |
 | --- | --- | --- |
 | `LegacyAI-FloydsLabs/PSILIVE` is the production repository for precisionsewerinspections.com. It was transferred from `CaptainPhantasy/precision-sewer-inspection` | Owner statement; `gh api repos/LegacyAI-FloydsLabs/PSILIVE` returned that full name, default branch `main`, not archived | 2026-12-16 |
-| `main` was `4ce731a` (PR #36, team photos) when this row was last checked. Before it: `90578c6` (PR #35), `4825716` (PR #34), `9be8dd2` (PR #33) | `gh api repos/LegacyAI-FloydsLabs/PSILIVE/commits/main` | 2026-12-17 |
+| `main` is `70028db` (PR #39, Next.js 16.5.2). Before it: `54964b2` (PR #38), `8203244` (PR #37), `4ce731a` (PR #36), `90578c6` (PR #35), `4825716` (PR #34), `9be8dd2` (PR #33) | `git fetch origin main`; Vercel deployment metadata | 2026-12-20 |
 | Vercel project `precision_sewer_inspection_website` (`prj_HvUzcLi3bDmonZy06CxMPpXBqycB`), team `legacy-floydslabs`, Node 24.x, serves the site | Vercel project lookup | 2026-12-16 |
-| Live production deployment: `dpl_F1XZi65CT1ghahVUeVfjBKSg2sq2`, built from `4ce731a`. Rollback target before it: `dpl_3Vf7frGVQhBt6fik88f9Ttkekm9q` (`90578c6`) | Vercel commit status on `4ce731a` (success, that deployment); live HTML carries that deployment id | 2026-12-17 |
+| Live production deployment: `dpl_7GSNG1uCsSWrsB3emf2tm466TnSo`, a redeploy of `70028db` made on 2026-12-20 so the Bing ownership tag renders. Rollback target before it: `dpl_F5MxwHsgpfRdfd3MtMJxArymovtk` (same commit, no Bing tag), then `dpl_448dAGKXkT52MzdMvPDYJ1pdjzsi` (`8203244`) | Vercel deployment lookup: READY, target production, aliases include the three domains; live home page carries the `msvalidate.01` tag; `seo-snapshot.mjs compare` against `docs/seo/baseline-2026-12-17.json` PASS, 0 regressions | 2026-12-20 |
 | Domains: `precisionsewerinspections.com` (canonical). `www.` and the singular `precisionsewerinspection.com` redirect to it with a 308 in Vercel's domain settings. `nextjsspace-peach.vercel.app` and the two `precisionsewerinspectionwebsite-…-legacy-floydslabs.vercel.app` production aliases are redirected with a 308 by `proxy.ts` (API routes excluded) | Vercel project domain list; Vercel fetch of `nextjsspace-peach.vercel.app/services` returned 308 to the canonical URL | 2026-12-17 |
 | `CaptainPhantasy/PSILIVE` is a different, archived repository (older Next.js 14 content). It is not deployed. Its branch `legacyai/eager-cerf-pwiews` holds the original `docs/seo-2026-12/` release kit | Owner statement; read-only clone at `797abf3` | 2026-12-16 |
 
@@ -38,7 +38,7 @@ Next.js 16.4.3 (App Router, webpack build), React 19, Prisma 7 with PostgreSQL, 
 | `GOOGLE_SITE_VERIFICATION` | Renders the Search Console ownership tag | No tag |
 | `BING_SITE_VERIFICATION` | Renders the Bing Webmaster Tools ownership tag | No tag |
 
-None of these three variables was set in Vercel when checked on 2026-12-16 (key names listed through the Vercel project, values not read), so the staff copy and both ownership tags are inactive until the owner adds them.
+State in Vercel (key names listed through the Vercel project): `SECOND_OPINION_NOTIFY_EMAIL` set on 2026-12-17 (Production, two staff addresses, value not stored here); `BING_SITE_VERIFICATION` set on 2026-12-20 (Production) with the code Bing Webmaster Tools issued; `GOOGLE_SITE_VERIFICATION` not set, so no Google tag renders.
 
 No email address for the staff copy is stored in source. Regular admin recipients are the `ADMIN_EMAILS` list in `lib/notifications.ts` (pre-existing).
 
@@ -70,6 +70,7 @@ Requirements, ledger, evidence and handoff: `docs/seo/`. Baseline: `docs/seo/bas
 
 ## Changelog (US Eastern, Indianapolis)
 
+- 2026-12-20 9:25 PM EST: Bing set-up completed through the owner's signed-in browser. Bing Webmaster Tools: `https://precisionsewerinspections.com/` added and verified by the `msvalidate.01` tag (`BING_SITE_VERIFICATION` set in Vercel, production redeployed as `dpl_7GSNG1uCsSWrsB3emf2tm466TnSo`), `sitemap.xml` submitted. Bing Places: listing imported from the Google Business Profile, Bing reports verification done and publishing in 7 to 12 days. Recorded `main` at `70028db` and the releases of PR #38 and PR #39.
 - 2026-12-17 9:25 AM EST: `SECOND_OPINION_NOTIFY_EMAIL` now accepts several comma-separated addresses, one private message each, with Reply-To set to the customer (owner instruction: copies to two staff Gmail addresses that the customer does not see unless staff reply from them). IndexNow submission sent: 33 URLs, response 202.
 - 2026-12-17 8:45 AM EST: Recorded the releases of PR #35 and PR #36: `main` at `4ce731a`, production deployment `dpl_F1XZi65CT1ghahVUeVfjBKSg2sq2`, new rollback target, corrected domain row (duplicate hosts now redirect), release table, owner decisions on people and partners, baseline replaced by `baseline-2026-12-17.json`.
 - 2026-12-16 3:05 PM EST: Recorded the release of PR #33: `main` at `9be8dd2`, production deployment `dpl_JCoTh3U7zXYKrFu4Jgkx7Zj7tCck`, new rollback target, the three variables unset in Vercel, audit findings and the unreported Codex security review.
