@@ -141,6 +141,6 @@ Rules for those replies: post from a named owner account; first line says "I own
 - One pricing guide built only from the published price table, then others once the owner supplies field facts.
 - `noindex` on the admin and technician login pages.
 
-## 8. Google Search pack (PR #42, released 2026-12-21)
+## 8. Google Search pack, released 2026-12-21 (PR #42)
 
-Branch `claude/search-pack-2026-12-21`, merged by the owner on 2026-12-21 at 12:44 AM EST. Its site changes are packet P-8 in `docs/marketing/change-packets-2026-12-21.md`, which holds the exact before and after, the checks and the owner questions. It had been planned for no earlier than 2027-01-13 under the four-week title hold in section 6 item 3 (and packet P-6); the owner released it earlier. Look again 28 days after release, on 2027-01-18.
+Its site changes are packet P-8 in `docs/marketing/change-packets-2026-12-21.md`, which holds the exact before and after, the checks and the owner questions. It was written to follow the four-week title hold in section 6 item 3 (not before 2027-01-13), and the owner merged it on 2026-12-21, so the hold was not kept for these fifteen titles. The home and city titles (packet P-6) are still held. Look again 2027-01-18.

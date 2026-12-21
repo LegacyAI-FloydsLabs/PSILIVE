@@ -28,6 +28,7 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 
 - 2026-12-20: The owner merged PR #40 (Bing records) and PR #41 (marketing records), and approved packets P-1 and P-2.
 - 2026-12-20: The marketing packages are applied as records and drafts in `docs/marketing/`; their agent prompts are not installed in this repository. Title changes (packet P-6) are held until 2027-01-13 under LEDGER section 6 item 3.
+- 2026-12-21: Packet P-8 (PR #42) was merged by the owner ahead of that hold date and is live. Assistant recommendation, open to the owner: keep it released. The hold protected measurement only, the release also corrected unsourced repair-cost figures, and a revert would change the titles a second time. P-6 (home and city titles) stays held.
 
 ## Facts (provenance)
 `SSOT.md` at the repository root and LEDGER section 1.
@@ -47,7 +48,6 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 - EXTERNAL_AUTHORITY: owner sign-ins for the other listings and Reddit (R6, R7).
 
 - EXTERNAL_AUTHORITY: connect Search Console (audit F-7).
-- PR #42 (packet P-8, titles and descriptions) was prepared to be held until 2027-01-13; the owner merged it on 2026-12-21 at 12:44 AM EST, and it is live (`dpl_3Gdofo7YiHQKL1iRQjdZtaH5jpr2`). Look again 28 days after that release, on 2027-01-18 (LEDGER section 8).
 
 ## Next action
 Owner: approve the two posts with the chosen website images (P-3, P-4), connect Search Console. Assistant: re-sync Bing Places; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.
