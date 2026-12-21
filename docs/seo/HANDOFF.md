@@ -34,7 +34,7 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 `SSOT.md` at the repository root and LEDGER section 1.
 
 ## Evidence pointers
-`EVIDENCE.md`; `baseline-2026-12-17.json`; PRs #33, #35, #36, #38, #39, #40; `docs/marketing/` (audit, packets, change log).
+`EVIDENCE.md`; `baseline-2026-12-21.json`; PRs #33, #35, #36, #38, #39, #40, #46; `docs/marketing/` (audit, packets, change log).
 
 ## Remaining work
 - R4: `GOOGLE_SITE_VERIFICATION` only, once a Search Console code exists. (IndexNow sent 2026-12-17; Bing tag live and Bing Webmaster Tools verified 2026-12-20.)
