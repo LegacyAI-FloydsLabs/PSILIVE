@@ -18,7 +18,7 @@ Filled 2026-12-20 from the agnostic package's `shared/BUSINESS-PROFILE.md`. Sour
 - Is the street address shown to the public? No. Service-area business; the profile reads "No location; deliveries and home services only". The site and its structured data show the locality only.
 - Phone customers should call: (317) 620-3858. The same number is published on indianadraincompany.com, so a call cannot be attributed to one brand by number alone.
 - Other ways customers make contact: online booking with payment at `/contact`; booking@precisionsewerinspections.com; the second-opinion form at `/video-review`.
-- Hours: UNKNOWN as a fact the owner has stated. The Google Business Profile shows "Open 24 hours" every day; the site says "Available 7 Days a Week" and states no hours.
+- Hours: open 24 hours, seven days (owner, 2026-12-20). Calls are answered and returned at any hour and the website takes bookings at any hour. Scheduled appointments use the set time slots in the booking form; emergency or other arrangements are made by phone at any time. The Google Business Profile shows "Open 24 hours" every day.
 
 ## People and approval
 

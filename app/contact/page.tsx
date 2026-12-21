@@ -133,7 +133,7 @@ export default function ContactPage() {
                   <div className="mt-6 pt-6 border-t border-primary-700">
                     <div className="flex items-center gap-2">
                       <Clock className="w-5 h-5 shrink-0 text-accent-400" />
-                      <span className="text-accent-400 font-semibold"><T>Available 7 Days a Week</T></span>
+                      <span className="text-accent-400 font-semibold"><T>Call or Book Online 24/7</T></span>
                     </div>
                   </div>
                 </div>

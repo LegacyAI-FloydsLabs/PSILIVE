@@ -15,6 +15,8 @@ Marketing packages (2026-12-20): use the new marketing folders in Google Drive; 
 Push branches and open pull requests to `main`. No permission to merge, to change `main` directly, or to change Vercel settings. The owner merges. The owner's signed-in browser on the Mac mini may be used for set-up the owner asks for. Nothing goes onto the Google Business Profile or a listing without the owner's approval of the exact change (the packages' rule).
 
 ## Decisions (dated)
+- 2026-12-20: hours are 24/7. Calls are answered and returned at any hour and the website takes bookings at any hour; scheduled appointments keep the set slots; emergency or other arrangements are made by phone at any time (owner). Site line becomes "Call or Book Online 24/7" and the business structured data gains opening hours, in a pull request the owner releases by merging.
+- 2026-12-20: job photos for the profile posts come from the job folders in Google Drive (owner).
 - 2026-12-16: Only additive changes; business schema, robots.txt, llms.txt, titles and copy untouched.
 - 2026-12-16: No new articles and no `sameAs` additions without owner-confirmed facts.
 - 2026-12-16: The staff copy is one extra message that reuses the existing admin notification body. An unset or invalid variable never fails the customer's request.
@@ -44,12 +46,11 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 - EXTERNAL_AUTHORITY: a Search Console verification code for `GOOGLE_SITE_VERIFICATION` (R4).
 - EXTERNAL_AUTHORITY: owner sign-ins for the other listings and Reddit (R6, R7).
 
-- MISSING_FACT: the business's real hours (packet P-5).
 - EXTERNAL_AUTHORITY: connect Search Console (audit F-7).
 - HOLD: draft PR from `claude/search-pack-2026-12-21` (packet P-8, titles and descriptions) is not to be merged before 2027-01-13, the end of the four-week title hold (LEDGER section 6 item 3, packet P-6).
 
 ## Next action
-Owner: state the hours, supply two job photos for the posts, connect Search Console. Assistant: re-sync Bing Places; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.
+Owner: merge the hours pull request if the Preview is right, approve the two posts with the chosen photos (P-3, P-4), connect Search Console. Assistant: re-sync Bing Places; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.
 
 ## What could not be verified
 - Why AI assistants recommend the site (no referral or citation data reachable).

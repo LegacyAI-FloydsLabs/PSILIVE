@@ -14,7 +14,7 @@ Anchored on the verified Google Business Profile, read signed in on 2026-12-20 (
 | Phone | (317) 620-3858 |
 | Website | https://precisionsewerinspections.com/ (no `www`) |
 | Address | Hidden. Service-area business: Boone, Marion, Morgan, Shelby, Hancock, Johnson, Hamilton and Hendricks counties |
-| Hours | The profile says open 24 hours, seven days. Not confirmed by the owner (change packet P-5) |
+| Hours | Open 24 hours, seven days. Confirmed by the owner on 2026-12-20 (change packet P-5) |
 | Category | Home inspector (profile); sewer camera inspection in plain words |
 | What it does | Sewer camera inspections only. PSI does not perform repairs; cleaning and repair are quoted separately through the sister company, only on request |
 
@@ -34,11 +34,11 @@ Anchored on the verified Google Business Profile, read signed in on 2026-12-20 (
 
 ## Correction to the earlier record
 
-`docs/seo/LEDGER.md` section 5 (2026-12-16) said to "correct hours" on MapQuest and Yahoo, written before the Google profile could be read. The profile itself says open 24 hours, so those two agree with it. The open question is whether 24 hours is right at all (P-5). The LEDGER rows were corrected in place on 2026-12-20.
+`docs/seo/LEDGER.md` section 5 (2026-12-16) said to "correct hours" on MapQuest and Yahoo, written before the Google profile could be read. The profile itself says open 24 hours, so those two agree with it. The owner confirmed 24 hours on 2026-12-20 (P-5). The LEDGER rows were corrected in place on 2026-12-20.
 
 ## Order of work
 
-1. P-5: the owner states the hours. Every listing then gets one value.
+1. P-5: done. The owner stated the hours on 2026-12-20; every listing gets open 24 hours, seven days.
 2. P-1 applied on Google; Bing re-synced.
 3. Nextdoor address (P-7), because it is the only listing that shows what the business hides.
 4. Yelp, MapQuest and Yahoo descriptions and website, each as its own packet at the time, with the page re-read first.
@@ -48,6 +48,6 @@ specialist: search-listings
 state: Draft complete
 deliverable: docs/marketing/listings-consistency-2026-12-20.md
 evidence: Google and Bing PROBED 2026-12-20; Yelp snippet 2026-12-20; others read 2026-12-16 and not re-read
-blocker: MISSING_ACCESS for Yelp, Nextdoor, MapQuest and Yahoo (owner sign-ins); MISSING_FACT hours
+blocker: MISSING_ACCESS for Yelp, Nextdoor, MapQuest and Yahoo (owner sign-ins)
 next: after the owner answers P-5 and approves P-1, re-read each listing and write its packet
 ```

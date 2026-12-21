@@ -8,9 +8,9 @@ Google rules relied on are from the packages' `shared/GOOGLE-FACTS.md` (each che
 | --- | --- | --- | --- |
 | P-1 | F-1 | Google Business Profile, description | Applied 2026-12-20; Google accepted it (read back) |
 | P-2 | F-6 | Google Business Profile, website link | Applied 2026-12-20; Google accepted it (read back) |
-| P-3 | F-10 | Google Business Profile, post (home buyers) | Draft complete, waiting for approval and one photo |
-| P-4 | F-10 | Google Business Profile, post (second opinion) | Draft complete, waiting for approval and one photo |
-| P-5 | F-2 | Hours on the profile and the site | Blocked: MISSING_FACT |
+| P-3 | F-10 | Google Business Profile, post (home buyers) | Photo chosen from Google Drive 2026-12-21, waiting for approval of the exact post |
+| P-4 | F-10 | Google Business Profile, post (second opinion) | Photo chosen from Google Drive 2026-12-21, waiting for approval of the exact post |
+| P-5 | F-2 | Hours on the profile and the site | Fact received; profile already correct; site change in a pull request |
 | P-6 | F-4, F-5 | Site titles | Draft complete, held until 2027-01-13 |
 | P-7 | F-3 | Nextdoor listing, address and hours | Draft complete, needs the owner's sign-in |
 
@@ -68,7 +68,7 @@ type: Update
 text: Buying a home in Central Indiana? A sewer scope shows the condition of the accessible sewer line before you close. Precision Sewer Inspections records HD video, writes up the findings in plain language and delivers them within one business day. A standard scope with cleanout access is $159. We tell you what we saw and what we could not see. Book online and choose your appointment time.
 button: Book
 link: https://precisionsewerinspections.com/contact?utm_source=google&utm_medium=organic&utm_campaign=gbp-post-2026-12-home-buyers
-media: one of the business's own photos of a real inspection (the owner supplies it)
+media: a PSI job photo from the shared job folders in Google Drive (file dated 2026-12-18): the inspection camera reel and monitor on a drop cloth beside an open basement cleanout. No people, address, vehicle or signage in the frame. The file is renamed before upload because its name holds a customer street address
 proposed_time: UNKNOWN. The profile has too few interactions per day to derive a best time; any weekday morning
 approval: pending
 measure_to_watch: sessions with this campaign tag; profile interactions in the following 7 days
@@ -86,7 +86,7 @@ type: Update
 text: Already have sewer camera video from another company? Send it to Precision Sewer Inspections for a free second opinion. We explain what is visible in the footage and what the footage cannot show. No inspection or repair purchase is required.
 button: Learn more
 link: https://precisionsewerinspections.com/video-review?utm_source=google&utm_medium=organic&utm_campaign=gbp-post-2026-12-second-opinion
-media: one of the business's own photos (the owner supplies it)
+media: a PSI job photo from the shared job folders in Google Drive (file dated 2026-12-17): a cast-iron sewer line and cleanout plug in a crawl space. No people, address or signage in the frame. The file is renamed before upload because its name holds a customer street address
 proposed_time: one week after P-3
 approval: pending
 measure_to_watch: sessions with this campaign tag; second-opinion requests in the following 7 days
@@ -96,16 +96,36 @@ state: Draft complete
 
 241 characters. Facts: `/video-review`. Two posts a week apart, not a batch.
 
-## P-5: hours (blocked)
+## P-5: hours
 
-The profile says open 24 hours on all seven days. The site says "Available 7 Days a Week" and states no hours. The fix depends on one fact: the hours during which PSI answers the phone and takes bookings.
+Fact received from the owner on 2026-12-20: calls are answered and returned at any hour, the website takes bookings at any hour, scheduled appointments keep the set time slots shown in the booking form, and emergency or other arrangements are made by phone at any time.
 
-- If 24 hours is right: the site states it in one sentence on `/contact` and the footer, and the structured data gains opening hours that match the profile. Site packet to follow.
-- If it is not: the profile's hours are corrected first (one field), then the site states the same hours.
+The Google Business Profile already says open 24 hours on all seven days, which matches. Nothing changes on the profile.
 
 ```
-state: Blocked
-blocker: MISSING_FACT: the business's real hours; cleared when the owner states them once
+company: Precision Sewer Inspections
+surface: website
+target: home page closing section, /contact, business structured data on every page
+field_changes:
+ - field: availability line (home closing section and /contact)
+   before: Available 7 Days a Week
+   after: Call or Book Online 24/7
+ - field: Spanish availability line
+   before: Disponible los 7 Días de la Semana
+   after: Llame o Reserve en Línea 24/7
+ - field: business structured data, openingHoursSpecification
+   before: absent
+   after: Monday to Sunday, 00:00 to 23:59
+ - field: scheduled appointment slots
+   before: five daily slots, 7:00 AM to 7:30 PM
+   after: unchanged
+evidence: audit F-2; owner statements 2026-12-20
+approval: the owner approves by merging the pull request
+write_status: in a pull request, not released
+measure_to_watch: none; this is a consistency fix
+look_again_on: 28 days after release
+rollback: revert the commit
+state: Awaiting release
 ```
 
 ## P-6: site titles (held)
@@ -148,7 +168,7 @@ field_changes:
    after: no street address; service area only, as on the Google profile
  - field: hours
    before: midnight to 11:45 PM
-   after: the hours from P-5, once stated
+   after: open 24 hours, seven days (P-5)
 evidence: audit F-3; listings-consistency-2026-12-20.md
 approval: pending
 write_status: not-attempted
@@ -169,6 +189,6 @@ specialists: search-profile-and-reviews, search-content-and-pages, search-listin
 state: Draft complete
 deliverable: docs/marketing/change-packets-2026-12-20.md
 evidence: before values PROBED 2026-12-20 (profile, signed in; live site); P-7 before read 2026-12-16; Bing text INFERRED
-blocker: P-5 MISSING_FACT (hours); P-7 MISSING_ACCESS (Nextdoor sign-in); P-3 and P-4 need one real photo each
-next: re-sync Bing Places; the owner states the hours and supplies two photos
+blocker: P-7 MISSING_ACCESS (Nextdoor sign-in); P-3 and P-4 need the owner to approve the exact post with its photo
+next: re-sync Bing Places; the owner approves the two posts with the photos chosen from Google Drive on 2026-12-21
 ```
