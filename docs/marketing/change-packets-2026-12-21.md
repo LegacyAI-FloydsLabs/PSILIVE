@@ -4,7 +4,7 @@ Follows `change-packets-2026-12-20.md`. Same packages (agnostic 0.5.0, branded 0
 
 | Packet | Finding | Surface | State |
 | --- | --- | --- | --- |
-| P-8 | F-4 (two tracked searches), F-12 (long titles) | Site titles, descriptions, one internal link, `llms.txt` | Draft complete in draft PR from `claude/search-pack-2026-12-21`; held until 2027-01-13 |
+| P-8 | F-4 (two tracked searches), F-12 (long titles) | Site titles, descriptions, one internal link, `llms.txt` | Released 2026-12-21 12:44 AM EST by owner merge of PR #42 (`5960a32`, production `dpl_3Gdofo7YiHQKL1iRQjdZtaH5jpr2`), ahead of the 2027-01-13 hold date; read back live |
 
 ## P-8: site titles and descriptions outside P-6
 
@@ -15,14 +15,15 @@ target: precisionsewerinspections.com, pages listed below
 how it will be applied: pull request to main (AGENTS.md): Preview, seo-snapshot compare, verify-preview, the owner's merge
 evidence: audit F-4 (tracked searches with no page that names them), F-12 (titles of 74 to 91 characters with the brand suffix);
           live titles and descriptions PROBED 2026-12-21 on all 33 sitemap pages
-approval: pending
-apply result: not attempted
+approval: owner merge of PR #42, 2026-12-21 12:44 AM EST (ahead of the 2027-01-13 hold date)
+apply result: applied; production dpl_3Gdofo7YiHQKL1iRQjdZtaH5jpr2 on 5960a32, read back PROBED 2026-12-21 12:50 AM EST
+              (37 sitemap pages 200, the fifteen titles live, home and city titles unchanged)
 measure_to_watch: Search Console clicks and impressions per page (once connected, F-7); Google organic sessions landing on
                   /pricing, /realtors and /resources/home-buying-sewer-inspection (baseline 0 each, 2026-11-23 to 2026-12-20,
                   audit section 1)
-look_again_on: 28 days after release
+look_again_on: 2027-01-18
 rollback: revert the pull request
-state: Draft complete, held
+state: Verified
 ```
 
 How it fits with P-6: P-6 covers the home page, `/realtors` and the thirteen city titles and is held for the owner. P-8 does not touch the home or city titles. For `/realtors` it uses P-6's "after" text exactly, so the two packets agree. P-8 also covers the `/realtors` description and one link, which P-6 leaves alone. If the owner declines P-6's `/realtors` title, P-8 drops that line too.
@@ -86,9 +87,9 @@ Pre-flight: no new fact, price, review, area or address. No new link to Indiana 
 
 ```
 specialist: search-content-and-pages
-state: Draft complete
-deliverable: docs/marketing/change-packets-2026-12-21.md; draft PR from claude/search-pack-2026-12-21
+state: Verified
+deliverable: docs/marketing/change-packets-2026-12-21.md; PR #42, merged 2026-12-21
 evidence: titles, descriptions, H1s, JSON-LD, links PROBED 2026-12-21 on production; lengths counted from the built pages
-blocker: HOLD until 2027-01-13 (LEDGER section 6 item 3); owner approval of the exact text
-next: owner approves or edits P-8 together with P-6
+blocker: none; released by owner merge ahead of the hold date. Live read-back PROBED 2026-12-21 12:50 AM EST: 37 sitemap pages 200, new titles present
+next: look again 2027-01-18; P-6 (home and city titles) stays held; owner questions 1 and 2 remain open
 ```

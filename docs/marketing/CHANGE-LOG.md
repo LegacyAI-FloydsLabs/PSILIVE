@@ -6,6 +6,7 @@ Times are US Eastern (Indianapolis). Analytics numbers are sessions from the sit
 
 | Applied | Surface | Change | Record | Measure to watch | Baseline | Look again | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-21 | Website | Packet P-8: fifteen titles shortened or retargeted (`/pricing` to "Sewer Camera Inspection Cost", the buyer guide to "Sewer Scope Before Buying a House", `/realtors` to P-6's text), descriptions trimmed, link from `/realtors` to the buyer guide, Realtors line in `llms.txt`, sourced repair-cost figures in two guides. Released ahead of the 2027-01-13 hold date | Owner merge of PR #42, 2026-12-21 | Google organic sessions landing on `/pricing` and the buyer guide; Search Console position for the two tracked searches once connected | Not yet read per page | 2027-01-18 | |
 | 2026-12-20 | Website | Availability line changed to "Call or Book Online 24/7" on the home page and `/contact`; business structured data gains opening hours, all days 00:00 to 23:59 (packet P-5, PR #44) | Owner merge 2026-12-20 | None; consistency fix | Site stated no hours | 2027-01-17 | |
 | 2026-12-20 | Google Business Profile | Website link changed from the `www` address to the canonical address with `utm_campaign=gbp-profile` (packet P-2). Accepted by Google | Owner approval 2026-12-20 | Analytics sessions with campaign `gbp-profile` | Not measurable before | 2027-01-17 | |
 | 2026-12-20 | Google Business Profile | Description replaced: correct name, price, inclusions, PSI/IDC relationship, eight counties (packet P-1). Accepted by Google | Owner approval 2026-12-20 | Profile interactions per month | 4 to 13 (July to December 2026) | 2027-01-17 | |
@@ -19,8 +20,8 @@ Times are US Eastern (Indianapolis). Analytics numbers are sessions from the sit
 
 ## Reading the baseline honestly
 
-The baseline window ends four days after the two search batches, so it is mostly "before". Google organic sessions were already rising (21 to 36) before those releases could have had an effect; a further rise by 2027-01-13 is not proof the batches caused it. Search Console, once connected, gives impressions and position per page, which is the measure these rows need.
+The baseline window ends four days after the two search batches, so it is mostly "before". Google organic sessions were already rising (21 to 36) before those releases could have had an effect; a further rise by 2027-01-13 is not proof the batches caused it. Packet P-8 changed fifteen titles on 2026-12-21, inside that window, so the 2027-01-12 to 2027-01-14 looks cannot separate the batches from the title changes; read them together. Search Console, once connected, gives impressions and position per page, which is the measure these rows need.
 
 ## Waiting to be applied (not rows yet)
 
-Packets P-3, P-4, P-6 and P-7 in `change-packets-2026-12-20.md` (P-5 has a row above since PR #44) and P-8 (site titles and descriptions, draft PR from `claude/search-pack-2026-12-21`, held until 2027-01-13) in `change-packets-2026-12-21.md`. Each becomes a row here on the day it is applied and read back.
+Packets P-3, P-4, P-6 and P-7 in `change-packets-2026-12-20.md` (P-5 and P-8 have rows above). Each becomes a row here on the day it is applied and read back.
