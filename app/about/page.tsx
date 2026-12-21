@@ -8,7 +8,7 @@ import Link from 'next/link'
 import { ArrowRight, Shield, Award, Heart, Eye, Zap, Users, Check } from 'lucide-react'
 import { T } from '@/components/diversity/diversity-provider'
 
-const PAGE_TITLE = "About PSI: Independent Sewer Inspection Findings"
+const PAGE_TITLE = "About Our Independent Inspections"
 const PAGE_DESCRIPTION = "Meet Precision Sewer Inspections in Central Indiana. Learn how PSI documents visible conditions and explains its relationship with Indiana Drain Company."
 export const metadata = pageMetadata("/about", PAGE_TITLE, PAGE_DESCRIPTION)
 

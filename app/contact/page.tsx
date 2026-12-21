@@ -10,7 +10,7 @@ import { COMPANY_INFO } from '@/lib/constants'
 import { T } from '@/components/diversity/diversity-provider'
 
 const PAGE_TITLE = "Book a Sewer Camera Inspection"
-const PAGE_DESCRIPTION = "Choose an inspection, review available appointments and provide property and contact details. Call PSI at (317) 620-3858 with questions about access or scope."
+const PAGE_DESCRIPTION = "Choose an inspection, review open appointments and enter property and contact details. Call PSI at (317) 620-3858 with questions about access or scope."
 export const metadata = pageMetadata("/contact", PAGE_TITLE, PAGE_DESCRIPTION)
 
 

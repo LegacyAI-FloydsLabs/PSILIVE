@@ -47,6 +47,7 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 - EXTERNAL_AUTHORITY: owner sign-ins for the other listings and Reddit (R6, R7).
 
 - EXTERNAL_AUTHORITY: connect Search Console (audit F-7).
+- HOLD: draft PR from `claude/search-pack-2026-12-21` (packet P-8, titles and descriptions) is not to be merged before 2027-01-13, the end of the four-week title hold (LEDGER section 6 item 3, packet P-6).
 
 ## Next action
 Owner: approve the two posts with the chosen website images (P-3, P-4), connect Search Console. Assistant: re-sync Bing Places; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.

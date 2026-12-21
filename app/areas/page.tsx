@@ -17,7 +17,7 @@ import { LOCAL_INSPECTION_CONTENT } from '@/lib/local-inspection-content';
 import { T } from '@/components/diversity/diversity-provider';
 
 
-export const metadata = pageMetadata("/areas", "Sewer Inspection Service Areas in Central Indiana", "Find PSI sewer camera inspection information for Indianapolis and nearby Central Indiana communities. Share the property address to confirm availability.")
+export const metadata = pageMetadata("/areas", "Sewer Inspection Service Areas", "Find PSI sewer camera inspection information for Indianapolis and nearby Central Indiana communities. Share the property address to confirm availability.")
 
 
 const fallbackAreaSeeds = [

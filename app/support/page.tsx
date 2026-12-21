@@ -7,8 +7,8 @@ import { Mail, Phone, Clock, FileText, Shield, AlertTriangle, CreditCard, Camera
 import { COMPANY_INFO } from '@/lib/constants'
 import { T } from '@/components/diversity/diversity-provider'
 
-const PAGE_TITLE = "Inspection Reports and Customer Support"
-const PAGE_DESCRIPTION = "Get help with a PSI sewer inspection, report or appointment. Contact Precision Sewer Inspections at (317) 620-3858 or booking@precisionsewerinspections.com."
+const PAGE_TITLE = "Customer Support and Reports"
+const PAGE_DESCRIPTION = "Get help with a PSI sewer inspection, report or appointment. Contact PSI at (317) 620-3858 or booking@precisionsewerinspections.com."
 export const metadata = pageMetadata("/support", PAGE_TITLE, PAGE_DESCRIPTION)
 
 

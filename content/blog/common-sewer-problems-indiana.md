@@ -1,5 +1,6 @@
 ---
 title: "5 Common Sewer Problems in Central Indiana Homes"
+seoTitle: "Sewer Problems in Central Indiana"
 description: "Central Indiana's clay pipe infrastructure creates unique challenges. Here are the most common issues we find during inspections."
 date: "2026-03-10"
 author: "Precision Sewer Inspections"

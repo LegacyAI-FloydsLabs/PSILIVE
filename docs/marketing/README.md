@@ -21,7 +21,7 @@ Both packages say of themselves that they are instructions only and had not been
 | Agnostic `shared/OPERATING-RULES.md` | Followed in every file here: nothing live without the owner's approval of the exact change, every number with source and dates, PROBED / INFERRED / UNKNOWN labels | In force |
 | Data puller, "one real result" | Sections 1 and 2 of the audit: 28 days of Analytics sessions and six months of profile performance | Draft complete |
 | Health audit (full audit mode) | `search-health-audit-2026-12-20.md`: scorecard and 12 ranked findings | Draft complete |
-| Content and pages, profile and reviews (fixes for findings 1 to 3 and the next ones that are ready) | `change-packets-2026-12-20.md`: seven packets, each with exact before and after | Draft complete, waiting for approval |
+| Content and pages, profile and reviews (fixes for findings 1 to 3 and the next ones that are ready) | `change-packets-2026-12-20.md`: seven packets, each with exact before and after; `change-packets-2026-12-21.md`: P-8, site titles and descriptions outside P-6 (draft PR) | P-1, P-2 and P-5 applied 2026-12-20 (see `CHANGE-LOG.md`); P-3, P-4, P-6, P-7 and P-8 drafted, waiting for approval |
 | Profile and reviews, review requests mode | `review-request-wording-2026-12-20.md` | Draft complete |
 | Listings | `listings-consistency-2026-12-20.md` | Draft complete |
 | Agnostic `shared/CHANGE-LOG.md` and the "Did it work" request | `CHANGE-LOG.md`, seeded with the five changes already live, each with a measure and a look-again date | Running |
