@@ -140,3 +140,7 @@ Rules for those replies: post from a named owner account; first line says "I own
 - Add confirmed profile URLs to `sameAs`.
 - One pricing guide built only from the published price table, then others once the owner supplies field facts.
 - `noindex` on the admin and technician login pages.
+
+## 8. Google Search pack (PR #42, released 2026-12-21)
+
+Branch `claude/search-pack-2026-12-21`, merged by the owner on 2026-12-21 at 12:44 AM EST. Its site changes are packet P-8 in `docs/marketing/change-packets-2026-12-21.md`, which holds the exact before and after, the checks and the owner questions. It had been planned for no earlier than 2027-01-13 under the four-week title hold in section 6 item 3 (and packet P-6); the owner released it earlier. Look again 28 days after release, on 2027-01-18.

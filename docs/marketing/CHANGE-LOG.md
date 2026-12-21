@@ -23,4 +23,4 @@ The baseline window ends four days after the two search batches, so it is mostly
 
 ## Waiting to be applied (not rows yet)
 
-Packets P-3 to P-7 in `change-packets-2026-12-20.md`. Each becomes a row here on the day it is applied and read back.
+Packets P-3, P-4, P-6 and P-7 in `change-packets-2026-12-20.md` (P-5 has a row above since PR #44) and P-8 (site titles and descriptions, draft PR from `claude/search-pack-2026-12-21`, held until 2027-01-13) in `change-packets-2026-12-21.md`. Each becomes a row here on the day it is applied and read back.

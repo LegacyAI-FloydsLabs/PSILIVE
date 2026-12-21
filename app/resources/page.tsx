@@ -9,7 +9,7 @@ import { ArrowRight, BookOpen, Calendar, Clock } from 'lucide-react'
 import { COMPANY_INFO } from '@/lib/constants'
 import { T } from '@/components/diversity/diversity-provider'
 
-const PAGE_TITLE = "Sewer Camera Inspection Guides and Resources"
+const PAGE_TITLE = "Sewer Inspection Guides"
 const PAGE_DESCRIPTION = "Read PSI guides to sewer camera inspections, visible pipe conditions, home buying and sewer maintenance. Learn what to ask before an inspection."
 export const metadata = pageMetadata("/resources", PAGE_TITLE, PAGE_DESCRIPTION)
 

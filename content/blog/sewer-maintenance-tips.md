@@ -1,5 +1,6 @@
 ---
 title: "Sewer Line Maintenance: 7 Tips Every Homeowner Should Know"
+seoTitle: "Sewer Line Maintenance Tips"
 description: "Simple preventive measures to keep your sewer line healthy and avoid costly emergency repairs."
 date: "2026-02-28"
 author: "Precision Sewer Inspections"

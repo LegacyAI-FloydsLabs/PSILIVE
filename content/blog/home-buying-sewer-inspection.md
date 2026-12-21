@@ -1,5 +1,6 @@
 ---
 title: "Buying a Home? Why You Need a Sewer Inspection Before Closing"
+seoTitle: "Sewer Scope Before Buying a House"
 description: "Don't skip the sewer scope during your home purchase. Here's why it could save you thousands."
 date: "2026-02-20"
 author: "Precision Sewer Inspections"
@@ -15,14 +16,16 @@ Most home buyers don't realize that standard home inspections don't include a se
 
 ## The Real Cost of Sewer Repairs
 
-Sewer line problems are among the most expensive home repairs you can face. Here's what typical repairs cost in Central Indiana:
+Sewer line problems are among the most expensive home repairs you can face. [HomeGuide's national cost guide](https://homeguide.com/costs/sewer-line-repair-cost) puts typical prices at:
 
-- **Root removal and cleaning:** $300-$600
-- **Spot repair (small section):** $1,500-$4,000
-- **Pipe lining (trenchless):** $4,000-$15,000
-- **Full pipe replacement:** $8,000-$25,000+
+- **Clearing roots or a clog with a drain snake:** $200-$500
+- **Repairs, depending on the method:** $150-$3,800
+- **Trenchless pipe lining:** $90-$250 per foot
+- **Replacing a 40-foot line:** $2,000-$10,000 ($50-$250 per foot)
 
-Compare those numbers to the cost of a pre-purchase sewer inspection: $159. That's less than 1% of even the cheapest repair option.
+Your price depends on the line's length and depth and on what sits on top of it, such as a driveway or a mature tree.
+
+Compare those numbers to the cost of a pre-purchase sewer inspection: $159. That's less than the cheapest clearing job on the list and a small fraction of a lining or replacement job.
 
 ## What a Pre-Purchase Inspection Reveals
 
@@ -61,6 +64,6 @@ We work with real estate professionals throughout Central Indiana and offer prio
 
 ## Don't Close Without Looking
 
-A home is likely the largest purchase you'll ever make. Spending $159 to inspect the sewer line is one of the smartest investments in the entire home-buying process. It takes less than an hour, it's completely non-invasive, and it could save you tens of thousands of dollars.
+A home is likely the largest purchase you'll ever make. Spending $159 to inspect the sewer line is one of the smartest investments in the entire home-buying process. It takes less than an hour, it's completely non-invasive, and it could save you thousands of dollars.
 
 Precision Sewer Inspections serves all of Central Indiana with professional, evidence-based sewer scope inspections. [Book your pre-purchase inspection today](/contact) or [learn more about our services](/services). Your future self will thank you.

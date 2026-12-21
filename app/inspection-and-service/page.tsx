@@ -9,7 +9,7 @@ import FindingsExplained from '@/components/findings-explained'
 import { IDC_URL, INSPECTION_SERVICE_FAQ, CLEANING_FAQ } from '@/lib/inspection-and-service'
 
 const PAGE_TITLE = "PSI Inspections and Indiana Drain Company Services"
-const PAGE_DESCRIPTION = "Understand how PSI and its sister company, Indiana Drain Company, work together. Independent findings come first; repair guidance is available when you ask."
+const PAGE_DESCRIPTION = "Learn how PSI and its sister company, Indiana Drain Company, work together. Independent findings come first; repair guidance is available when you ask."
 export const metadata = pageMetadata("/inspection-and-service", PAGE_TITLE, PAGE_DESCRIPTION)
 
 

@@ -1,5 +1,6 @@
 ---
 title: "Why Sewer Inspections Matter: Protecting Your Home Investment"
+seoTitle: "Why Sewer Inspections Matter"
 description: "Learn why a sewer scope inspection is one of the smartest investments you can make when buying or maintaining a home."
 date: "2026-03-15"
 author: "Precision Sewer Inspections"
@@ -11,7 +12,7 @@ readTime: "6 min read"
 
 When most people think about home maintenance, they think about roofs, HVAC systems, and appliances. But there's a critical piece of infrastructure running beneath your property that rarely gets attention until something goes catastrophically wrong: your sewer line.
 
-Your main sewer line connects your home to the city sewer system. It carries every drop of wastewater from your sinks, toilets, showers, and washing machine. When it fails, the consequences range from inconvenient backups to devastating property damage costing $10,000 to $25,000 or more in repairs.
+Your main sewer line connects your home to the city sewer system. It carries every drop of wastewater from your sinks, toilets, showers, and washing machine. When it fails, the consequences range from inconvenient backups to property damage and repairs that cost thousands of dollars.
 
 ## The Cost of Ignoring Your Sewer Line
 
@@ -35,4 +36,4 @@ A professional sewer scope inspection starts at $159 and provides an HD video as
 
 A professional sewer scope inspection provides HD video evidence of your pipe's condition. You'll see exactly what's happening inside your sewer line — no guesswork, no assumptions. Your report includes condition ratings, identified issues, screenshots from the video, and plain-English explanations of everything found.
 
-At [Precision Sewer Inspections](https://www.precisionsewerinspections.com), we serve all of Central Indiana with honest, unbiased assessments. PSI documents the evidence first. If you want help taking the next step, our sister company, Indiana Drain Company, offers optional services with a separate quote and your approval. [Book your inspection today](/contact) and see what's really in your pipes.
+At [Precision Sewer Inspections](https://precisionsewerinspections.com), we serve all of Central Indiana with honest, unbiased assessments. PSI documents the evidence first. If you want help taking the next step, our sister company, Indiana Drain Company, offers optional services with a separate quote and your approval. [Book your inspection today](/contact) and see what's really in your pipes.

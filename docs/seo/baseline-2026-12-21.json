@@ -1,6 +1,6 @@
 {
  "origin": "https://precisionsewerinspections.com",
- "capturedAt": "2026-12-21T05:43:56.303Z",
+ "capturedAt": "2026-12-21T05:52:16.742Z",
  "pages": {
   "/": {
    "status": 200,
@@ -107,12 +107,12 @@
   "/services": {
    "status": 200,
    "location": "",
-   "title": "Sewer, Drain and Pump Inspection Services | Precision Sewer Inspections",
-   "description": "PSI sewer, drain and pump inspections, video reports and separately approved hydro jetting. Optional cleaning, maintenance and qualifying repairs through Indiana Drain Company.",
+   "title": "Sewer, Drain and Pump Inspections | Precision Sewer Inspections",
+   "description": "PSI sewer, drain and pump inspections, video reports and separately approved hydro jetting. Cleaning and qualifying repairs through Indiana Drain Company.",
    "canonical": "https://precisionsewerinspections.com/services",
    "robots": "index, follow",
-   "ogTitle": "Sewer, Drain and Pump Inspection Services | Precision Sewer Inspections",
-   "ogDescription": "PSI sewer, drain and pump inspections, video reports and separately approved hydro jetting. Optional cleaning, maintenance and qualifying repairs through Indiana Drain Company.",
+   "ogTitle": "Sewer, Drain and Pump Inspections | Precision Sewer Inspections",
+   "ogDescription": "PSI sewer, drain and pump inspections, video reports and separately approved hydro jetting. Cleaning and qualifying repairs through Indiana Drain Company.",
    "ogUrl": "https://precisionsewerinspections.com/services",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
    "lang": "en",
@@ -195,11 +195,11 @@
   "/pricing": {
    "status": 200,
    "location": "",
-   "title": "Sewer Inspection Pricing | Precision Sewer Inspections",
+   "title": "Sewer Camera Inspection Cost | Precision Sewer Inspections",
    "description": "Indianapolis sewer scopes from $159 with cleanout access, HD video and written findings. Compare access charges and confirm your price before booking.",
    "canonical": "https://precisionsewerinspections.com/pricing",
    "robots": "index, follow",
-   "ogTitle": "Sewer Inspection Pricing | Precision Sewer Inspections",
+   "ogTitle": "Sewer Camera Inspection Cost | Precision Sewer Inspections",
    "ogDescription": "Indianapolis sewer scopes from $159 with cleanout access, HD video and written findings. Compare access charges and confirm your price before booking.",
    "ogUrl": "https://precisionsewerinspections.com/pricing",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -280,11 +280,11 @@
    "status": 200,
    "location": "",
    "title": "Book a Sewer Camera Inspection | Precision Sewer Inspections",
-   "description": "Choose an inspection, review available appointments and provide property and contact details. Call PSI at (317) 620-3858 with questions about access or scope.",
+   "description": "Choose an inspection, review open appointments and enter property and contact details. Call PSI at (317) 620-3858 with questions about access or scope.",
    "canonical": "https://precisionsewerinspections.com/contact",
    "robots": "index, follow",
    "ogTitle": "Book a Sewer Camera Inspection | Precision Sewer Inspections",
-   "ogDescription": "Choose an inspection, review available appointments and provide property and contact details. Call PSI at (317) 620-3858 with questions about access or scope.",
+   "ogDescription": "Choose an inspection, review open appointments and enter property and contact details. Call PSI at (317) 620-3858 with questions about access or scope.",
    "ogUrl": "https://precisionsewerinspections.com/contact",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
    "lang": "en",
@@ -297,7 +297,7 @@
    ],
    "jsonLd": [
     {
-     "sha": "fac7b5be9b8a6b05",
+     "sha": "8decb5cdc2e08deb",
      "types": [
       "WebPage"
      ]
@@ -351,11 +351,11 @@
   "/areas": {
    "status": 200,
    "location": "",
-   "title": "Sewer Inspection Service Areas in Central Indiana | Precision Sewer Inspections",
+   "title": "Sewer Inspection Service Areas | Precision Sewer Inspections",
    "description": "Find PSI sewer camera inspection information for Indianapolis and nearby Central Indiana communities. Share the property address to confirm availability.",
    "canonical": "https://precisionsewerinspections.com/areas",
    "robots": "index, follow",
-   "ogTitle": "Sewer Inspection Service Areas in Central Indiana | Precision Sewer Inspections",
+   "ogTitle": "Sewer Inspection Service Areas | Precision Sewer Inspections",
    "ogDescription": "Find PSI sewer camera inspection information for Indianapolis and nearby Central Indiana communities. Share the property address to confirm availability.",
    "ogUrl": "https://precisionsewerinspections.com/areas",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -443,11 +443,11 @@
   "/locating": {
    "status": 200,
    "location": "",
-   "title": "Private Utility and Sewer Line Locating | Precision Sewer Inspections",
+   "title": "Sewer and Utility Line Locating | Precision Sewer Inspections",
    "description": "Locate suitable private utilities and accessible sewer or drain lines with PSI. Discuss access, traceability and the limits of a locate before scheduling.",
    "canonical": "https://precisionsewerinspections.com/locating",
    "robots": "index, follow",
-   "ogTitle": "Private Utility and Sewer Line Locating | Precision Sewer Inspections",
+   "ogTitle": "Sewer and Utility Line Locating | Precision Sewer Inspections",
    "ogDescription": "Locate suitable private utilities and accessible sewer or drain lines with PSI. Discuss access, traceability and the limits of a locate before scheduling.",
    "ogUrl": "https://precisionsewerinspections.com/locating",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -471,7 +471,7 @@
    ],
    "jsonLd": [
     {
-     "sha": "8bb1e6c4c887c0f5",
+     "sha": "7a870a2c112b4681",
      "types": [
       "WebPage"
      ]
@@ -525,12 +525,12 @@
   "/realtors": {
    "status": 200,
    "location": "",
-   "title": "Sewer Camera Inspections for Real Estate Transactions | Precision Sewer Inspections",
-   "description": "Arrange buyer or pre-listing sewer camera inspections in Central Indiana. PSI provides recorded evidence, written findings and explanations for agents and clients.",
+   "title": "Sewer Scope for Home Buyers and Realtors | Precision Sewer Inspections",
+   "description": "Arrange buyer or pre-listing sewer scope inspections in Central Indiana. PSI gives agents and clients recorded evidence, written findings and explanations.",
    "canonical": "https://precisionsewerinspections.com/realtors",
    "robots": "index, follow",
-   "ogTitle": "Sewer Camera Inspections for Real Estate Transactions | Precision Sewer Inspections",
-   "ogDescription": "Arrange buyer or pre-listing sewer camera inspections in Central Indiana. PSI provides recorded evidence, written findings and explanations for agents and clients.",
+   "ogTitle": "Sewer Scope for Home Buyers and Realtors | Precision Sewer Inspections",
+   "ogDescription": "Arrange buyer or pre-listing sewer scope inspections in Central Indiana. PSI gives agents and clients recorded evidence, written findings and explanations.",
    "ogUrl": "https://precisionsewerinspections.com/realtors",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
    "lang": "en",
@@ -577,8 +577,8 @@
      ]
     }
    ],
-   "words": 595,
-   "textSha": "6e36f013e9f28ad8",
+   "words": 609,
+   "textSha": "e205e8ecbbf69f80",
    "links": [
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
@@ -598,6 +598,7 @@
     "/privacy",
     "/realtors",
     "/resources",
+    "/resources/home-buying-sewer-inspection",
     "/services",
     "/sewer-inspection/avon-in",
     "/sewer-inspection/brownsburg-in",
@@ -619,11 +620,11 @@
    "status": 200,
    "location": "",
    "title": "Lateral Lining Camera Inspections for Contractors | PSI",
-   "description": "Pre- and post-lining camera inspections for contractors working in Citizens Energy Group’s service area. Call PSI at (317) 620-3858 to discuss your project.",
+   "description": "Pre- and post-lining camera inspections for contractors working in Citizens Energy Group’s service area. Call PSI at (317) 620-3858 about your project.",
    "canonical": "https://precisionsewerinspections.com/contractors/lateral-lining-inspections",
    "robots": "index, follow",
    "ogTitle": "Lateral Lining Camera Inspections for Contractors | PSI",
-   "ogDescription": "Pre- and post-lining camera inspections for contractors working in Citizens Energy Group’s service area. Call PSI at (317) 620-3858 to discuss your project.",
+   "ogDescription": "Pre- and post-lining camera inspections for contractors working in Citizens Energy Group’s service area. Call PSI at (317) 620-3858 about your project.",
    "ogUrl": "https://precisionsewerinspections.com/contractors/lateral-lining-inspections",
    "ogImage": "https://precisionsewerinspections.com/images/contractors/psi-contractors-hero.jpeg",
    "lang": "en",
@@ -643,7 +644,7 @@
    ],
    "jsonLd": [
     {
-     "sha": "bb7d9a732864825c",
+     "sha": "cbe0a5d757794a3a",
      "types": [
       "WebPage"
      ]
@@ -697,12 +698,12 @@
   "/video-review": {
    "status": 200,
    "location": "",
-   "title": "Free Sewer Camera Video Second Opinion | Precision Sewer Inspections",
-   "description": "Have sewer camera footage from another company? Ask PSI for a free explanation of the visible findings and limits. No inspection or repair purchase is required.",
+   "title": "Free Sewer Video Second Opinion | Precision Sewer Inspections",
+   "description": "Have sewer camera footage from another company? Ask PSI for a free explanation of the visible findings and limits. No inspection or repair purchase needed.",
    "canonical": "https://precisionsewerinspections.com/video-review",
    "robots": "index, follow",
-   "ogTitle": "Free Sewer Camera Video Second Opinion | Precision Sewer Inspections",
-   "ogDescription": "Have sewer camera footage from another company? Ask PSI for a free explanation of the visible findings and limits. No inspection or repair purchase is required.",
+   "ogTitle": "Free Sewer Video Second Opinion | Precision Sewer Inspections",
+   "ogDescription": "Have sewer camera footage from another company? Ask PSI for a free explanation of the visible findings and limits. No inspection or repair purchase needed.",
    "ogUrl": "https://precisionsewerinspections.com/video-review",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
    "lang": "en",
@@ -714,7 +715,7 @@
    ],
    "jsonLd": [
     {
-     "sha": "7043bc497060184a",
+     "sha": "00999c4eaea5304b",
      "types": [
       "WebPage"
      ]
@@ -768,11 +769,11 @@
   "/about": {
    "status": 200,
    "location": "",
-   "title": "About PSI: Independent Sewer Inspection Findings | Precision Sewer Inspections",
+   "title": "About Our Independent Inspections | Precision Sewer Inspections",
    "description": "Meet Precision Sewer Inspections in Central Indiana. Learn how PSI documents visible conditions and explains its relationship with Indiana Drain Company.",
    "canonical": "https://precisionsewerinspections.com/about",
    "robots": "index, follow",
-   "ogTitle": "About PSI: Independent Sewer Inspection Findings | Precision Sewer Inspections",
+   "ogTitle": "About Our Independent Inspections | Precision Sewer Inspections",
    "ogDescription": "Meet Precision Sewer Inspections in Central Indiana. Learn how PSI documents visible conditions and explains its relationship with Indiana Drain Company.",
    "ogUrl": "https://precisionsewerinspections.com/about",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -790,7 +791,7 @@
    ],
    "jsonLd": [
     {
-     "sha": "a662beb4242456f5",
+     "sha": "642522c93d6c13cf",
      "types": [
       "WebPage"
      ]
@@ -845,11 +846,11 @@
    "status": 200,
    "location": "",
    "title": "PSI Inspections and Indiana Drain Company Services | Precision Sewer Inspections",
-   "description": "Understand how PSI and its sister company, Indiana Drain Company, work together. Independent findings come first; repair guidance is available when you ask.",
+   "description": "Learn how PSI and its sister company, Indiana Drain Company, work together. Independent findings come first; repair guidance is available when you ask.",
    "canonical": "https://precisionsewerinspections.com/inspection-and-service",
    "robots": "index, follow",
    "ogTitle": "PSI Inspections and Indiana Drain Company Services | Precision Sewer Inspections",
-   "ogDescription": "Understand how PSI and its sister company, Indiana Drain Company, work together. Independent findings come first; repair guidance is available when you ask.",
+   "ogDescription": "Learn how PSI and its sister company, Indiana Drain Company, work together. Independent findings come first; repair guidance is available when you ask.",
    "ogUrl": "https://precisionsewerinspections.com/inspection-and-service",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
    "lang": "en",
@@ -872,7 +873,7 @@
      ]
     },
     {
-     "sha": "7a59d8e27e02afc4",
+     "sha": "1cb2e0ca3ee7248f",
      "types": [
       "WebPage"
      ]
@@ -927,11 +928,11 @@
   "/faq": {
    "status": 200,
    "location": "",
-   "title": "Sewer Camera Inspection Questions and Answers | Precision Sewer Inspections",
+   "title": "Sewer Inspection FAQ | Precision Sewer Inspections",
    "description": "Find answers about PSI sewer camera inspections, access, video, reports, costs and optional next steps. Call (317) 620-3858 to discuss your property.",
    "canonical": "https://precisionsewerinspections.com/faq",
    "robots": "index, follow",
-   "ogTitle": "Sewer Camera Inspection Questions and Answers | Precision Sewer Inspections",
+   "ogTitle": "Sewer Inspection FAQ | Precision Sewer Inspections",
    "ogDescription": "Find answers about PSI sewer camera inspections, access, video, reports, costs and optional next steps. Call (317) 620-3858 to discuss your property.",
    "ogUrl": "https://precisionsewerinspections.com/faq",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -944,7 +945,7 @@
    ],
    "jsonLd": [
     {
-     "sha": "c75e1801a658d8df",
+     "sha": "9709c978137fedb8",
      "types": [
       "WebPage"
      ]
@@ -1006,11 +1007,11 @@
   "/resources": {
    "status": 200,
    "location": "",
-   "title": "Sewer Camera Inspection Guides and Resources | Precision Sewer Inspections",
+   "title": "Sewer Inspection Guides | Precision Sewer Inspections",
    "description": "Read PSI guides to sewer camera inspections, visible pipe conditions, home buying and sewer maintenance. Learn what to ask before an inspection.",
    "canonical": "https://precisionsewerinspections.com/resources",
    "robots": "index, follow",
-   "ogTitle": "Sewer Camera Inspection Guides and Resources | Precision Sewer Inspections",
+   "ogTitle": "Sewer Inspection Guides | Precision Sewer Inspections",
    "ogDescription": "Read PSI guides to sewer camera inspections, visible pipe conditions, home buying and sewer maintenance. Learn what to ask before an inspection.",
    "ogUrl": "https://precisionsewerinspections.com/resources",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -1028,7 +1029,7 @@
    ],
    "jsonLd": [
     {
-     "sha": "9a3a5435fc61d9b4",
+     "sha": "b0599e53e9f4216d",
      "types": [
       "WebPage"
      ]
@@ -1160,12 +1161,12 @@
   "/support": {
    "status": 200,
    "location": "",
-   "title": "Inspection Reports and Customer Support | Precision Sewer Inspections",
-   "description": "Get help with a PSI sewer inspection, report or appointment. Contact Precision Sewer Inspections at (317) 620-3858 or booking@precisionsewerinspections.com.",
+   "title": "Customer Support and Reports | Precision Sewer Inspections",
+   "description": "Get help with a PSI sewer inspection, report or appointment. Contact PSI at (317) 620-3858 or booking@precisionsewerinspections.com.",
    "canonical": "https://precisionsewerinspections.com/support",
    "robots": "index, follow",
-   "ogTitle": "Inspection Reports and Customer Support | Precision Sewer Inspections",
-   "ogDescription": "Get help with a PSI sewer inspection, report or appointment. Contact Precision Sewer Inspections at (317) 620-3858 or booking@precisionsewerinspections.com.",
+   "ogTitle": "Customer Support and Reports | Precision Sewer Inspections",
+   "ogDescription": "Get help with a PSI sewer inspection, report or appointment. Contact PSI at (317) 620-3858 or booking@precisionsewerinspections.com.",
    "ogUrl": "https://precisionsewerinspections.com/support",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
    "lang": "en",
@@ -1178,7 +1179,7 @@
    ],
    "jsonLd": [
     {
-     "sha": "2cffb765c9e6b982",
+     "sha": "9b4d4b5f35cd7e5a",
      "types": [
       "WebPage"
      ]
@@ -2574,11 +2575,11 @@
   "/resources/why-sewer-inspections-matter": {
    "status": 200,
    "location": "",
-   "title": "Why Sewer Inspections Matter: Protecting Your Home Investment | Precision Sewer Inspections",
+   "title": "Why Sewer Inspections Matter | Precision Sewer Inspections",
    "description": "Learn why a sewer scope inspection is one of the smartest investments you can make when buying or maintaining a home.",
    "canonical": "https://precisionsewerinspections.com/resources/why-sewer-inspections-matter",
    "robots": "index, follow",
-   "ogTitle": "Why Sewer Inspections Matter: Protecting Your Home Investment | Precision Sewer Inspections",
+   "ogTitle": "Why Sewer Inspections Matter | Precision Sewer Inspections",
    "ogDescription": "Learn why a sewer scope inspection is one of the smartest investments you can make when buying or maintaining a home.",
    "ogUrl": "https://precisionsewerinspections.com/resources/why-sewer-inspections-matter",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -2619,8 +2620,8 @@
      ]
     }
    ],
-   "words": 590,
-   "textSha": "cc267dd13b885acd",
+   "words": 588,
+   "textSha": "d1360d4191b2b875",
    "links": [
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
@@ -2663,11 +2664,11 @@
   "/resources/common-sewer-problems-indiana": {
    "status": 200,
    "location": "",
-   "title": "5 Common Sewer Problems in Central Indiana Homes | Precision Sewer Inspections",
+   "title": "Sewer Problems in Central Indiana | Precision Sewer Inspections",
    "description": "Central Indiana's clay pipe infrastructure creates unique challenges. Here are the most common issues we find during inspections.",
    "canonical": "https://precisionsewerinspections.com/resources/common-sewer-problems-indiana",
    "robots": "index, follow",
-   "ogTitle": "5 Common Sewer Problems in Central Indiana Homes | Precision Sewer Inspections",
+   "ogTitle": "Sewer Problems in Central Indiana | Precision Sewer Inspections",
    "ogDescription": "Central Indiana's clay pipe infrastructure creates unique challenges. Here are the most common issues we find during inspections.",
    "ogUrl": "https://precisionsewerinspections.com/resources/common-sewer-problems-indiana",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -2755,11 +2756,11 @@
   "/resources/what-to-expect-during-inspection": {
    "status": 200,
    "location": "",
-   "title": "What to Expect During a Sewer Scope Inspection | Precision Sewer Inspections",
+   "title": "What to Expect at a Sewer Scope | Precision Sewer Inspections",
    "description": "A step-by-step guide to what happens during a professional sewer camera inspection, from booking to report delivery.",
    "canonical": "https://precisionsewerinspections.com/resources/what-to-expect-during-inspection",
    "robots": "index, follow",
-   "ogTitle": "What to Expect During a Sewer Scope Inspection | Precision Sewer Inspections",
+   "ogTitle": "What to Expect at a Sewer Scope | Precision Sewer Inspections",
    "ogDescription": "A step-by-step guide to what happens during a professional sewer camera inspection, from booking to report delivery.",
    "ogUrl": "https://precisionsewerinspections.com/resources/what-to-expect-during-inspection",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -2846,11 +2847,11 @@
   "/resources/sewer-maintenance-tips": {
    "status": 200,
    "location": "",
-   "title": "Sewer Line Maintenance: 7 Tips Every Homeowner Should Know | Precision Sewer Inspections",
+   "title": "Sewer Line Maintenance Tips | Precision Sewer Inspections",
    "description": "Simple preventive measures to keep your sewer line healthy and avoid costly emergency repairs.",
    "canonical": "https://precisionsewerinspections.com/resources/sewer-maintenance-tips",
    "robots": "index, follow",
-   "ogTitle": "Sewer Line Maintenance: 7 Tips Every Homeowner Should Know | Precision Sewer Inspections",
+   "ogTitle": "Sewer Line Maintenance Tips | Precision Sewer Inspections",
    "ogDescription": "Simple preventive measures to keep your sewer line healthy and avoid costly emergency repairs.",
    "ogUrl": "https://precisionsewerinspections.com/resources/sewer-maintenance-tips",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -2940,11 +2941,11 @@
   "/resources/home-buying-sewer-inspection": {
    "status": 200,
    "location": "",
-   "title": "Buying a Home? Why You Need a Sewer Inspection Before Closing | Precision Sewer Inspections",
+   "title": "Sewer Scope Before Buying a House | Precision Sewer Inspections",
    "description": "Don't skip the sewer scope during your home purchase. Here's why it could save you thousands.",
    "canonical": "https://precisionsewerinspections.com/resources/home-buying-sewer-inspection",
    "robots": "index, follow",
-   "ogTitle": "Buying a Home? Why You Need a Sewer Inspection Before Closing | Precision Sewer Inspections",
+   "ogTitle": "Sewer Scope Before Buying a House | Precision Sewer Inspections",
    "ogDescription": "Don't skip the sewer scope during your home purchase. Here's why it could save you thousands.",
    "ogUrl": "https://precisionsewerinspections.com/resources/home-buying-sewer-inspection",
    "ogImage": "https://precisionsewerinspections.com/og-image.png",
@@ -2988,8 +2989,8 @@
      ]
     }
    ],
-   "words": 800,
-   "textSha": "bfa170370b5c098c",
+   "words": 845,
+   "textSha": "5516ea3f85ea08aa",
    "links": [
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
@@ -3291,9 +3292,9 @@
   },
   "/llms.txt": {
    "status": 200,
-   "sha": "13789558210c5f9c",
-   "bytes": 10437,
-   "body": "# Precision Sewer Inspections\n\n> Precision Sewer Inspections (PSI) provides sewer camera inspections, recorded video, written findings, and explanations of inspection limits for homeowners, buyers, realtors, property managers, and contractors in Central Indiana. Confirm the job address, access, inspection scope, price, and documentation delivery before booking. Sister company Indiana Drain Company (IDC) offers optional service separately from PSI's inspection findings.\n\n- Phone: (317) 620-3858\n- Email: booking@precisionsewerinspections.com\n- Service area: Central Indiana; confirm the specific job address\n- Book online: https://precisionsewerinspections.com/contact\n\n## Published standard inspection prices\n- Sewer Scope w/ HD Video: $159.00 USD total. Standard cleanout access.\n- Sewer Scope — Toilet Pull Access: $224.00 USD total. +$65 includes toilet pull/reset, new wax ring, and supply line.\n- Sewer Scope — Roof Vent Access: $209.00 USD total. +$50 via plumbing vent pipe.\n- Includes HD video, written findings, one-business-day delivery and a phone consultation for the standard scope.\n- Optional add-ons, additional lines, cleaning and contractor lining documentation are scoped and priced separately. Access or obstructions can limit coverage; unseen sections are not reported as clear.\n- [Full pricing and access conditions](https://precisionsewerinspections.com/pricing). Confirm the total and appointment availability before booking.\n\n## Core pages\n- [Book an Inspection](https://precisionsewerinspections.com/contact): Confirm inspection scope, site access, price, and documentation delivery before booking.\n- [Services](https://precisionsewerinspections.com/services): Camera inspections for residential and commercial properties, with inspection coverage and access options explained.\n- [Pricing](https://precisionsewerinspections.com/pricing): Posted standard inspection and access pricing. Confirm the total for your scope; contractor lining work requires project-specific pricing.\n- [Contractor Lateral Lining Inspections](https://precisionsewerinspections.com/contractors/lateral-lining-inspections): Pre-lining and post-lining camera documentation for contractors arranging sanitary sewer lateral rehabilitation in Citizens Energy Group's service area. PSI confirms the location, recording scope, deliverables, and price for the project.\n- [Free Video Second Opinion](https://precisionsewerinspections.com/video-review): Have existing inspection footage explained at no charge, with no service purchase required.\n- [Utility Locating](https://precisionsewerinspections.com/locating): Sewer-line and underground locating scope, approximate findings, and limitations.\n- [Inspection and Service](https://precisionsewerinspections.com/inspection-and-service): How PSI and IDC work together, optional cleaning and pump services, and customer choice.\n- [About](https://precisionsewerinspections.com/about): PSI's inspection approach, inspector information, and optional service through IDC.\n- [FAQ](https://precisionsewerinspections.com/faq): Questions about inspection coverage, access, findings, and limitations.\n\n## Service-area pages\n- [Sewer Inspection in Indianapolis, IN](https://precisionsewerinspections.com/sewer-inspection/indianapolis-in): Camera inspection information for Indianapolis, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Carmel, IN](https://precisionsewerinspections.com/sewer-inspection/carmel-in): Camera inspection information for Carmel, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Fishers, IN](https://precisionsewerinspections.com/sewer-inspection/fishers-in): Camera inspection information for Fishers, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Noblesville, IN](https://precisionsewerinspections.com/sewer-inspection/noblesville-in): Camera inspection information for Noblesville, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Greenwood, IN](https://precisionsewerinspections.com/sewer-inspection/greenwood-in): Camera inspection information for Greenwood, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Avon, IN](https://precisionsewerinspections.com/sewer-inspection/avon-in): Camera inspection information for Avon, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Plainfield, IN](https://precisionsewerinspections.com/sewer-inspection/plainfield-in): Camera inspection information for Plainfield, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Brownsburg, IN](https://precisionsewerinspections.com/sewer-inspection/brownsburg-in): Camera inspection information for Brownsburg, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Zionsville, IN](https://precisionsewerinspections.com/sewer-inspection/zionsville-in): Camera inspection information for Zionsville, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Geist, IN](https://precisionsewerinspections.com/sewer-inspection/geist-indianapolis-in): Camera inspection information for Geist, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Westfield, IN](https://precisionsewerinspections.com/sewer-inspection/westfield-in): Camera inspection information for Westfield, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Franklin, IN](https://precisionsewerinspections.com/sewer-inspection/franklin-in): Camera inspection information for Franklin, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Greenfield, IN](https://precisionsewerinspections.com/sewer-inspection/greenfield-in): Camera inspection information for Greenfield, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [All service areas](https://precisionsewerinspections.com/areas)\n\n## Resources and guides\n- [Why Sewer Inspections Matter: Protecting Your Home Investment](https://precisionsewerinspections.com/resources/why-sewer-inspections-matter): Learn why a sewer scope inspection is one of the smartest investments you can make when buying or maintaining a home.\n- [5 Common Sewer Problems in Central Indiana Homes](https://precisionsewerinspections.com/resources/common-sewer-problems-indiana): Central Indiana's clay pipe infrastructure creates unique challenges. Here are the most common issues we find during inspections.\n- [What to Expect During a Sewer Scope Inspection](https://precisionsewerinspections.com/resources/what-to-expect-during-inspection): A step-by-step guide to what happens during a professional sewer camera inspection, from booking to report delivery.\n- [Sewer Line Maintenance: 7 Tips Every Homeowner Should Know](https://precisionsewerinspections.com/resources/sewer-maintenance-tips): Simple preventive measures to keep your sewer line healthy and avoid costly emergency repairs.\n- [Buying a Home? Why You Need a Sewer Inspection Before Closing](https://precisionsewerinspections.com/resources/home-buying-sewer-inspection): Don't skip the sewer scope during your home purchase. Here's why it could save you thousands.\n\n## Contractor project responsibilities\n- PSI provides the agreed camera recording and independent findings. Contractor lining documentation, pricing, recording coverage, format, and delivery are confirmed for the particular project.\n- Citizens' lateral-lining process requires pre-repair and post-repair video. Pre-repair recording covers all sections to be reused, shows issues clearly, includes footage measurements, and records toward and away from the sanitary sewer.\n- The contractor names the pre-repair file with the address and a before indication, uploads to the designated Box.com folder, and notifies REACH@CitizensEnergyGroup.com. After installation, the contractor uploads post-repair video and requests Citizens' lateral inspection.\n- The project team handles the application, applicable variance, installation, uploads, utility notifications, and inspection request. Citizens controls review and acceptance. PSI does not issue permits or guarantee acceptance.\n- Source details: Citizens' lateral-lining fact sheet is revised July 14, 2026. The 2026 sanitary standards manual is revised January 2026; section 404.06 requires case-by-case utility variance approval. Links checked October 10, 2026.\n- [Citizens lateral-lining fact sheet (PDF)](https://info.citizensenergygroup.com/hubfs/site/permits%20and%20forms%20documents/Sanitary-Sewer-Lateral-Lining-Fact-Sheet.pdf)\n- [Citizens permits, forms, and inspection requests](https://info.citizensenergygroup.com/permits-and-forms)\n- [Citizens 2026 sanitary standards manual (PDF)](https://info.citizensenergygroup.com/hubfs/site/permits%20and%20forms%20documents/2026%20Sanitary%20Standards%20Manual.pdf)\n\n## Inspection independence and optional service\n- PSI and IDC are sister companies under shared ownership. PSI inspects residential and commercial drains and sewers, accessible household and pool pumps, and ordinary liquid lines within its equipment and expertise. Separately approved hydro jetting is available; specialized systems require a suitable specialist.\n- IDC is the service arm of the shared team. Repair consultation and contractor recommendations are discussed only when requested. Any relevant relationship is disclosed, and customers remain free to choose IDC, another provider, or no further service. Findings do not depend on a service purchase.\n- Cleaning or other work needed to improve inspection access is explained, priced, and authorized separately. Obstructions or access limits can prevent complete coverage; PSI documents those limits.\n- Confirm report delivery with PSI when booking. Contractor lining documentation follows the agreed project scope rather than a blanket price or delivery promise.\n"
+   "sha": "8d95329a306cd561",
+   "bytes": 10663,
+   "body": "# Precision Sewer Inspections\n\n> Precision Sewer Inspections (PSI) provides sewer camera inspections, recorded video, written findings, and explanations of inspection limits for homeowners, buyers, realtors, property managers, and contractors in Central Indiana. Confirm the job address, access, inspection scope, price, and documentation delivery before booking. Sister company Indiana Drain Company (IDC) offers optional service separately from PSI's inspection findings.\n\n- Phone: (317) 620-3858\n- Email: booking@precisionsewerinspections.com\n- Service area: Central Indiana; confirm the specific job address\n- Book online: https://precisionsewerinspections.com/contact\n\n## Published standard inspection prices\n- Sewer Scope w/ HD Video: $159.00 USD total. Standard cleanout access.\n- Sewer Scope — Toilet Pull Access: $224.00 USD total. +$65 includes toilet pull/reset, new wax ring, and supply line.\n- Sewer Scope — Roof Vent Access: $209.00 USD total. +$50 via plumbing vent pipe.\n- Includes HD video, written findings, one-business-day delivery and a phone consultation for the standard scope.\n- Optional add-ons, additional lines, cleaning and contractor lining documentation are scoped and priced separately. Access or obstructions can limit coverage; unseen sections are not reported as clear.\n- [Full pricing and access conditions](https://precisionsewerinspections.com/pricing). Confirm the total and appointment availability before booking.\n\n## Core pages\n- [Book an Inspection](https://precisionsewerinspections.com/contact): Confirm inspection scope, site access, price, and documentation delivery before booking.\n- [Services](https://precisionsewerinspections.com/services): Camera inspections for residential and commercial properties, with inspection coverage and access options explained.\n- [Pricing](https://precisionsewerinspections.com/pricing): Posted standard inspection and access pricing. Confirm the total for your scope; contractor lining work requires project-specific pricing.\n- [Contractor Lateral Lining Inspections](https://precisionsewerinspections.com/contractors/lateral-lining-inspections): Pre-lining and post-lining camera documentation for contractors arranging sanitary sewer lateral rehabilitation in Citizens Energy Group's service area. PSI confirms the location, recording scope, deliverables, and price for the project.\n- [Realtors and Home Buyers](https://precisionsewerinspections.com/realtors): Buyer and pre-listing sewer scope inspections for real estate agents and their clients, with HD video and a written report within one business day.\n- [Free Video Second Opinion](https://precisionsewerinspections.com/video-review): Have existing inspection footage explained at no charge, with no service purchase required.\n- [Utility Locating](https://precisionsewerinspections.com/locating): Sewer-line and underground locating scope, approximate findings, and limitations.\n- [Inspection and Service](https://precisionsewerinspections.com/inspection-and-service): How PSI and IDC work together, optional cleaning and pump services, and customer choice.\n- [About](https://precisionsewerinspections.com/about): PSI's inspection approach, inspector information, and optional service through IDC.\n- [FAQ](https://precisionsewerinspections.com/faq): Questions about inspection coverage, access, findings, and limitations.\n\n## Service-area pages\n- [Sewer Inspection in Indianapolis, IN](https://precisionsewerinspections.com/sewer-inspection/indianapolis-in): Camera inspection information for Indianapolis, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Carmel, IN](https://precisionsewerinspections.com/sewer-inspection/carmel-in): Camera inspection information for Carmel, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Fishers, IN](https://precisionsewerinspections.com/sewer-inspection/fishers-in): Camera inspection information for Fishers, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Noblesville, IN](https://precisionsewerinspections.com/sewer-inspection/noblesville-in): Camera inspection information for Noblesville, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Greenwood, IN](https://precisionsewerinspections.com/sewer-inspection/greenwood-in): Camera inspection information for Greenwood, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Avon, IN](https://precisionsewerinspections.com/sewer-inspection/avon-in): Camera inspection information for Avon, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Plainfield, IN](https://precisionsewerinspections.com/sewer-inspection/plainfield-in): Camera inspection information for Plainfield, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Brownsburg, IN](https://precisionsewerinspections.com/sewer-inspection/brownsburg-in): Camera inspection information for Brownsburg, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Zionsville, IN](https://precisionsewerinspections.com/sewer-inspection/zionsville-in): Camera inspection information for Zionsville, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Geist, IN](https://precisionsewerinspections.com/sewer-inspection/geist-indianapolis-in): Camera inspection information for Geist, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Westfield, IN](https://precisionsewerinspections.com/sewer-inspection/westfield-in): Camera inspection information for Westfield, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Franklin, IN](https://precisionsewerinspections.com/sewer-inspection/franklin-in): Camera inspection information for Franklin, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [Sewer Inspection in Greenfield, IN](https://precisionsewerinspections.com/sewer-inspection/greenfield-in): Camera inspection information for Greenfield, Indiana homeowners, buyers, and realtors. Confirm the job address and inspection scope with PSI.\n- [All service areas](https://precisionsewerinspections.com/areas)\n\n## Resources and guides\n- [Why Sewer Inspections Matter: Protecting Your Home Investment](https://precisionsewerinspections.com/resources/why-sewer-inspections-matter): Learn why a sewer scope inspection is one of the smartest investments you can make when buying or maintaining a home.\n- [5 Common Sewer Problems in Central Indiana Homes](https://precisionsewerinspections.com/resources/common-sewer-problems-indiana): Central Indiana's clay pipe infrastructure creates unique challenges. Here are the most common issues we find during inspections.\n- [What to Expect During a Sewer Scope Inspection](https://precisionsewerinspections.com/resources/what-to-expect-during-inspection): A step-by-step guide to what happens during a professional sewer camera inspection, from booking to report delivery.\n- [Sewer Line Maintenance: 7 Tips Every Homeowner Should Know](https://precisionsewerinspections.com/resources/sewer-maintenance-tips): Simple preventive measures to keep your sewer line healthy and avoid costly emergency repairs.\n- [Buying a Home? Why You Need a Sewer Inspection Before Closing](https://precisionsewerinspections.com/resources/home-buying-sewer-inspection): Don't skip the sewer scope during your home purchase. Here's why it could save you thousands.\n\n## Contractor project responsibilities\n- PSI provides the agreed camera recording and independent findings. Contractor lining documentation, pricing, recording coverage, format, and delivery are confirmed for the particular project.\n- Citizens' lateral-lining process requires pre-repair and post-repair video. Pre-repair recording covers all sections to be reused, shows issues clearly, includes footage measurements, and records toward and away from the sanitary sewer.\n- The contractor names the pre-repair file with the address and a before indication, uploads to the designated Box.com folder, and notifies REACH@CitizensEnergyGroup.com. After installation, the contractor uploads post-repair video and requests Citizens' lateral inspection.\n- The project team handles the application, applicable variance, installation, uploads, utility notifications, and inspection request. Citizens controls review and acceptance. PSI does not issue permits or guarantee acceptance.\n- Source details: Citizens' lateral-lining fact sheet is revised July 14, 2026. The 2026 sanitary standards manual is revised January 2026; section 404.06 requires case-by-case utility variance approval. Links checked October 10, 2026.\n- [Citizens lateral-lining fact sheet (PDF)](https://info.citizensenergygroup.com/hubfs/site/permits%20and%20forms%20documents/Sanitary-Sewer-Lateral-Lining-Fact-Sheet.pdf)\n- [Citizens permits, forms, and inspection requests](https://info.citizensenergygroup.com/permits-and-forms)\n- [Citizens 2026 sanitary standards manual (PDF)](https://info.citizensenergygroup.com/hubfs/site/permits%20and%20forms%20documents/2026%20Sanitary%20Standards%20Manual.pdf)\n\n## Inspection independence and optional service\n- PSI and IDC are sister companies under shared ownership. PSI inspects residential and commercial drains and sewers, accessible household and pool pumps, and ordinary liquid lines within its equipment and expertise. Separately approved hydro jetting is available; specialized systems require a suitable specialist.\n- IDC is the service arm of the shared team. Repair consultation and contractor recommendations are discussed only when requested. Any relevant relationship is disclosed, and customers remain free to choose IDC, another provider, or no further service. Findings do not depend on a service purchase.\n- Cleaning or other work needed to improve inspection access is explained, priced, and authorized separately. Obstructions or access limits can prevent complete coverage; PSI documents those limits.\n- Confirm report delivery with PSI when booking. Contractor lining documentation follows the agreed project scope rather than a blanket price or delivery promise.\n"
   },
   "/sitemap.xml": {
    "status": 200,

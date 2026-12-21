@@ -1,5 +1,6 @@
 ---
 title: "What to Expect During a Sewer Scope Inspection"
+seoTitle: "What to Expect at a Sewer Scope"
 description: "A step-by-step guide to what happens during a professional sewer camera inspection, from booking to report delivery."
 date: "2026-03-05"
 author: "Precision Sewer Inspections"

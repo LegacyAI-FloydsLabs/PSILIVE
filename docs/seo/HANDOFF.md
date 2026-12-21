@@ -47,6 +47,7 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 - EXTERNAL_AUTHORITY: owner sign-ins for the other listings and Reddit (R6, R7).
 
 - EXTERNAL_AUTHORITY: connect Search Console (audit F-7).
+- PR #42 (packet P-8, titles and descriptions) was prepared to be held until 2027-01-13; the owner merged it on 2026-12-21 at 12:44 AM EST, and it is live (`dpl_3Gdofo7YiHQKL1iRQjdZtaH5jpr2`). Look again 28 days after that release, on 2027-01-18 (LEDGER section 8).
 
 ## Next action
 Owner: approve the two posts with the chosen website images (P-3, P-4), connect Search Console. Assistant: re-sync Bing Places; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.
