@@ -46,7 +46,7 @@ Filled 2026-12-20 from the agnostic package's `shared/BUSINESS-PROFILE.md`. Sour
 
 | Source | State | Evidence | Next step |
 | --- | --- | --- | --- |
-| Search Console property | Missing | No Search Console source is connected in the analytics connector; `GOOGLE_SITE_VERIFICATION` is not set in Vercel | Owner: open Search Console signed in as the profile's Google account, add `precisionsewerinspections.com`, choose the HTML tag method and report the code. The site renders it from `GOOGLE_SITE_VERIFICATION` with no code change |
+| Search Console property | Missing | No Search Console source is connected in the analytics connector; `GOOGLE_SITE_VERIFICATION` is not set in Vercel | Owner: open Search Console signed in as the profile's Google account, add `https://precisionsewerinspections.com/` as a URL-prefix property (not a Domain property, which offers DNS verification only), choose the HTML tag method and report the code. The site renders it from `GOOGLE_SITE_VERIFICATION` with no code change |
 | Google Business Profile (manager access) | Connected | Profile read signed in: verified; fields, reviews, performance and review link returned | None |
 | Business Profile API access for a data tool | Missing | The analytics connector's Business Profile source lists one location, and it is not PSI | Owner: add the PSI profile's Google login to that connector, or approve the API request in the data tool brief |
 | Analytics property | Connected | The PSI property returned sessions for 2026-11-23 to 2026-12-20; the live site loads tag `G-7SQJSKFHXC` and sent a `phone_click` hit in a blocked test | None |

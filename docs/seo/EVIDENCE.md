@@ -57,4 +57,7 @@ R12 | Google Drive read of both packages (agnostic 0.5.0, branded 0.3.3), 2026-1
 R12 | Analytics query, PSI property, 2026-11-23 to 2026-12-20 against the prior 28 days (host `vm`) | 183 sessions (121); Google organic 36 (21); all key events 0 | PASS (data pulled)
 R12 | Google Business Profile read signed in, read-only, on Mac-mini.local (probed with `hostname`), 2026-12-20 | Verified; description 750 characters, cut off, name without the final S; open 24 hours; 5.0 from 15 reviews; 1,319 views and 40 interactions July to December | PASS (data pulled; nothing changed)
 R12 | Character counts of the drafts (host `vm`) | Description 741; posts 388 and 241; titles 68 to 72 | PASS
-R12 | Owner approval of packets P-1 to P-7 | None given yet | OPEN
+R12 | Owner approval of packets | P-1 and P-2 approved 2026-12-20; P-3 to P-7 not approved | OPEN for P-3 to P-7
+R12 | P-1 applied on the Google Business Profile, Mac-mini.local (probed with `hostname`), 2026-12-20 11:08 PM EST; field read back | Editor counter "741/750" before saving; after saving "Your edit is pending", then the description field showed the new text alone | PASS
+R12 | P-2 applied the same way, 11:10 PM EST; field read back | CURRENT the `www` address, PENDING the tagged canonical address, "Your edit is pending. It usually takes up to 10 minutes to be reviewed." | Superseded by the next row
+R12 | Fresh load of the profile editor, 2026-12-20 11:16 PM EST | Description field: the new 741-character text; website field: the tagged canonical address; no pending notice on either | PASS
