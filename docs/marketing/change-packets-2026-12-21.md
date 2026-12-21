@@ -4,7 +4,7 @@ Follows `change-packets-2026-12-20.md`. Same packages (agnostic 0.5.0, branded 0
 
 | Packet | Finding | Surface | State |
 | --- | --- | --- | --- |
-| P-8 | F-4 (two tracked searches), F-12 (long titles) | Site titles, descriptions, one internal link, `llms.txt` | Draft complete in draft PR from `claude/search-pack-2026-12-21`; held until 2027-01-13 |
+| P-8 | F-4 (two tracked searches), F-12 (long titles) | Site titles, descriptions, one internal link, `llms.txt` | Released 2026-12-21 12:44 AM EST by owner merge of PR #42 (`5960a32`, production `dpl_3Gdofo7YiHQKL1iRQjdZtaH5jpr2`), ahead of the 2027-01-13 hold date; read back live |
 
 ## P-8: site titles and descriptions outside P-6
 
@@ -86,9 +86,9 @@ Pre-flight: no new fact, price, review, area or address. No new link to Indiana 
 
 ```
 specialist: search-content-and-pages
-state: Draft complete
-deliverable: docs/marketing/change-packets-2026-12-21.md; draft PR from claude/search-pack-2026-12-21
+state: Verified
+deliverable: docs/marketing/change-packets-2026-12-21.md; PR #42, merged 2026-12-21
 evidence: titles, descriptions, H1s, JSON-LD, links PROBED 2026-12-21 on production; lengths counted from the built pages
-blocker: HOLD until 2027-01-13 (LEDGER section 6 item 3); owner approval of the exact text
-next: owner approves or edits P-8 together with P-6
+blocker: none; released by owner merge ahead of the hold date. Live read-back PROBED 2026-12-21 12:50 AM EST: 37 sitemap pages 200, new titles present
+next: look again 2027-01-18; P-6 (home and city titles) stays held; owner questions 1 and 2 remain open
 ```
