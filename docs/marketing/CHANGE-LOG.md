@@ -6,6 +6,7 @@ Times are US Eastern (Indianapolis). Analytics numbers are sessions from the sit
 
 | Applied | Surface | Change | Record | Measure to watch | Baseline | Look again | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | Website | Availability line changed to "Call or Book Online 24/7" on the home page and `/contact`; business structured data gains opening hours, all days 00:00 to 23:59 (packet P-5, PR #44) | Owner merge 2026-12-20 | None; consistency fix | Site stated no hours | 2027-01-17 | |
 | 2026-12-20 | Google Business Profile | Website link changed from the `www` address to the canonical address with `utm_campaign=gbp-profile` (packet P-2). Accepted by Google | Owner approval 2026-12-20 | Analytics sessions with campaign `gbp-profile` | Not measurable before | 2027-01-17 | |
 | 2026-12-20 | Google Business Profile | Description replaced: correct name, price, inclusions, PSI/IDC relationship, eight counties (packet P-1). Accepted by Google | Owner approval 2026-12-20 | Profile interactions per month | 4 to 13 (July to December 2026) | 2027-01-17 | |
 | 2026-12-20 | Bing Places | Listing imported from the Google Business Profile; Bing reports verified, publishing in 7 to 12 days | PR #40 | Listing shows as Published | Not published | 2027-01-01 | |

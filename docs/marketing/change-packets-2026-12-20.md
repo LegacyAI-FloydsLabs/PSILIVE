@@ -8,9 +8,9 @@ Google rules relied on are from the packages' `shared/GOOGLE-FACTS.md` (each che
 | --- | --- | --- | --- |
 | P-1 | F-1 | Google Business Profile, description | Applied 2026-12-20; Google accepted it (read back) |
 | P-2 | F-6 | Google Business Profile, website link | Applied 2026-12-20; Google accepted it (read back) |
-| P-3 | F-10 | Google Business Profile, post (home buyers) | Photo chosen from Google Drive 2026-12-21, waiting for approval of the exact post |
-| P-4 | F-10 | Google Business Profile, post (second opinion) | Photo chosen from Google Drive 2026-12-21, waiting for approval of the exact post |
-| P-5 | F-2 | Hours on the profile and the site | Fact received; profile already correct; site change in a pull request |
+| P-3 | F-10 | Google Business Profile, post (home buyers) | Website image chosen 2026-12-21, waiting for approval of the exact post |
+| P-4 | F-10 | Google Business Profile, post (second opinion) | Website image chosen 2026-12-21, waiting for approval of the exact post |
+| P-5 | F-2 | Hours on the profile and the site | Verified: profile already correct; site released in PR #44 |
 | P-6 | F-4, F-5 | Site titles | Draft complete, held until 2027-01-13 |
 | P-7 | F-3 | Nextdoor listing, address and hours | Draft complete, needs the owner's sign-in |
 
@@ -68,7 +68,7 @@ type: Update
 text: Buying a home in Central Indiana? A sewer scope shows the condition of the accessible sewer line before you close. Precision Sewer Inspections records HD video, writes up the findings in plain language and delivers them within one business day. A standard scope with cleanout access is $159. We tell you what we saw and what we could not see. Book online and choose your appointment time.
 button: Book
 link: https://precisionsewerinspections.com/contact?utm_source=google&utm_medium=organic&utm_campaign=gbp-post-2026-12-home-buyers
-media: a PSI job photo from the shared job folders in Google Drive (file dated 2026-12-18): the inspection camera reel and monitor on a drop cloth beside an open basement cleanout. No people, address, vehicle or signage in the frame. The file is renamed before upload because its name holds a customer street address
+media: the website's home page photo, `public/images/tech_hero.jpg` (owner instruction 2026-12-21: use images from the website or the Google Business Profile, not the Drive job photos)
 proposed_time: UNKNOWN. The profile has too few interactions per day to derive a best time; any weekday morning
 approval: pending
 measure_to_watch: sessions with this campaign tag; profile interactions in the following 7 days
@@ -86,7 +86,7 @@ type: Update
 text: Already have sewer camera video from another company? Send it to Precision Sewer Inspections for a free second opinion. We explain what is visible in the footage and what the footage cannot show. No inspection or repair purchase is required.
 button: Learn more
 link: https://precisionsewerinspections.com/video-review?utm_source=google&utm_medium=organic&utm_campaign=gbp-post-2026-12-second-opinion
-media: a PSI job photo from the shared job folders in Google Drive (file dated 2026-12-17): a cast-iron sewer line and cleanout plug in a crawl space. No people, address or signage in the frame. The file is renamed before upload because its name holds a customer street address
+media: the company logo from the website, `public/og-image.png` (owner instruction 2026-12-21, as above)
 proposed_time: one week after P-3
 approval: pending
 measure_to_watch: sessions with this campaign tag; second-opinion requests in the following 7 days
@@ -120,12 +120,13 @@ field_changes:
    before: five daily slots, 7:00 AM to 7:30 PM
    after: unchanged
 evidence: audit F-2; owner statements 2026-12-20
-approval: the owner approves by merging the pull request
-write_status: in a pull request, not released
+approval: owner, by merging PR #44 on 2026-12-20
+write_status: released 2026-12-20 11:45 PM EST, production deployment `dpl_Hriy8f4LqYem653tyZFDTe551ATn`
+read_back_verified: yes. Live home page and /contact show the new line; home page JSON-LD holds the opening hours (2026-12-20 11:55 PM EST)
 measure_to_watch: none; this is a consistency fix
 look_again_on: 28 days after release
 rollback: revert the commit
-state: Awaiting release
+state: Verified
 ```
 
 ## P-6: site titles (held)
@@ -190,5 +191,5 @@ state: Draft complete
 deliverable: docs/marketing/change-packets-2026-12-20.md
 evidence: before values PROBED 2026-12-20 (profile, signed in; live site); P-7 before read 2026-12-16; Bing text INFERRED
 blocker: P-7 MISSING_ACCESS (Nextdoor sign-in); P-3 and P-4 need the owner to approve the exact post with its photo
-next: re-sync Bing Places; the owner approves the two posts with the photos chosen from Google Drive on 2026-12-21
+next: re-sync Bing Places; the owner approves the two posts with the website images chosen on 2026-12-21
 ```
