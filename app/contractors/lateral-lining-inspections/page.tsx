@@ -11,7 +11,7 @@ import { T } from '@/components/diversity/diversity-provider'
 
 const pagePath = '/contractors/lateral-lining-inspections'
 const title = 'Lateral Lining Camera Inspections for Contractors | PSI'
-const description = 'Pre- and post-lining camera inspections for contractors working in Citizens Energy Group’s service area. Call PSI at (317) 620-3858 to discuss your project.'
+const description = 'Pre- and post-lining camera inspections for contractors working in Citizens Energy Group’s service area. Call PSI at (317) 620-3858 about your project.'
 export const metadata: Metadata = {
   title: { absolute: title }, description,
   alternates: { canonical: pagePath },

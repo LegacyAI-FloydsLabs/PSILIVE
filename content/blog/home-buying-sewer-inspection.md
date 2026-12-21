@@ -1,5 +1,6 @@
 ---
 title: "Buying a Home? Why You Need a Sewer Inspection Before Closing"
+seoTitle: "Sewer Scope Before Buying a House"
 description: "Don't skip the sewer scope during your home purchase. Here's why it could save you thousands."
 date: "2026-02-20"
 author: "Precision Sewer Inspections"

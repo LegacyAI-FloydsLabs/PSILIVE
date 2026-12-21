@@ -38,6 +38,9 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 - EXTERNAL_AUTHORITY: a Search Console verification code for `GOOGLE_SITE_VERIFICATION` (R4).
 - EXTERNAL_AUTHORITY: owner sign-ins for the other listings and Reddit (R6, R7).
 
+## Google Search pack (2026-12-21)
+Draft PR from `claude/search-pack-2026-12-21`: titles, descriptions, two tracked-search pages, `llms.txt` Realtors line. Record and owner questions Q1 to Q3: LEDGER section 8. Look again 2027-01-18.
+
 ## Next action
 Assistant: check Bing Places for Published status and Bing Webmaster Tools for sitemap processing and index coverage after 2026-12-27. Owner: say whether a labelled test second-opinion request may be sent on the live site to confirm R11 delivery.
 

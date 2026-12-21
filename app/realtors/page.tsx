@@ -19,7 +19,7 @@ import { T } from '@/components/diversity/diversity-provider'
 const BBB_PROFILE_URL =
   'https://www.bbb.org/us/in/indianapolis/profile/sewer-inspection/precision-sewer-inspection-llc-0382-90068319'
 
-export const metadata = pageMetadata("/realtors", "Sewer Camera Inspections for Real Estate Transactions", "Arrange buyer or pre-listing sewer camera inspections in Central Indiana. PSI provides recorded evidence, written findings and explanations for agents and clients.")
+export const metadata = pageMetadata("/realtors", "Real Estate Sewer Scope Inspections", "Arrange buyer or pre-listing sewer scope inspections in Central Indiana. PSI gives agents and clients recorded evidence, written findings and explanations.")
 
 
 const trustItems = [
@@ -343,6 +343,12 @@ export default function RealtorsPage() {
               title="Questions agents ask us"
             />
             <RealtorFaq faqs={REALTOR_FAQS} />
+            <p className="mt-8 text-center text-gray-600">
+              <T>Sharing this with a buyer?</T>{' '}
+              <Link href="/resources/home-buying-sewer-inspection" className="text-primary-700 underline hover:text-primary-800">
+                <T>Read why buyers get a sewer inspection before closing</T>
+              </Link>
+            </p>
           </div>
         </section>
 

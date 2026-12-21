@@ -1,5 +1,6 @@
 ---
 title: "Why Sewer Inspections Matter: Protecting Your Home Investment"
+seoTitle: "Why Sewer Inspections Matter"
 description: "Learn why a sewer scope inspection is one of the smartest investments you can make when buying or maintaining a home."
 date: "2026-03-15"
 author: "Precision Sewer Inspections"
@@ -35,4 +36,4 @@ A professional sewer scope inspection starts at $159 and provides an HD video as
 
 A professional sewer scope inspection provides HD video evidence of your pipe's condition. You'll see exactly what's happening inside your sewer line — no guesswork, no assumptions. Your report includes condition ratings, identified issues, screenshots from the video, and plain-English explanations of everything found.
 
-At [Precision Sewer Inspections](https://www.precisionsewerinspections.com), we serve all of Central Indiana with honest, unbiased assessments. PSI documents the evidence first. If you want help taking the next step, our sister company, Indiana Drain Company, offers optional services with a separate quote and your approval. [Book your inspection today](/contact) and see what's really in your pipes.
+At [Precision Sewer Inspections](https://precisionsewerinspections.com), we serve all of Central Indiana with honest, unbiased assessments. PSI documents the evidence first. If you want help taking the next step, our sister company, Indiana Drain Company, offers optional services with a separate quote and your approval. [Book your inspection today](/contact) and see what's really in your pipes.

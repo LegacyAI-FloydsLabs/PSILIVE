@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug)
   if (!post) return { title: 'Post Not Found' }
 
-  const metadata = pageMetadata(`/resources/${slug}`, post.title, post.description)
+  const metadata = pageMetadata(`/resources/${slug}`, post.seoTitle || post.title, post.description)
   return {
     ...metadata,
     openGraph: {

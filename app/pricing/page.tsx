@@ -72,7 +72,7 @@ const PRICING_CARDS = [
   }
 ]
 
-export const metadata = pageMetadata('/pricing', 'Sewer Inspection Pricing', `Indianapolis sewer scopes from $${STANDARD_PRICE} with cleanout access, HD video and written findings. Compare access charges and confirm your price before booking.`)
+export const metadata = pageMetadata('/pricing', 'Sewer Camera Inspection Cost', `Indianapolis sewer scopes from $${STANDARD_PRICE} with cleanout access, HD video and written findings. Compare access charges and confirm your price before booking.`)
 
 
 export default function PricingPage() {

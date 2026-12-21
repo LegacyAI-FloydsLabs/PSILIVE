@@ -1,7 +1,7 @@
 import PageSchema from '@/components/page-schema'
 import { pageMetadata } from '@/lib/page-metadata'
 
-const PAGE_TITLE = "Sewer Camera Inspection Questions and Answers"
+const PAGE_TITLE = "Sewer Inspection FAQ"
 const PAGE_DESCRIPTION = "Find answers about PSI sewer camera inspections, access, video, reports, costs and optional next steps. Call (317) 620-3858 to discuss your property."
 export const metadata = pageMetadata("/faq", PAGE_TITLE, PAGE_DESCRIPTION)
 
