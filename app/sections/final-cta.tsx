@@ -35,11 +35,11 @@ export default function FinalCTA() {
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: '#fff', opacity: 0.9 }}>
           <Phone size={18} strokeWidth={1.5} color="currentColor" />
-          <a href={`tel:${COMPANY_INFO?.phoneRaw ?? ''}`} style={{ fontWeight: 600, color: '#fff', textDecoration: 'none' }}>
+          <a href={`tel:${COMPANY_INFO?.phoneRaw ?? ''}`} style={{ fontWeight: 600, color: '#fff', textDecoration: 'none', whiteSpace: 'nowrap' }}>
             {COMPANY_INFO?.phone ?? ''}
           </a>
           <span style={{ margin: '0 8px', opacity: 0.5 }}>|</span>
-          <span><T>Available 7 Days a Week</T></span>
+          <span><T>Call or Book Online 24/7</T></span>
         </div>
 
       </div>

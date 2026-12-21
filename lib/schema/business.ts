@@ -48,6 +48,14 @@ export function businessSchema() {
       addressRegion: COMPANY_INFO.state,
       addressCountry: 'US',
     },
+    // Matches the Google Business Profile: calls answered and online booking open at any hour (owner confirmed 2026-12-20).
+    // Scheduled appointment slots keep their own hours in lib/google-calendar.ts; other times are arranged by phone.
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
     areaServed: SERVICE_AREA_LINKS.map(({ name }) => ({ '@type': 'City', name: `${name}, Indiana` })),
     image: `${SITE_URL}/og-image.png`,
     logo: `${SITE_URL}/logo.png`,
