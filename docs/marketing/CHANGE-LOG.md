@@ -6,6 +6,8 @@ Times are US Eastern (Indianapolis). Analytics numbers are sessions from the sit
 
 | Applied | Surface | Change | Record | Measure to watch | Baseline | Look again | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | Google Business Profile | Website link changed from the `www` address to the canonical address with `utm_campaign=gbp-profile` (packet P-2). Accepted by Google | Owner approval 2026-12-20 | Analytics sessions with campaign `gbp-profile` | Not measurable before | 2027-01-17 | |
+| 2026-12-20 | Google Business Profile | Description replaced: correct name, price, inclusions, PSI/IDC relationship, eight counties (packet P-1). Accepted by Google | Owner approval 2026-12-20 | Profile interactions per month | 4 to 13 (July to December 2026) | 2027-01-17 | |
 | 2026-12-20 | Bing Places | Listing imported from the Google Business Profile; Bing reports verified, publishing in 7 to 12 days | PR #40 | Listing shows as Published | Not published | 2027-01-01 | |
 | 2026-12-20 | Bing Webmaster Tools | Site added and verified; sitemap submitted | PR #40 | Pages indexed by Bing; Bing organic sessions | Index count not yet reported; 2 sessions | 2027-01-17 (first look after 2026-12-27) | |
 | 2026-12-17 | Site | Next.js 16.5.2 and audit fixes | PR #39 | No search measure; guard: `seo-snapshot.mjs compare` | 0 regressions | None | Closed: PASS at release |
@@ -20,4 +22,4 @@ The baseline window ends four days after the two search batches, so it is mostly
 
 ## Waiting to be applied (not rows yet)
 
-Packets P-1 to P-7 in `change-packets-2026-12-20.md`. Each becomes a row here on the day it is applied and read back.
+Packets P-3 to P-7 in `change-packets-2026-12-20.md`. Each becomes a row here on the day it is applied and read back.

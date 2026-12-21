@@ -24,7 +24,7 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 - 2026-12-17: The owner merged PR #36 (hero photo and team section) at 8:37 AM. Ryan's card title set to "Lead Inspector" to match the existing section (assistant's reading of "make it match").
 - 2026-12-17: No partner is singled out: no reciprocal links to individual partner sites.
 
-- 2026-12-20: The owner merged PR #40 (Bing records).
+- 2026-12-20: The owner merged PR #40 (Bing records) and PR #41 (marketing records), and approved packets P-1 and P-2.
 - 2026-12-20: The marketing packages are applied as records and drafts in `docs/marketing/`; their agent prompts are not installed in this repository. Title changes (packet P-6) are held until 2027-01-13 under LEDGER section 6 item 3.
 
 ## Facts (provenance)
@@ -36,7 +36,7 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 ## Remaining work
 - R4: `GOOGLE_SITE_VERIFICATION` only, once a Search Console code exists. (IndexNow sent 2026-12-17; Bing tag live and Bing Webmaster Tools verified 2026-12-20.)
 - R11: a labelled test on 2026-12-20 delivered the staff copy to the owner's inbox; the second address's delivery is for its holder to confirm. The test record can be deleted in the admin.
-- R12: packets P-1 to P-7 in `docs/marketing/change-packets-2026-12-20.md` wait for the owner. Look-again dates are in `docs/marketing/CHANGE-LOG.md` (first: 2027-01-01).
+- R12: P-1 and P-2 were approved and applied on 2026-12-20 and both were accepted by Google (read back on a fresh load). Packets P-3 to P-7 in `docs/marketing/change-packets-2026-12-20.md` wait for the owner. Bing Places still to be re-synced after P-1. Look-again dates are in `docs/marketing/CHANGE-LOG.md` (first: 2027-01-01).
 - R5: confirm the Bing Places listing shows as Published (imported and verified 2026-12-20; Bing gives 7 to 12 days). R6 Reddit, R7 listing corrections.
 - Three high `npm audit` findings remain (prisma, `@prisma/config`, `effect`); the only offered fix is a breaking downgrade. (Next.js 16.5.2 released in PR #39.)
 
@@ -48,7 +48,7 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 - EXTERNAL_AUTHORITY: connect Search Console (audit F-7).
 
 ## Next action
-Owner: approve or edit packets P-1 (profile description) and P-2 (profile website link), state the hours, supply two job photos for the posts. Assistant: apply approved packets through the signed-in browser one field at a time, read back, log; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.
+Owner: state the hours, supply two job photos for the posts, connect Search Console. Assistant: re-sync Bing Places; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.
 
 ## What could not be verified
 - Why AI assistants recommend the site (no referral or citation data reachable).
