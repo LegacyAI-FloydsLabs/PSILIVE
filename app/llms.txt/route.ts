@@ -53,7 +53,7 @@ ${priceLines}
 - [Services](${base}/services): Camera inspections for residential and commercial properties, with inspection coverage and access options explained.
 - [Pricing](${base}/pricing): Posted standard inspection and access pricing. Confirm the total for your scope; contractor lining work requires project-specific pricing.
 - [Contractor Lateral Lining Inspections](${base}/contractors/lateral-lining-inspections): Pre-lining and post-lining camera documentation for contractors arranging sanitary sewer lateral rehabilitation in Citizens Energy Group's service area. PSI confirms the location, recording scope, deliverables, and price for the project.
-- [Real Estate Sewer Scope Inspections](${base}/realtors): Buyer and pre-listing sewer scope inspections for real estate agents and their clients, with HD video and a written report within one business day.
+- [Realtors and Home Buyers](${base}/realtors): Buyer and pre-listing sewer scope inspections for real estate agents and their clients, with HD video and a written report within one business day.
 - [Free Video Second Opinion](${base}/video-review): Have existing inspection footage explained at no charge, with no service purchase required.
 - [Utility Locating](${base}/locating): Sewer-line and underground locating scope, approximate findings, and limitations.
 - [Inspection and Service](${base}/inspection-and-service): How PSI and IDC work together, optional cleaning and pump services, and customer choice.

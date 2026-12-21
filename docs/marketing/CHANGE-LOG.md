@@ -1,0 +1,23 @@
+# Change log: Precision Sewer Inspections
+
+One row per change that went live, newest first. A change is added when it is applied and read back. "Look again" is 28 days after the change (7 for a profile post). On that date the measure is read again and the result written in the last column; the row is never rewritten.
+
+Times are US Eastern (Indianapolis). Analytics numbers are sessions from the site's Analytics property; the baseline window is 2026-11-23 to 2026-12-20 unless stated.
+
+| Applied | Surface | Change | Record | Measure to watch | Baseline | Look again | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | Bing Places | Listing imported from the Google Business Profile; Bing reports verified, publishing in 7 to 12 days | PR #40 | Listing shows as Published | Not published | 2027-01-01 | |
+| 2026-12-20 | Bing Webmaster Tools | Site added and verified; sitemap submitted | PR #40 | Pages indexed by Bing; Bing organic sessions | Index count not yet reported; 2 sessions | 2027-01-17 (first look after 2026-12-27) | |
+| 2026-12-17 | Site | Next.js 16.5.2 and audit fixes | PR #39 | No search measure; guard: `seo-snapshot.mjs compare` | 0 regressions | None | Closed: PASS at release |
+| 2026-12-17 | Site | Team photos: new hero image and About team section | PR #36 | Google organic sessions landing on `/about` | 0 | 2027-01-14 | |
+| 2026-12-16 | Site | Search visibility batch 2: breadcrumbs, noindex on utility pages, duplicate hosts redirected, lighter images | PR #35 | Google organic sessions, all pages | 36 (21 in the 28 days before) | 2027-01-13 | |
+| 2026-12-16 | Site | Search visibility batch 1: 16 structured data blocks, IndexNow key, staff copy of second-opinion requests | PR #33 | Google organic sessions; sessions from AI assistants (chatgpt.com and others) | 36; 0 (3 in the 28 days before) | 2027-01-13 | |
+| 2026-12-15 | Site | Analytics events for booking start, phone click, second-opinion request, booking and payment confirmed | PR #32 | First real event of each kind | 0 of each | 2027-01-12 | |
+
+## Reading the baseline honestly
+
+The baseline window ends four days after the two search batches, so it is mostly "before". Google organic sessions were already rising (21 to 36) before those releases could have had an effect; a further rise by 2027-01-13 is not proof the batches caused it. Search Console, once connected, gives impressions and position per page, which is the measure these rows need.
+
+## Waiting to be applied (not rows yet)
+
+Packets P-1 to P-7 in `change-packets-2026-12-20.md` and P-8 (site titles and descriptions, draft PR from `claude/search-pack-2026-12-21`, held until 2027-01-13) in `change-packets-2026-12-21.md`. Each becomes a row here on the day it is applied and read back.

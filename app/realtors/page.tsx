@@ -19,7 +19,7 @@ import { T } from '@/components/diversity/diversity-provider'
 const BBB_PROFILE_URL =
   'https://www.bbb.org/us/in/indianapolis/profile/sewer-inspection/precision-sewer-inspection-llc-0382-90068319'
 
-export const metadata = pageMetadata("/realtors", "Real Estate Sewer Scope Inspections", "Arrange buyer or pre-listing sewer scope inspections in Central Indiana. PSI gives agents and clients recorded evidence, written findings and explanations.")
+export const metadata = pageMetadata("/realtors", "Sewer Scope for Home Buyers and Realtors", "Arrange buyer or pre-listing sewer scope inspections in Central Indiana. PSI gives agents and clients recorded evidence, written findings and explanations.")
 
 
 const trustItems = [
