@@ -86,11 +86,10 @@ export default async function VideoWatchPage({ params }: Props) {
                 poster={video.poster}
                 width={video.width}
                 height={video.height}
+                aria-label={video.title}
                 aria-describedby={walkthroughId}
               >
                 <source src={video.file} type="video/mp4" />
-                <T>Your browser cannot play this video.</T>{' '}
-                <a href={video.file}><T>Download the video</T></a>.
               </video>
               <p className="mt-3 text-sm text-gray-500">
                 <T>{`${video.durationLabel}, no sound.`}</T>

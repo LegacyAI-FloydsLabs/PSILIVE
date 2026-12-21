@@ -6,7 +6,7 @@ import { INSPECTION_VIDEOS, videoPagePath } from '@/lib/videos'
 export default function InspectionVideosSection() {
   const [featured] = INSPECTION_VIDEOS
   return (
-    <section id="inspection-videos" aria-labelledby="inspection-videos-title" className="section-padding bg-white">
+    <section id="inspection-videos" aria-labelledby="inspection-videos-title" className="section-padding bg-white scroll-mt-28">
       <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-center">
         <div className="mx-auto w-full max-w-[360px]">
           <video
@@ -17,6 +17,7 @@ export default function InspectionVideosSection() {
             poster={featured.poster}
             width={featured.width}
             height={featured.height}
+            aria-label={featured.title}
           >
             <source src={featured.file} type="video/mp4" />
           </video>

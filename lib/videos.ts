@@ -87,7 +87,7 @@ export const INSPECTION_VIDEOS: InspectionVideo[] = [
       'PSI sewer camera footage from one job: roots inside the line before hydro jetting, then the pipe wall after jetting. The two shots are not from the exact same spot.',
     walkthrough: [
       'For the first seven seconds, marked Before, the camera shows tree roots that have grown into the line.',
-      'For the next five seconds, marked After jetting, the camera shows the inside of the same line after hydro jetting, with the pipe wall visible.',
+      'For the next five seconds, marked After jetting, the camera shows the inside of the line after hydro jetting, from the same job, with the pipe wall visible.',
       'The before and after shots come from the same job, but the camera is not at the exact same spot in both, so this is not a side-by-side comparison of one point in the pipe.',
       'The video ends with a Precision Sewer Inspections card.',
     ],
