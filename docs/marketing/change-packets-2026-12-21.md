@@ -15,14 +15,15 @@ target: precisionsewerinspections.com, pages listed below
 how it will be applied: pull request to main (AGENTS.md): Preview, seo-snapshot compare, verify-preview, the owner's merge
 evidence: audit F-4 (tracked searches with no page that names them), F-12 (titles of 74 to 91 characters with the brand suffix);
           live titles and descriptions PROBED 2026-12-21 on all 33 sitemap pages
-approval: pending
-apply result: not attempted
+approval: owner merge of PR #42, 2026-12-21 12:44 AM EST (ahead of the 2027-01-13 hold date)
+apply result: applied; production dpl_3Gdofo7YiHQKL1iRQjdZtaH5jpr2 on 5960a32, read back PROBED 2026-12-21 12:50 AM EST
+              (37 sitemap pages 200, the fifteen titles live, home and city titles unchanged)
 measure_to_watch: Search Console clicks and impressions per page (once connected, F-7); Google organic sessions landing on
                   /pricing, /realtors and /resources/home-buying-sewer-inspection (baseline 0 each, 2026-11-23 to 2026-12-20,
                   audit section 1)
-look_again_on: 28 days after release
+look_again_on: 2027-01-18
 rollback: revert the pull request
-state: Draft complete, held
+state: Verified
 ```
 
 How it fits with P-6: P-6 covers the home page, `/realtors` and the thirteen city titles and is held for the owner. P-8 does not touch the home or city titles. For `/realtors` it uses P-6's "after" text exactly, so the two packets agree. P-8 also covers the `/realtors` description and one link, which P-6 leaves alone. If the owner declines P-6's `/realtors` title, P-8 drops that line too.
