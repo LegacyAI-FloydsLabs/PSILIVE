@@ -37,7 +37,7 @@ Prepared as commit `a1b55a0` on top of production `06a2a7c`, tree `b069b7e`, exp
 | C1 | `WebPage` and `BreadcrumbList` structured data on 8 pages that had none: contact, locating, contractor lining, video review, about, resources, support, privacy | Ties each page to the existing business and site entities; uses the page's own title and description, adds no claim | 16 new JSON-LD blocks, all valid |
 | C2 | Optional `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` ownership tags | Lets Search Console and Bing Webmaster Tools be verified without another code change | Unset: 0 tags. Set: both tags render |
 | C3 | IndexNow key file `public/6861076b3236436efcecb5e042b48de3.txt` and `scripts/indexnow-submit.mjs` | Bing recrawls changed pages quickly; Bing's index also feeds Copilot and ChatGPT search | Key file served 200 locally |
-| C4 | `scripts/seo-snapshot.mjs` and `docs/seo/baseline-2026-12-17.json` | Regression guard: fails if any existing tag, heading, text, link, JSON-LD block, robots.txt, llms.txt or sitemap URL changes | Live vs live: 0 differences |
+| C4 | `scripts/seo-snapshot.mjs` and `docs/seo/baseline-2026-12-21.json` | Regression guard: fails if any existing tag, heading, text, link, JSON-LD block, robots.txt, llms.txt or sitemap URL changes | Live vs live: 0 differences |
 
 Verification of the batch:
 
@@ -75,12 +75,12 @@ Neither change touches a page, tag, heading, link, JSON-LD block or crawler file
 Guard commands for any later release (run from this repository):
 
 ```sh
-node scripts/seo-snapshot.mjs capture <preview-url> preview.json --paths docs/seo/baseline-2026-12-17.json
-node scripts/seo-snapshot.mjs compare docs/seo/baseline-2026-12-17.json preview.json   # must print PASS
+node scripts/seo-snapshot.mjs capture <preview-url> preview.json --paths docs/seo/baseline-2026-12-21.json
+node scripts/seo-snapshot.mjs compare docs/seo/baseline-2026-12-21.json preview.json   # must print PASS
 node scripts/verify-preview.mjs <PR-number>
 # after merge and production deploy:
 node scripts/seo-snapshot.mjs capture https://precisionsewerinspections.com after.json
-node scripts/seo-snapshot.mjs compare docs/seo/baseline-2026-12-17.json after.json
+node scripts/seo-snapshot.mjs compare docs/seo/baseline-2026-12-21.json after.json
 node scripts/indexnow-submit.mjs
 ```
 
@@ -126,7 +126,7 @@ Rules for those replies: post from a named owner account; first line says "I own
 
 ## 6. Insurances recommended
 
-1. **Use the guard on every release.** `seo-snapshot.mjs compare` against `baseline-2026-12-17.json` on the Preview before merge and on production after. Re-capture the baseline only after a release you are happy with.
+1. **Use the guard on every release.** `seo-snapshot.mjs compare` against `baseline-2026-12-21.json` on the Preview before merge and on production after. Re-capture the baseline only after a release you are happy with.
 2. **Keep the rollback target written down.** Production before the 2026-12-16 release: `dpl_AAwMFmmXARcTxLtmC6s2o7meha6z` (`06a2a7c`). Vercel instant rollback restores it.
 3. **One batch at a time, then wait.** Release this batch alone and leave titles, copy and llms.txt untouched for four weeks so any change in AI or search behaviour can be attributed.
 4. **Get measurement before the next batch.** Search Console and Bing Webmaster Tools access (read-only is enough) plus the GA4 referral report for chatgpt.com, perplexity.ai, copilot.microsoft.com, gemini.google.com and claude.ai. Without it "what is special" stays an inference.

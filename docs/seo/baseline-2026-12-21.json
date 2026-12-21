@@ -1,6 +1,6 @@
 {
  "origin": "https://precisionsewerinspections.com",
- "capturedAt": "2026-12-17T13:40:32.053Z",
+ "capturedAt": "2026-12-21T05:43:56.303Z",
  "pages": {
   "/": {
    "status": 200,
@@ -22,6 +22,7 @@
     "The Difference is in the Details",
     "From your question to documented findings",
     "Conditions a camera may reveal",
+    "See what the camera sees",
     "What the findings mean.",
     "Same honest team. More ways to help.",
     "What Our Customers Say",
@@ -32,12 +33,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -59,13 +61,13 @@
      ]
     }
    ],
-   "words": 1249,
-   "textSha": "cc3a6ebb188abe30",
+   "words": 1296,
+   "textSha": "657e3af0a3aa89cd",
    "links": [
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -95,7 +97,11 @@
     "/sewer-inspection/westfield-in",
     "/sewer-inspection/zionsville-in",
     "/support",
-    "/video-review"
+    "/video-review",
+    "/videos",
+    "/videos/root-intrusion-sewer-camera",
+    "/videos/roots-growing-into-sewer-line",
+    "/videos/sewer-line-before-after-hydro-jetting"
    ]
   },
   "/services": {
@@ -127,12 +133,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "45658eca2b587191",
+     "sha": "ecf18983bee66271",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -153,7 +160,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -216,12 +223,13 @@
      ]
     },
     {
-     "sha": "ce62648963f29d9b",
+     "sha": "a2a8c486790f6728",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -235,7 +243,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -303,12 +311,12 @@
     }
    ],
    "words": 452,
-   "textSha": "3f0bb2f0a1be2348",
+   "textSha": "d6d1101a0f625e61",
    "links": [
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -373,12 +381,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -399,7 +408,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -481,7 +490,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -539,12 +548,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -573,7 +583,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -652,7 +662,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -723,7 +733,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -799,7 +809,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -881,7 +891,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -961,7 +971,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1037,7 +1047,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1072,6 +1082,79 @@
     "/sewer-inspection/westfield-in",
     "/sewer-inspection/zionsville-in",
     "/support"
+   ]
+  },
+  "/videos": {
+   "status": 200,
+   "location": "",
+   "title": "Sewer Camera Inspection Videos | Precision Sewer Inspections",
+   "description": "Short clips of real PSI sewer camera footage: tree roots inside sewer lines, and a line before and after hydro jetting. Each clip has its own page with a written description.",
+   "canonical": "https://precisionsewerinspections.com/videos",
+   "robots": "index, follow",
+   "ogTitle": "Sewer Camera Inspection Videos | Precision Sewer Inspections",
+   "ogDescription": "Short clips of real PSI sewer camera footage: tree roots inside sewer lines, and a line before and after hydro jetting. Each clip has its own page with a written description.",
+   "ogUrl": "https://precisionsewerinspections.com/videos",
+   "ogImage": "https://precisionsewerinspections.com/og-image.png",
+   "lang": "en",
+   "h1": [
+    "Sewer Camera Inspection Videos"
+   ],
+   "h2": [],
+   "jsonLd": [
+    {
+     "sha": "d690d0df7de23dbb",
+     "types": [
+      "WebPage"
+     ]
+    },
+    {
+     "sha": "0832eaa05f6baa8c",
+     "types": [
+      "BreadcrumbList",
+      "ListItem"
+     ]
+    }
+   ],
+   "words": 156,
+   "textSha": "5f45841234f450bf",
+   "links": [
+    "/",
+    "/_next/static/chunks/webpack-a44d7cca.js",
+    "/_next/static/css/62dae009569c4548.css",
+    "/_next/static/css/c22badb3906083a7.css",
+    "/about",
+    "/areas",
+    "/contact",
+    "/contractors/lateral-lining-inspections",
+    "/faq",
+    "/favicon.svg",
+    "/inspection-and-service",
+    "/locating",
+    "/logo.png",
+    "/manifest.json",
+    "/pricing",
+    "/privacy",
+    "/realtors",
+    "/resources",
+    "/services",
+    "/sewer-inspection/avon-in",
+    "/sewer-inspection/brownsburg-in",
+    "/sewer-inspection/carmel-in",
+    "/sewer-inspection/fishers-in",
+    "/sewer-inspection/franklin-in",
+    "/sewer-inspection/geist-indianapolis-in",
+    "/sewer-inspection/greenfield-in",
+    "/sewer-inspection/greenwood-in",
+    "/sewer-inspection/indianapolis-in",
+    "/sewer-inspection/noblesville-in",
+    "/sewer-inspection/plainfield-in",
+    "/sewer-inspection/westfield-in",
+    "/sewer-inspection/zionsville-in",
+    "/support",
+    "/video-review",
+    "/videos/root-intrusion-sewer-camera",
+    "/videos/roots-growing-into-sewer-line",
+    "/videos/sewer-line-before-after-hydro-jetting"
    ]
   },
   "/support": {
@@ -1114,7 +1197,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1195,7 +1278,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1252,12 +1335,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -1265,7 +1349,7 @@
      ]
     },
     {
-     "sha": "32591e4718e091fc",
+     "sha": "46453aa4ea5614b3",
      "types": [
       "BreadcrumbList",
       "City",
@@ -1273,6 +1357,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -1289,7 +1374,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1347,12 +1432,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -1360,7 +1446,7 @@
      ]
     },
     {
-     "sha": "b2be18da4d3b3ce0",
+     "sha": "a7f51f28500371a4",
      "types": [
       "BreadcrumbList",
       "City",
@@ -1368,6 +1454,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -1384,7 +1471,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1442,12 +1529,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -1455,7 +1543,7 @@
      ]
     },
     {
-     "sha": "d72862022f4bf161",
+     "sha": "de72b4ec125f51f7",
      "types": [
       "BreadcrumbList",
       "City",
@@ -1463,6 +1551,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -1479,7 +1568,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1537,12 +1626,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -1550,7 +1640,7 @@
      ]
     },
     {
-     "sha": "34c60c0bcae27f8a",
+     "sha": "d8dbef501e85e467",
      "types": [
       "BreadcrumbList",
       "City",
@@ -1558,6 +1648,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -1574,7 +1665,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1632,12 +1723,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -1645,7 +1737,7 @@
      ]
     },
     {
-     "sha": "68899874141a4208",
+     "sha": "3767e922e67c35a1",
      "types": [
       "BreadcrumbList",
       "City",
@@ -1653,6 +1745,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -1669,7 +1762,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1727,12 +1820,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -1740,7 +1834,7 @@
      ]
     },
     {
-     "sha": "a202458ee4cb4811",
+     "sha": "ba8ad416f6e27206",
      "types": [
       "BreadcrumbList",
       "City",
@@ -1748,6 +1842,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -1764,7 +1859,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1822,12 +1917,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -1835,7 +1931,7 @@
      ]
     },
     {
-     "sha": "03448cff4a27dc99",
+     "sha": "ddd5ff008b88247e",
      "types": [
       "BreadcrumbList",
       "City",
@@ -1843,6 +1939,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -1859,7 +1956,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -1917,12 +2014,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -1930,7 +2028,7 @@
      ]
     },
     {
-     "sha": "c3eb6d7fc1a2d3be",
+     "sha": "4746de4e5b39d978",
      "types": [
       "BreadcrumbList",
       "City",
@@ -1938,6 +2036,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -1954,7 +2053,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2012,12 +2111,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2025,7 +2125,7 @@
      ]
     },
     {
-     "sha": "dbeddbf478e0be8e",
+     "sha": "d4a085e8ba17003a",
      "types": [
       "BreadcrumbList",
       "City",
@@ -2033,6 +2133,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -2049,7 +2150,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2107,12 +2208,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2120,7 +2222,7 @@
      ]
     },
     {
-     "sha": "0d2a5e955f628226",
+     "sha": "3b4ded3c9dbd2061",
      "types": [
       "BreadcrumbList",
       "City",
@@ -2128,6 +2230,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -2144,7 +2247,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2202,12 +2305,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2215,7 +2319,7 @@
      ]
     },
     {
-     "sha": "927e318c7551a359",
+     "sha": "8b36aef8f0ff2c8a",
      "types": [
       "BreadcrumbList",
       "City",
@@ -2223,6 +2327,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -2239,7 +2344,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2297,12 +2402,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2310,7 +2416,7 @@
      ]
     },
     {
-     "sha": "d83e5341dbb9deb8",
+     "sha": "ffc05903a663d52a",
      "types": [
       "BreadcrumbList",
       "City",
@@ -2318,6 +2424,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -2334,7 +2441,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2392,12 +2499,13 @@
    ],
    "jsonLd": [
     {
-     "sha": "c152e3826d83a539",
+     "sha": "ce1ebffa0cf34b20",
      "types": [
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2405,7 +2513,7 @@
      ]
     },
     {
-     "sha": "a0a1fa1fa525b517",
+     "sha": "537cd7687f410f66",
      "types": [
       "BreadcrumbList",
       "City",
@@ -2413,6 +2521,7 @@
       "ListItem",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "PropertyValue",
@@ -2429,7 +2538,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2487,13 +2596,14 @@
    ],
    "jsonLd": [
     {
-     "sha": "494a9baa296858a7",
+     "sha": "7e1c625ce23629d3",
      "types": [
       "Article",
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2515,7 +2625,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2578,13 +2688,14 @@
    ],
    "jsonLd": [
     {
-     "sha": "51d74a1c558b5a4d",
+     "sha": "ccab5c9a52cd6095",
      "types": [
       "Article",
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2606,7 +2717,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2668,13 +2779,14 @@
    ],
    "jsonLd": [
     {
-     "sha": "4a4b560e4634ffbc",
+     "sha": "5de181f64c25c04a",
      "types": [
       "Article",
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2696,7 +2808,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2761,13 +2873,14 @@
    ],
    "jsonLd": [
     {
-     "sha": "b920d4366adfb709",
+     "sha": "8c4854386436c8fd",
      "types": [
       "Article",
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2789,7 +2902,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2852,13 +2965,14 @@
    ],
    "jsonLd": [
     {
-     "sha": "6a7aaf9cc541f589",
+     "sha": "35fab49acc7038a7",
      "types": [
       "Article",
       "City",
       "HomeAndConstructionBusiness",
       "Offer",
       "OfferCatalog",
+      "OpeningHoursSpecification",
       "Organization",
       "PostalAddress",
       "Service",
@@ -2880,7 +2994,7 @@
     "/",
     "/_next/static/chunks/webpack-a44d7cca.js",
     "/_next/static/css/62dae009569c4548.css",
-    "/_next/static/css/a7592d0f27a252f8.css",
+    "/_next/static/css/c22badb3906083a7.css",
     "/about",
     "/areas",
     "/contact",
@@ -2914,6 +3028,258 @@
     "/sewer-inspection/zionsville-in",
     "/support"
    ]
+  },
+  "/videos/root-intrusion-sewer-camera": {
+   "status": 200,
+   "location": "",
+   "title": "Root intrusion found by a sewer camera | Precision Sewer Inspections",
+   "description": "Fifteen seconds of PSI sewer camera footage: the camera moves through the line and stops on tree roots that have grown into the pipe.",
+   "canonical": "https://precisionsewerinspections.com/videos/root-intrusion-sewer-camera",
+   "robots": "index, follow",
+   "ogTitle": "Root intrusion found by a sewer camera | Precision Sewer Inspections",
+   "ogDescription": "Fifteen seconds of PSI sewer camera footage: the camera moves through the line and stops on tree roots that have grown into the pipe.",
+   "ogUrl": "https://precisionsewerinspections.com/videos/root-intrusion-sewer-camera",
+   "ogImage": "https://precisionsewerinspections.com/videos/root-intrusion-sewer-camera.jpg",
+   "lang": "en",
+   "h1": [
+    "Root intrusion found by a sewer camera"
+   ],
+   "h2": [
+    "What you are seeing",
+    "Text shown in the video",
+    "More inspection videos"
+   ],
+   "jsonLd": [
+    {
+     "sha": "9bef773831d0bdbb",
+     "types": [
+      "WebPage"
+     ]
+    },
+    {
+     "sha": "50c37677fdbdb92c",
+     "types": [
+      "BreadcrumbList",
+      "ListItem"
+     ]
+    },
+    {
+     "sha": "5bd441f9d1dddb9c",
+     "types": [
+      "Organization",
+      "VideoObject"
+     ]
+    }
+   ],
+   "words": 218,
+   "textSha": "4d1b5d2ff4866c1d",
+   "links": [
+    "/",
+    "/_next/static/chunks/webpack-a44d7cca.js",
+    "/_next/static/css/62dae009569c4548.css",
+    "/_next/static/css/c22badb3906083a7.css",
+    "/about",
+    "/areas",
+    "/contact",
+    "/contractors/lateral-lining-inspections",
+    "/faq",
+    "/favicon.svg",
+    "/inspection-and-service",
+    "/locating",
+    "/logo.png",
+    "/manifest.json",
+    "/pricing",
+    "/privacy",
+    "/realtors",
+    "/resources",
+    "/services",
+    "/sewer-inspection/avon-in",
+    "/sewer-inspection/brownsburg-in",
+    "/sewer-inspection/carmel-in",
+    "/sewer-inspection/fishers-in",
+    "/sewer-inspection/franklin-in",
+    "/sewer-inspection/geist-indianapolis-in",
+    "/sewer-inspection/greenfield-in",
+    "/sewer-inspection/greenwood-in",
+    "/sewer-inspection/indianapolis-in",
+    "/sewer-inspection/noblesville-in",
+    "/sewer-inspection/plainfield-in",
+    "/sewer-inspection/westfield-in",
+    "/sewer-inspection/zionsville-in",
+    "/support",
+    "/video-review",
+    "/videos",
+    "/videos/roots-growing-into-sewer-line",
+    "/videos/sewer-line-before-after-hydro-jetting"
+   ]
+  },
+  "/videos/roots-growing-into-sewer-line": {
+   "status": 200,
+   "location": "",
+   "title": "Roots growing into a sewer line | Precision Sewer Inspections",
+   "description": "Fifteen seconds of PSI sewer camera footage: the camera moves down a clear section of pipe and reaches fine roots that fill part of the line.",
+   "canonical": "https://precisionsewerinspections.com/videos/roots-growing-into-sewer-line",
+   "robots": "index, follow",
+   "ogTitle": "Roots growing into a sewer line | Precision Sewer Inspections",
+   "ogDescription": "Fifteen seconds of PSI sewer camera footage: the camera moves down a clear section of pipe and reaches fine roots that fill part of the line.",
+   "ogUrl": "https://precisionsewerinspections.com/videos/roots-growing-into-sewer-line",
+   "ogImage": "https://precisionsewerinspections.com/videos/roots-growing-into-sewer-line.jpg",
+   "lang": "en",
+   "h1": [
+    "Roots growing into a sewer line"
+   ],
+   "h2": [
+    "What you are seeing",
+    "Text shown in the video",
+    "More inspection videos"
+   ],
+   "jsonLd": [
+    {
+     "sha": "d9ccd6ad7ad69619",
+     "types": [
+      "WebPage"
+     ]
+    },
+    {
+     "sha": "a1e91a78bf304148",
+     "types": [
+      "BreadcrumbList",
+      "ListItem"
+     ]
+    },
+    {
+     "sha": "4d7ea654282cce43",
+     "types": [
+      "Organization",
+      "VideoObject"
+     ]
+    }
+   ],
+   "words": 225,
+   "textSha": "d6fb7e55aaa0c86b",
+   "links": [
+    "/",
+    "/_next/static/chunks/webpack-a44d7cca.js",
+    "/_next/static/css/62dae009569c4548.css",
+    "/_next/static/css/c22badb3906083a7.css",
+    "/about",
+    "/areas",
+    "/contact",
+    "/contractors/lateral-lining-inspections",
+    "/faq",
+    "/favicon.svg",
+    "/inspection-and-service",
+    "/locating",
+    "/logo.png",
+    "/manifest.json",
+    "/pricing",
+    "/privacy",
+    "/realtors",
+    "/resources",
+    "/services",
+    "/sewer-inspection/avon-in",
+    "/sewer-inspection/brownsburg-in",
+    "/sewer-inspection/carmel-in",
+    "/sewer-inspection/fishers-in",
+    "/sewer-inspection/franklin-in",
+    "/sewer-inspection/geist-indianapolis-in",
+    "/sewer-inspection/greenfield-in",
+    "/sewer-inspection/greenwood-in",
+    "/sewer-inspection/indianapolis-in",
+    "/sewer-inspection/noblesville-in",
+    "/sewer-inspection/plainfield-in",
+    "/sewer-inspection/westfield-in",
+    "/sewer-inspection/zionsville-in",
+    "/support",
+    "/video-review",
+    "/videos",
+    "/videos/root-intrusion-sewer-camera",
+    "/videos/sewer-line-before-after-hydro-jetting"
+   ]
+  },
+  "/videos/sewer-line-before-after-hydro-jetting": {
+   "status": 200,
+   "location": "",
+   "title": "Sewer line before and after hydro jetting | Precision Sewer Inspections",
+   "description": "PSI sewer camera footage from one job: roots inside the line before hydro jetting, then the pipe wall after jetting. The two shots are not from the exact same spot.",
+   "canonical": "https://precisionsewerinspections.com/videos/sewer-line-before-after-hydro-jetting",
+   "robots": "index, follow",
+   "ogTitle": "Sewer line before and after hydro jetting | Precision Sewer Inspections",
+   "ogDescription": "PSI sewer camera footage from one job: roots inside the line before hydro jetting, then the pipe wall after jetting. The two shots are not from the exact same spot.",
+   "ogUrl": "https://precisionsewerinspections.com/videos/sewer-line-before-after-hydro-jetting",
+   "ogImage": "https://precisionsewerinspections.com/videos/sewer-line-before-after-hydro-jetting.jpg",
+   "lang": "en",
+   "h1": [
+    "Sewer line before and after hydro jetting"
+   ],
+   "h2": [
+    "What you are seeing",
+    "Text shown in the video",
+    "More inspection videos"
+   ],
+   "jsonLd": [
+    {
+     "sha": "e84d32383a157a75",
+     "types": [
+      "WebPage"
+     ]
+    },
+    {
+     "sha": "9a30ab1f7ebe6932",
+     "types": [
+      "BreadcrumbList",
+      "ListItem"
+     ]
+    },
+    {
+     "sha": "3a5e4e5e9a63a511",
+     "types": [
+      "Organization",
+      "VideoObject"
+     ]
+    }
+   ],
+   "words": 253,
+   "textSha": "6ee0a66e7e0418fe",
+   "links": [
+    "/",
+    "/_next/static/chunks/webpack-a44d7cca.js",
+    "/_next/static/css/62dae009569c4548.css",
+    "/_next/static/css/c22badb3906083a7.css",
+    "/about",
+    "/areas",
+    "/contact",
+    "/contractors/lateral-lining-inspections",
+    "/faq",
+    "/favicon.svg",
+    "/inspection-and-service",
+    "/locating",
+    "/logo.png",
+    "/manifest.json",
+    "/pricing",
+    "/privacy",
+    "/realtors",
+    "/resources",
+    "/services",
+    "/sewer-inspection/avon-in",
+    "/sewer-inspection/brownsburg-in",
+    "/sewer-inspection/carmel-in",
+    "/sewer-inspection/fishers-in",
+    "/sewer-inspection/franklin-in",
+    "/sewer-inspection/geist-indianapolis-in",
+    "/sewer-inspection/greenfield-in",
+    "/sewer-inspection/greenwood-in",
+    "/sewer-inspection/indianapolis-in",
+    "/sewer-inspection/noblesville-in",
+    "/sewer-inspection/plainfield-in",
+    "/sewer-inspection/westfield-in",
+    "/sewer-inspection/zionsville-in",
+    "/support",
+    "/video-review",
+    "/videos",
+    "/videos/root-intrusion-sewer-camera",
+    "/videos/roots-growing-into-sewer-line"
+   ]
   }
  },
  "files": {
@@ -2931,9 +3297,9 @@
   },
   "/sitemap.xml": {
    "status": 200,
-   "sha": "d42b8f3c2802d740",
-   "bytes": 5371,
-   "body": "https://precisionsewerinspections.com\nhttps://precisionsewerinspections.com/about\nhttps://precisionsewerinspections.com/areas\nhttps://precisionsewerinspections.com/contact\nhttps://precisionsewerinspections.com/contractors/lateral-lining-inspections\nhttps://precisionsewerinspections.com/faq\nhttps://precisionsewerinspections.com/inspection-and-service\nhttps://precisionsewerinspections.com/locating\nhttps://precisionsewerinspections.com/pricing\nhttps://precisionsewerinspections.com/privacy\nhttps://precisionsewerinspections.com/realtors\nhttps://precisionsewerinspections.com/resources\nhttps://precisionsewerinspections.com/resources/common-sewer-problems-indiana\nhttps://precisionsewerinspections.com/resources/home-buying-sewer-inspection\nhttps://precisionsewerinspections.com/resources/sewer-maintenance-tips\nhttps://precisionsewerinspections.com/resources/what-to-expect-during-inspection\nhttps://precisionsewerinspections.com/resources/why-sewer-inspections-matter\nhttps://precisionsewerinspections.com/services\nhttps://precisionsewerinspections.com/sewer-inspection/avon-in\nhttps://precisionsewerinspections.com/sewer-inspection/brownsburg-in\nhttps://precisionsewerinspections.com/sewer-inspection/carmel-in\nhttps://precisionsewerinspections.com/sewer-inspection/fishers-in\nhttps://precisionsewerinspections.com/sewer-inspection/franklin-in\nhttps://precisionsewerinspections.com/sewer-inspection/geist-indianapolis-in\nhttps://precisionsewerinspections.com/sewer-inspection/greenfield-in\nhttps://precisionsewerinspections.com/sewer-inspection/greenwood-in\nhttps://precisionsewerinspections.com/sewer-inspection/indianapolis-in\nhttps://precisionsewerinspections.com/sewer-inspection/noblesville-in\nhttps://precisionsewerinspections.com/sewer-inspection/plainfield-in\nhttps://precisionsewerinspections.com/sewer-inspection/westfield-in\nhttps://precisionsewerinspections.com/sewer-inspection/zionsville-in\nhttps://precisionsewerinspections.com/support\nhttps://precisionsewerinspections.com/video-review"
+   "sha": "835279723c6aa105",
+   "bytes": 8094,
+   "body": "https://precisionsewerinspections.com\nhttps://precisionsewerinspections.com/about\nhttps://precisionsewerinspections.com/areas\nhttps://precisionsewerinspections.com/contact\nhttps://precisionsewerinspections.com/contractors/lateral-lining-inspections\nhttps://precisionsewerinspections.com/faq\nhttps://precisionsewerinspections.com/inspection-and-service\nhttps://precisionsewerinspections.com/locating\nhttps://precisionsewerinspections.com/pricing\nhttps://precisionsewerinspections.com/privacy\nhttps://precisionsewerinspections.com/realtors\nhttps://precisionsewerinspections.com/resources\nhttps://precisionsewerinspections.com/resources/common-sewer-problems-indiana\nhttps://precisionsewerinspections.com/resources/home-buying-sewer-inspection\nhttps://precisionsewerinspections.com/resources/sewer-maintenance-tips\nhttps://precisionsewerinspections.com/resources/what-to-expect-during-inspection\nhttps://precisionsewerinspections.com/resources/why-sewer-inspections-matter\nhttps://precisionsewerinspections.com/services\nhttps://precisionsewerinspections.com/sewer-inspection/avon-in\nhttps://precisionsewerinspections.com/sewer-inspection/brownsburg-in\nhttps://precisionsewerinspections.com/sewer-inspection/carmel-in\nhttps://precisionsewerinspections.com/sewer-inspection/fishers-in\nhttps://precisionsewerinspections.com/sewer-inspection/franklin-in\nhttps://precisionsewerinspections.com/sewer-inspection/geist-indianapolis-in\nhttps://precisionsewerinspections.com/sewer-inspection/greenfield-in\nhttps://precisionsewerinspections.com/sewer-inspection/greenwood-in\nhttps://precisionsewerinspections.com/sewer-inspection/indianapolis-in\nhttps://precisionsewerinspections.com/sewer-inspection/noblesville-in\nhttps://precisionsewerinspections.com/sewer-inspection/plainfield-in\nhttps://precisionsewerinspections.com/sewer-inspection/westfield-in\nhttps://precisionsewerinspections.com/sewer-inspection/zionsville-in\nhttps://precisionsewerinspections.com/support\nhttps://precisionsewerinspections.com/video-review\nhttps://precisionsewerinspections.com/videos\nhttps://precisionsewerinspections.com/videos/root-intrusion-sewer-camera\nhttps://precisionsewerinspections.com/videos/roots-growing-into-sewer-line\nhttps://precisionsewerinspections.com/videos/sewer-line-before-after-hydro-jetting"
   }
  }
 }
