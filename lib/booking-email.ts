@@ -201,8 +201,11 @@ export function getPaidBookingEmail(data: PaidBookingEmailData): { subject: stri
   const payment = paymentWording(data);
   const fromLink = data.source === 'payment-link';
   const name = data.client.name || 'Name not given';
-  const start = (calendar.good && data.calendar.entry?.start) || data.appointment.start;
-  const end = (calendar.good && data.calendar.entry?.end) || data.appointment.end;
+  // A booked time comes from the calendar. The time chosen at checkout is used only when the calendar gave none.
+  const booked = calendar.good ? data.calendar.entry?.start || data.calendar.result?.appointment?.date : undefined;
+  const start = booked || data.appointment.start;
+  const sameAsChosen = isTime(start) && isTime(data.appointment.start) && Date.parse(start) === Date.parse(data.appointment.start);
+  const end = (calendar.good && data.calendar.entry?.end) || (sameAsChosen ? data.appointment.end : undefined);
   const when = isTime(start) ? `${longDay(start)}, ${span(start, isTime(end) ? end : undefined)}` : '';
   const refunded = data.payment.refundedCents >= data.payment.totalCents && data.payment.totalCents > 0;
 

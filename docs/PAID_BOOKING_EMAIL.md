@@ -36,7 +36,7 @@ Progress is kept in one Stripe metadata field on the checkout, `psiEmailState`. 
 | First and last name | Yes | Website, Stripe | Name |
 | Phone | Yes. New: the server checks it too | Website, Stripe | Phone |
 | Email | Yes | Website, Stripe | Email |
-| Street, city, state | Yes (state starts as Indiana) | Website, Stripe | Address |
+| Street, city, state | Yes (city starts as Indianapolis, state as Indiana) | Website, Stripe | Address |
 | ZIP code | Yes. New: it was optional | Website, Stripe | Address |
 | Directions | No | Website, Stripe | Directions |
 | Add-ons (same-day report, crawl space, cap, second cleanout) | No | Stripe; charged as line items | Add-ons |
@@ -49,7 +49,7 @@ Payment links in Stripe do not show the booking page, so none of these questions
 
 ## Requirements and evidence
 
-Checked 2026-12-23 in the cloud workspace, on a local copy with a local database, a local mail catcher, and made-up Stripe and Google servers. No real client, charge or calendar entry was used.
+R1 to R10 were checked 2026-12-23 in the cloud workspace, on a local copy with a local database, a local mail catcher, and made-up Stripe and Google servers. No real client, charge or calendar entry was used.
 
 | R | Requirement | Command or observation | Result |
 | --- | --- | --- | --- |
@@ -63,6 +63,7 @@ Checked 2026-12-23 in the cloud workspace, on a local copy with a local database
 | R8 | The email is readable at phone and desktop width | Samples at 393 and 900 pixels looked at; no sideways scrolling | PASS |
 | R9 | Prices, client receipt, calendar rules and page checks unchanged | `checkout-pricing-check`, `test:mail`, `booking-confirmation-check`, `checkout-validation-smoke`, type check, lint, build | PASS |
 | R10 | The release can be undone, and put back, without a second email or calendar entry | Both versions run side by side on one database; bookings moved from one to the other in each direction | PASS, with the limit under "Release and undo" |
+| R11 | The email arrives in the owner's Gmail through the site's production mail login | One message marked TEST, made-up booking, sent to the owner only on 2026-12-23 at 1:00:58 PM EST from the site's own email code (an older copy of the mail library, 8.0.7); read back in Gmail | PASS |
 
 ## Not verified
 

@@ -13,6 +13,8 @@ import type { ContactSubmission } from '@prisma/client';
 import nodemailer from 'nodemailer';
 import { assertTestDatabase } from './test-data/guard';
 import { startFakeProviders } from './test-data/fake-providers';
+import { getPaidBookingEmail } from '../lib/booking-email';
+import { sample } from './booking-email-samples';
 
 const PRIVATE_COPIES = 'private-one@example.test, private-two@example.test, not-an-address';
 const STAFF = ['Ryan@PrecisionSewerInspections.com', 'Douglas@PrecisionSewerInspections.com', 'private-one@example.test', 'private-two@example.test'];
@@ -234,6 +236,32 @@ async function main() {
     fake.pay(id, { deliver: false });
     assert.equal(await notify(COMPLETED, id), 200);
     has(await expectOneEach(id), 'Listing agent: Lee Lister', "Buyer's agent: Not given", 'Terms of service: Not recorded');
+  });
+
+  await check('checkout opened before this release, and the payment record cannot be written: the saved answers still reach the email', async () => {
+    const id = await open(form('olderdown', { directions: 'Past the red barn', buyersAgent: 'Pat Agent' }));
+    const session = fake.sessions.get(id)!;
+    const kept = ['accessVerified', 'customerName', 'customerPhone', 'propertyAddress', 'accessMethod', 'message', 'appointmentStart', 'appointmentDate', 'appointmentDisplay', 'serviceType', 'submissionId'];
+    session.metadata = { ...Object.fromEntries(Object.entries(session.metadata).filter(([key]) => kept.includes(key))), message: 'cut short' };
+    fake.pay(id, { deliver: false });
+    const table = prisma.contactSubmission; const update = table.update;
+    Object.defineProperty(table, 'update', { configurable: true, value: async () => { throw new Error('made-up write failure'); } });
+    const first = await notify(COMPLETED, id);
+    Object.defineProperty(table, 'update', { configurable: true, value: update });
+    assert.equal(first, 503);
+    has(await expectOneEach(id), 'Directions: Past the red barn', "Buyer's agent: Pat Agent", 'How to get in: Lockbox 4321');
+    assert.equal(await notify(SUCCEEDED, id), 200);
+    await expectOneEach(id);
+    assert.equal((await prisma.contactSubmission.findFirstOrThrow({ where: { stripeSessionId: id } })).status, 'paid');
+  });
+
+  await check('appointment moved on the calendar, and only the read-back fails: the email gives the new time, not the old one', async () => {
+    const moved = { ...sample, calendar: { result: { ...sample.calendar.result!, appointment: { date: '2027-01-15T19:30:00.000Z', display: '' } }, entry: null } };
+    const { subject, textContent, htmlContent } = getPaidBookingEmail(moved);
+    assert.match(subject, /Fri, Jan 15 at 2:30 PM/);
+    assert.ok(textContent.includes('Friday, January 15, 2027, 2:30 PM') && htmlContent.includes('Friday, January 15, 2027'));
+    assert.ok(!textContent.includes('12:00 PM'), 'the old end time must not appear');
+    assert.ok(textContent.includes('The client chose Thu, Jan 14 at 9:30 AM.'));
   });
 
   await check('payment link: real name from Stripe, says there is no appointment', async () => {

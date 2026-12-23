@@ -96,10 +96,7 @@ async function recordPayment(session: Stripe.Checkout.Session, existing: Contact
     amountPaid: (session.amount_total || 0) / 100,
     paidAt: paidAt(session) || new Date(),
   };
-  const id = existing?.id || metadata.submissionId;
-  if (id && await prisma.contactSubmission.findUnique({ where: { id }, select: { id: true } })) {
-    return prisma.contactSubmission.update({ where: { id }, data: payment });
-  }
+  if (existing) return prisma.contactSubmission.update({ where: { id: existing.id }, data: payment });
   const answers = answersFromMetadata(metadata);
   return prisma.contactSubmission.create({
     data: {
@@ -301,9 +298,11 @@ async function handlePaidCheckout(sessionId: string): Promise<PaidCheckoutOutcom
     }
 
     const waitingOn = new Set<string>();
-    let submission = existing;
+    // Saved before payment, so it holds the answers even when the payment itself cannot be written down.
+    const savedId = session.metadata?.submissionId;
+    let submission = existing || (savedId ? await prisma.contactSubmission.findUnique({ where: { id: savedId } }) : null);
     try {
-      submission = await recordPayment(session, existing);
+      submission = await recordPayment(session, submission);
     } catch (error) {
       console.error(`Could not save the payment record for ${session.id}:`, error);
       waitingOn.add('record');
