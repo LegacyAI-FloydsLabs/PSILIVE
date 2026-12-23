@@ -8,7 +8,7 @@ import dotenv from 'dotenv';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const envPath = join(root, '.env.test.local');
 const command = process.argv[2];
-const commands = ['setup', 'seed', 'check', 'mail', 'app', 'dev', 'build', 'stop', 'status'];
+const commands = ['setup', 'seed', 'check', 'mail', 'booking', 'browser', 'app', 'dev', 'build', 'stop', 'status'];
 const secret = () => randomBytes(32).toString('hex');
 
 function initialize() {
@@ -107,6 +107,12 @@ function main() {
     case 'seed': local('tsx', ['scripts/seed-test.ts']); break;
     case 'check': local('tsx', ['scripts/test-seed-check.ts']); break;
     case 'mail': local('tsx', ['scripts/test-email-check.ts']); break;
+    case 'booking':
+    case 'browser':
+      // Stripe and Google are made-up local servers; the preload blocks every other outside call.
+      Object.assign(env, { PSI_FAKE_PROVIDER_PORT: '12111', NODE_OPTIONS: `--require=${join(root, 'scripts/test-providers-preload.cjs')}` });
+      local('tsx', [command === 'booking' ? 'scripts/booking-email-check.ts' : 'scripts/booking-browser-check.ts']);
+      break;
     case 'app': local('tsx', ['scripts/test-app-check.ts']); break;
     case 'dev': local('next', ['dev', '--webpack', '--hostname', '127.0.0.1', '--port', '3001']); break;
     case 'build': local('prisma', ['generate']); local('next', ['build', '--webpack']); break;

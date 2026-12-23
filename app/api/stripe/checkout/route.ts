@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { stripe, STRIPE_PRODUCTS } from '@/lib/stripe';
 import { prisma } from '@/lib/db';
 import { getBookingEndTime, isOfferedSlotStart, isSameDayOrPast } from '@/lib/google-calendar';
+import { BOOKING_ANSWER_KEYS, BOOKING_ANSWER_NAMES, answerLimit, answersToMetadata, composeBookingNotes, firstStripePart, isValidBookingPhone, isValidZip, withoutBrokenCharacters, type BookingAnswers } from '@/lib/booking-answers';
 import { ADD_ON_OPTIONS, AddOnId, PROMO_CODE, PROMO_PERCENT, STRIPE_PROMO_COUPON_ID, calculateCheckoutPricing, getAccessMethodForServiceType, getServiceTypeForAccessMethod, normalizeAddOns, isPromoCodeValid } from '@/lib/checkout-pricing';
 
 type RawCheckoutBody = Record<string, unknown>;
 
 const isString = (value: unknown): value is string => typeof value === 'string';
 const sanitizeString = (value: unknown): string =>
-  isString(value) ? value.trim() : '';
+  isString(value) ? withoutBrokenCharacters(value).trim() : '';
 const isValidEmail = (value: string): boolean =>
   !!value && /[^\s@]+@[^\s@]+\.[^\s@]+/.test(value);
 
@@ -63,7 +64,6 @@ export async function POST(request: NextRequest) {
       propertyAddress,
       sewerAccessMethod,
       addOns = [],
-      message,
       promoCode,
       // Calendar booking info
       appointmentStart,
@@ -81,6 +81,9 @@ export async function POST(request: NextRequest) {
       propertyCity,
       propertyState,
       propertyZip,
+      // Ticks on the review step
+      agreeToTerms,
+      subscribeNewsletter,
     } = body;
 
     const normalizedCustomerEmail = sanitizeString(customerEmail);
@@ -109,8 +112,15 @@ export async function POST(request: NextRequest) {
     if (!isValidEmail(normalizedCustomerEmail)) {
       return badRequest('Valid customerEmail is required');
     }
+    // The page asks for a phone number and ZIP too; the server is the check that cannot be skipped.
+    if (!isValidBookingPhone(normalizedCustomerPhone)) {
+      return badRequest('Please enter a phone number we can call, with the area code.');
+    }
     if (!normalizedPropertyAddress) {
       return badRequest('propertyAddress is required');
+    }
+    if (normalizedCustomerName.length > 200 || normalizedCustomerPhone.length > 60 || normalizedPropertyAddress.length > 400) {
+      return badRequest('The name, phone number or address is too long. Please shorten it.');
     }
     if (!normalizedOccupancy) {
       return badRequest('occupancy is required');
@@ -137,6 +147,34 @@ export async function POST(request: NextRequest) {
     if (!normalizedPropertyCity) {
       return badRequest('propertyCity is required');
     }
+    if (!isValidZip(normalizedPropertyZip)) {
+      return badRequest('Please enter the 5-digit ZIP code of the property.');
+    }
+    // Only an explicit "no" is refused: a page opened before this release does not send the tick.
+    if (agreeToTerms === false) {
+      return badRequest('Please agree to the terms of service.');
+    }
+
+    const answers: BookingAnswers = {
+      occupancy: normalizedOccupancy,
+      propertyAccess: normalizedPropertyAccess,
+      cleanoutLocation: normalizedCleanoutLocation,
+      referrerName: normalizedReferrerName,
+      buyersAgent: normalizedBuyersAgent,
+      listingAgent: normalizedListingAgent,
+      howHeardAboutUs: normalizedHowHeardAboutUs,
+      directions: normalizedDirections,
+      propertyCity: normalizedPropertyCity,
+      propertyState: normalizedPropertyState,
+      propertyZip: normalizedPropertyZip,
+    };
+    for (const key of BOOKING_ANSWER_KEYS) {
+      if (answers[key].length > answerLimit(key)) {
+        return badRequest(`${BOOKING_ANSWER_NAMES[key]}: please keep this to ${answerLimit(key).toLocaleString('en-US')} characters. You have ${answers[key].length.toLocaleString('en-US')}.`);
+      }
+    }
+    const termsAccepted = agreeToTerms === true ? 'yes' : 'not-recorded';
+    const newsletterOptIn = subscribeNewsletter === true ? 'yes' : subscribeNewsletter === false ? 'no' : 'not-recorded';
 
     const selectedAddOns = normalizeAddOns(addOns);
 
@@ -223,7 +261,7 @@ export async function POST(request: NextRequest) {
     // Get origin for redirect URLs
     const origin = request.headers.get('origin') || 'https://precisionsewerinspections.com';
     const stripeCustomerEmail = normalizedCustomerEmail || undefined;
-    const messageText = sanitizeString(message);
+    const messageText = composeBookingNotes(answers);
 
     // Create or get the SAVE10 coupon for 10% off
     let discounts: Array<{ coupon: string }> = [];
@@ -255,7 +293,8 @@ export async function POST(request: NextRequest) {
           phone: normalizedCustomerPhone || null,
           serviceType: effectiveServiceType,
           source: 'stripe-booking',
-          message: messageText.slice(0, 2000),
+          // Text column with no length limit; every answer above is already limited in length.
+          message: `${messageText}\nAccess check ticked: yes\nTerms of service agreed: ${termsAccepted}\nNewsletter: ${newsletterOptIn}`,
           status: 'pending-payment',
           propertyAddress: normalizedPropertyAddress,
           propertyCity: normalizedPropertyCity || null,
@@ -295,10 +334,14 @@ export async function POST(request: NextRequest) {
         customerPhone: normalizedCustomerPhone,
         propertyAddress: normalizedPropertyAddress,
         accessMethod: effectiveAccessMethod,
-        sewerAccessMethod: normalizedSewerAccessMethod,
+        sewerAccessMethod: firstStripePart(normalizedSewerAccessMethod),
         addOns: selectedAddOns.join(','),
         promoCode: hasValidPromo ? PROMO_CODE : '',
-        message: messageText.slice(0, 500),
+        // Short combined copy, kept for older readers. The complete answers follow in their own fields.
+        message: firstStripePart(messageText),
+        ...answersToMetadata(answers),
+        termsAccepted,
+        newsletterOptIn,
         // Calendar booking info
         appointmentStart: normalizedAppointmentStartIso,
         appointmentEnd: normalizedAppointmentEnd,

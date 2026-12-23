@@ -3,6 +3,7 @@ import type Stripe from 'stripe';
 import type { calendar_v3 } from 'googleapis';
 import { stripe } from './stripe';
 import { prisma } from './db';
+import { answersFromMetadata, composeBookingNotes, hasStoredAnswers, withoutBrokenCharacters } from './booking-answers';
 import {
   CALENDAR_REQUEST_OPTIONS,
   assertBookingDeadline,
@@ -21,11 +22,17 @@ import {
 const STRIPE_REQUEST_OPTIONS = { timeout: 5000, maxNetworkRetries: 0 };
 const BOOKING_SOURCE = 'Booked via: precisionsewerinspections.com';
 
+/** Why a booking needs a person to look at it. Staff messages explain each one; clients see `message`. */
+export type BookingReviewCause =
+  | 'refund_pending' | 'entry_removed' | 'other_calendar' | 'details_missing' | 'linked_twice'
+  | 'linked_elsewhere' | 'matched_twice' | 'other_time' | 'time_not_offered';
+
 export interface BookingConfirmationResult {
   success: true;
   calendarBooked: boolean;
   reason: 'confirmed' | 'no_appointment' | 'cancelled' | 'refunded' | 'expired' | 'review' | 'conflict';
   message: string;
+  reviewCause?: BookingReviewCause;
   eventId?: string;
   reused?: boolean;
   needsReschedule?: boolean;
@@ -47,6 +54,18 @@ function statusCode(error: unknown): number | undefined {
 
 export function bookingEventId(sessionId: string): string {
   return `psi${createHash('sha256').update(`psi-checkout-calendar:v1:${sessionId}`).digest('hex')}`;
+}
+
+/** Complete and settled: paid, or brought to $0 so that nothing was due. */
+export function isSettledCheckout(session: Pick<Stripe.Checkout.Session, 'status' | 'payment_status'>): boolean {
+  return session.status === 'complete' && (session.payment_status === 'paid' || session.payment_status === 'no_payment_required');
+}
+
+/** Google refuses a description over 8,192 characters; say so in the entry when notes are shortened. */
+function calendarNotes(metadata: Stripe.Metadata): string {
+  if (!hasStoredAnswers(metadata)) return metadata.message;
+  const notes = composeBookingNotes(answersFromMetadata(metadata));
+  return notes.length <= 6500 ? notes : `${withoutBrokenCharacters(notes.slice(0, 6500))}\n(Shortened to fit the calendar. The complete answers are in the booking email.)`;
 }
 
 function normalizedAddress(value: string): string {
@@ -92,14 +111,15 @@ function bookingFromSession(session: Stripe.Checkout.Session): BookingDetails | 
     propertyAddress: metadata.propertyAddress || '',
     serviceType: metadata.serviceType || 'Sewer Inspection',
     accessMethod: metadata.accessMethod || metadata.sewerAccessMethod || 'Standard',
-    notes: metadata.message,
+    notes: calendarNotes(metadata),
     startTime: start.toISOString(), endTime: end.toISOString(),
   };
 }
 
-function unbooked(reason: Exclude<BookingConfirmationResult['reason'], 'confirmed'>, message: string): BookingConfirmationResult {
+function unbooked(reason: Exclude<BookingConfirmationResult['reason'], 'confirmed'>, message: string, reviewCause?: BookingReviewCause): BookingConfirmationResult {
   return {
     success: true, calendarBooked: false, reason, message,
+    ...(reviewCause ? { reviewCause } : {}),
     ...(reason === 'review' ? { needsReview: true } : {}),
     ...(reason === 'conflict' ? { needsReschedule: true } : {}),
   };
@@ -170,7 +190,7 @@ async function refundState(session: Stripe.Checkout.Session): Promise<'active' |
 
 async function adoptEvent(sessionId: string, event: calendar_v3.Schema$Event): Promise<BookingConfirmationResult> {
   const owner = event.extendedProperties?.private?.psiCheckoutSession;
-  if (owner && owner !== sessionId) return unbooked('review', 'This appointment is linked to another payment and needs review.');
+  if (owner && owner !== sessionId) return unbooked('review', 'This appointment is linked to another payment and needs review.', 'linked_elsewhere');
   if (event.status === 'cancelled') {
     await saveBookingState(sessionId, 'cancelled', event.id!);
     return unbooked('cancelled', 'This appointment was cancelled. Please contact us to arrange another date.');
@@ -217,10 +237,10 @@ async function assertPaidSession(sessionId: string): Promise<void> {
     if (isMissingStripeObject(error)) throw new BookingConfirmationError('A valid Checkout session ID is required.', 400);
     throw error;
   }
-  if (session.status !== 'complete' || session.payment_status !== 'paid') throw new BookingConfirmationError('Payment has not completed.', 400);
+  if (!isSettledCheckout(session)) throw new BookingConfirmationError('Payment has not completed.', 400);
 }
 
-/** Both the success page and Zapier call this entry point with the Stripe session ID. */
+/** Stripe's payment notice (via booking-notice) and the thank-you page both call this; it is safe to repeat. */
 export async function confirmPaidBooking(sessionId: string): Promise<BookingConfirmationResult> {
   if (typeof sessionId !== 'string' || !/^cs_(live|test)_[a-zA-Z0-9]+$/.test(sessionId) || sessionId.length > 255) {
     throw new BookingConfirmationError('A valid Checkout session ID is required.', 400);
@@ -230,38 +250,38 @@ export async function confirmPaidBooking(sessionId: string): Promise<BookingConf
   await assertPaidSession(sessionId);
   return withCalendarBookingLock(async () => {
     const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['payment_intent.latest_charge.refunds'] }, STRIPE_REQUEST_OPTIONS);
-    if (session.status !== 'complete' || session.payment_status !== 'paid') throw new BookingConfirmationError('Payment has not completed.', 400);
+    if (!isSettledCheckout(session)) throw new BookingConfirmationError('Payment has not completed.', 400);
     const metadata = session.metadata || {};
     const refunds = await refundState(session);
     if (refunds === 'refunded') {
       await saveBookingState(sessionId, 'refunded');
       return unbooked('refunded', 'This payment has been refunded. Contact us to arrange any further service.');
     }
-    if (refunds === 'pending') return unbooked('review', 'A refund is pending. Please contact us about your appointment.');
+    if (refunds === 'pending') return unbooked('review', 'A refund is pending. Please contact us about your appointment.', 'refund_pending');
     if (metadata.psiCalendarStatus === 'cancelled') return unbooked('cancelled', 'This appointment was cancelled. Please contact us to arrange another date.');
     if (metadata.psiCalendarStatus === 'refunded') return unbooked('refunded', 'This payment has been refunded. Contact us to arrange any further service.');
-    if (metadata.psiCalendarStatus === 'missing') return unbooked('review', 'The previous appointment was removed and needs review before it can be booked again.');
+    if (metadata.psiCalendarStatus === 'missing') return unbooked('review', 'The previous appointment was removed and needs review before it can be booked again.', 'entry_removed');
     if (metadata.psiCalendarStatus === 'expired') return unbooked('expired', 'The original appointment time has passed. Please contact us to arrange another date.');
-    if (metadata.psiCalendarCalendarId && metadata.psiCalendarCalendarId !== getBookingCalendarId()) return unbooked('review', 'The stored appointment belongs to a different calendar and needs review.');
+    if (metadata.psiCalendarCalendarId && metadata.psiCalendarCalendarId !== getBookingCalendarId()) return unbooked('review', 'The stored appointment belongs to a different calendar and needs review.', 'other_calendar');
     const booking = bookingFromSession(session);
     if (!booking) return unbooked('no_appointment', 'Payment confirmed. We will contact you to schedule your inspection.');
-    if (!booking.customerEmail || !booking.propertyAddress) return unbooked('review', 'The booking contact or service address is missing. Please contact us to confirm your appointment.');
+    if (!booking.customerEmail || !booking.propertyAddress) return unbooked('review', 'The booking contact or service address is missing. Please contact us to confirm your appointment.', 'details_missing');
 
     const eventId = metadata.psiCalendarEventId || bookingEventId(sessionId);
     const existing = await readEvent(eventId);
     if (existing) return adoptEvent(sessionId, existing);
     if (metadata.psiCalendarEventId) {
       await saveBookingState(sessionId, 'missing');
-      return unbooked('review', 'The previous appointment was removed and needs review before it can be booked again.');
+      return unbooked('review', 'The previous appointment was removed and needs review before it can be booked again.', 'entry_removed');
     }
     // A prior adoption may have patched Google successfully before Stripe's metadata write failed.
     const linked = (await listBookingEvents({ privateExtendedProperty: [`psiCheckoutSession=${sessionId}`] }))
       .filter((event) => event.extendedProperties?.private?.psiCheckoutSession === sessionId);
-    if (linked.length > 1) return unbooked('review', 'More than one appointment is linked to this payment and needs review.');
+    if (linked.length > 1) return unbooked('review', 'More than one appointment is linked to this payment and needs review.', 'linked_twice');
     if (linked.length === 1) return adoptEvent(sessionId, linked[0]);
     const matches = (await listBookingEvents({ timeMin: booking.startTime, timeMax: booking.endTime }))
       .filter((event) => matchesLegacyBooking(event, booking));
-    if (matches.length > 1) return unbooked('review', 'More than one matching appointment exists. Please contact us to confirm the correct booking.');
+    if (matches.length > 1) return unbooked('review', 'More than one matching appointment exists. Please contact us to confirm the correct booking.', 'matched_twice');
     if (matches.length === 1) return adoptEvent(sessionId, matches[0]);
     if (Date.parse(booking.startTime) <= Date.now()) {
       await saveBookingState(sessionId, 'expired');
@@ -269,9 +289,9 @@ export async function confirmPaidBooking(sessionId: string): Promise<BookingConf
     }
     const upcoming = await listBookingEvents({ q: booking.customerEmail, timeMin: new Date().toISOString() });
     if (upcoming.some((event) => !event.extendedProperties?.private?.psiCheckoutSession && matchesLegacyIdentity(event, booking))) {
-      return unbooked('review', 'An existing appointment for this property has a different time. Please contact us to confirm the date.');
+      return unbooked('review', 'An existing appointment for this property has a different time. Please contact us to confirm the date.', 'other_time');
     }
-    if (!isOfferedSlotStart(new Date(booking.startTime))) return unbooked('review', 'The selected appointment time needs review. Please contact us to confirm your appointment.');
+    if (!isOfferedSlotStart(new Date(booking.startTime))) return unbooked('review', 'The selected appointment time needs review. Please contact us to confirm your appointment.', 'time_not_offered');
     if (!await isSlotAvailable(booking.startTime)) return unbooked('conflict', 'Your selected appointment time is unavailable. Please contact us to arrange another time.');
     try {
       await createBookingEvent(booking, { eventId, checkoutSessionId: sessionId });
@@ -284,6 +304,34 @@ export async function confirmPaidBooking(sessionId: string): Promise<BookingConf
     await saveBookingState(sessionId, 'confirmed', eventId);
     return confirmed({ id: eventId, start: { dateTime: booking.startTime }, end: { dateTime: booking.endTime } }, false);
   });
+}
+
+export interface CalendarEntryView {
+  title: string;
+  start: string;
+  end: string;
+  link?: string;
+}
+
+function entryView(event: calendar_v3.Schema$Event): CalendarEntryView {
+  return {
+    title: event.summary || 'Untitled entry',
+    start: event.start?.dateTime || event.start?.date || '',
+    end: event.end?.dateTime || event.end?.date || '',
+    link: event.htmlLink || undefined,
+  };
+}
+
+/** Read an entry back from Google, so a message about it reports what is really on the calendar. */
+export async function readCalendarEntry(eventId: string): Promise<CalendarEntryView | null> {
+  const event = await readEvent(eventId);
+  return event && event.status !== 'cancelled' ? entryView(event) : null;
+}
+
+/** The entries that occupy an inspection window, so staff can see what is in the way. */
+export async function readEntriesDuring(startTime: string): Promise<CalendarEntryView[]> {
+  const events = await listBookingEvents({ timeMin: startTime, timeMax: getBookingEndTime(startTime) });
+  return events.filter((event) => event.status !== 'cancelled' && event.transparency !== 'transparent').map(entryView);
 }
 
 /**
@@ -319,7 +367,7 @@ async function legacySessionId(event: calendar_v3.Schema$Event): Promise<{ sessi
     assertBookingDeadline();
     const session = listedSession || await stripe.checkout.sessions.retrieve(candidate, {}, STRIPE_REQUEST_OPTIONS);
     const booking = bookingFromSession(session);
-    if (!booking || session.payment_status !== 'paid') continue;
+    if (!booking || !isSettledCheckout(session)) continue;
     paidPayments++;
     if (matchesLegacyIdentity(event, booking)) matches.push(session.id);
   }

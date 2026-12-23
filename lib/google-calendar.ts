@@ -30,6 +30,13 @@ export function assertBookingDeadline(): void {
   }
 }
 
+/** Google's error objects carry the whole request, including how to get into the property. Only this much is logged. */
+export function errorForLog(error: unknown): string {
+  const failure = error as { message?: string; code?: unknown; status?: unknown; response?: { status?: number } };
+  const status = failure?.response?.status ?? failure?.status ?? failure?.code;
+  return `${failure?.message || String(error)}${status ? ` (${status})` : ''}`;
+}
+
 export function getBookingCalendarId(): string {
   if (!CALENDAR_ID) throw new Error('GOOGLE_CALENDAR_ID is required for booking.');
   return CALENDAR_ID;
@@ -50,10 +57,13 @@ export function getCalendarClient(): calendar_v3.Calendar {
 export async function withCalendarBookingLock<T>(operation: () => Promise<T>): Promise<T> {
   const calendarId = getBookingCalendarId();
   return prisma.$transaction(async (transaction) => {
-    await transaction.$executeRaw`SET LOCAL lock_timeout = '3000ms'`;
+    const opened = Date.now();
+    // Stripe's payment notice and the client's thank-you page now ask for the same booking within
+    // seconds of each other, so the second one waits its turn instead of showing the client an error.
+    await transaction.$executeRaw`SET LOCAL lock_timeout = '15000ms'`;
     await transaction.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('psi-calendar-booking'), hashtext(${calendarId}))`;
     // Reserve time for the last bounded provider call before PostgreSQL releases the lock.
-    return bookingDeadline.run(Date.now() + 40000, operation);
+    return bookingDeadline.run(Math.min(Date.now() + 40000, opened + 48000), operation);
   }, { maxWait: 3000, timeout: 55000 });
 }
 
@@ -361,7 +371,7 @@ Booked via: precisionsewerinspections.com
     if (!event.data.id) throw new Error('Calendar did not return an event ID.');
     return event.data.id;
   } catch (error) {
-    console.error('Error creating calendar event:', error);
+    console.error('Error creating calendar event:', errorForLog(error));
     throw error;
   }
 }
