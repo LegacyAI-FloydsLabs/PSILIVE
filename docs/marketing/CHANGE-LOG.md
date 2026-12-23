@@ -6,6 +6,7 @@ Times are US Eastern (Indianapolis). Analytics numbers are sessions from the sit
 
 | Applied | Surface | Change | Record | Measure to watch | Baseline | Look again | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-23 | Google Business Profile | Post for home buyers published (packet P-3): the 388-character text, Book button to `/contact` with `utm_campaign=gbp-post-2026-12-home-buyers`, the website's home page photo. Google reports it live | Owner approval 2026-12-23 | Analytics sessions with campaign `gbp-post-2026-12-home-buyers`; profile interactions in the following 7 days | Not measurable before; 4 to 13 interactions a month (July to December 2026) | 2026-12-30 | |
 | 2026-12-21 | Website | Packet P-8: fifteen titles shortened or retargeted (`/pricing` to "Sewer Camera Inspection Cost", the buyer guide to "Sewer Scope Before Buying a House", `/realtors` to P-6's text), descriptions trimmed, link from `/realtors` to the buyer guide, Realtors line in `llms.txt`, sourced repair-cost figures in two guides. Released ahead of the 2027-01-13 hold date | Owner merge of PR #42, 2026-12-21 | Google organic sessions landing on `/pricing` and the buyer guide; Search Console position for the two tracked searches once connected | Not yet read per page | 2027-01-18 | |
 | 2026-12-20 | Website | Availability line changed to "Call or Book Online 24/7" on the home page and `/contact`; business structured data gains opening hours, all days 00:00 to 23:59 (packet P-5, PR #44) | Owner merge 2026-12-20 | None; consistency fix | Site stated no hours | 2027-01-17 | |
 | 2026-12-20 | Google Business Profile | Website link changed from the `www` address to the canonical address with `utm_campaign=gbp-profile` (packet P-2). Accepted by Google | Owner approval 2026-12-20 | Analytics sessions with campaign `gbp-profile` | Not measurable before | 2027-01-17 | |
@@ -24,4 +25,6 @@ The baseline window ends four days after the two search batches, so it is mostly
 
 ## Waiting to be applied (not rows yet)
 
-Packets P-3, P-4, P-6 and P-7 in `change-packets-2026-12-20.md` (P-5 and P-8 have rows above). Each becomes a row here on the day it is applied and read back.
+Packets P-4, P-6 and P-7 in `change-packets-2026-12-20.md` (P-3, P-5 and P-8 have rows above). Each becomes a row here on the day it is applied and read back.
+
+P-4 (the second-opinion post) was approved on 2026-12-23 and is held by Google for 2026-12-28 9:00 AM Eastern. Google reported it as scheduled when read back on 2026-12-23. It gets its row, with a look-again date of 2027-01-04, when Google reports it live.
