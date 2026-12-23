@@ -7,31 +7,14 @@ import { Send, Loader2, CheckCircle, AlertCircle, CreditCard, Tag, Calendar, Clo
 import toast from 'react-hot-toast'
 import { getPromoDiscount } from '@/components/promo-banner'
 import { ADD_ON_OPTIONS, AddOnId, calculateCheckoutPricing, formatCents, SERVICE_OPTIONS, ServiceType } from '@/lib/checkout-pricing'
+import { ANSWER_LIMIT, HOW_HEARD_OPTIONS, OCCUPANCY_OPTIONS, accessVerificationCopy, isValidBookingPhone, isValidZip } from '@/lib/booking-answers'
 import { COMPANY_INFO } from '@/lib/constants'
 import { useLeadCapture } from '@/hooks/use-lead-capture'
 import { T, useDiversity } from '@/components/diversity/diversity-provider'
 
-const occupancyOptions = [
-  { value: '', label: 'Select occupancy status...' },
-  { value: 'occupied', label: 'Occupied' },
-  { value: 'vacant', label: 'Vacant' },
-  { value: 'tenant-occupied', label: 'Tenant Occupied' },
-]
+const occupancyOptions = [{ value: '', label: 'Select occupancy status...' }, ...OCCUPANCY_OPTIONS]
 
-const howHeardOptions = [
-  { value: '', label: "How'd you find us?" },
-  { value: 'google', label: 'Google Search' },
-  { value: 'google-maps', label: 'Google Maps' },
-  { value: 'referral', label: 'Friend or Family Referral' },
-  { value: 'real-estate-agent', label: 'Real Estate Agent' },
-  { value: 'home-inspector', label: 'Home Inspector' },
-  { value: 'facebook', label: 'Facebook' },
-  { value: 'instagram', label: 'Instagram' },
-  { value: 'nextdoor', label: 'Nextdoor' },
-  { value: 'yelp', label: 'Yelp' },
-  { value: 'repeat-customer', label: 'Repeat Customer' },
-  { value: 'other', label: 'Other' },
-]
+const howHeardOptions = [{ value: '', label: "How'd you find us?" }, ...HOW_HEARD_OPTIONS]
 
 const serviceTypes = SERVICE_OPTIONS
 
@@ -44,11 +27,6 @@ function normalizeInput(value: unknown): string {
 }
 
 const EMAIL_PATTERN = /[^\s@]+@[^\s@]+\.[^\s@]+/
-
-function isValidPhone(value: string): boolean {
-  const digits = value.replace(/\D/g, '')
-  return digits.length >= 10 && digits.length <= 15
-}
 
 interface TimeSlot {
   start: string;
@@ -250,15 +228,7 @@ export default function ContactForm() {
 
   const activePromoCode = promoDiscount?.code || formData.promoCode
   const pricing = calculateCheckoutPricing(formData.serviceType, formData.addOns, activePromoCode)
-  const getAccessVerificationCopy = () => {
-    if (formData.serviceType === 'sewer-inspection-toilet') {
-      return 'I confirm toilet pull/reset access is needed and approve the +$65 charge, including a new wax ring and supply line.'
-    }
-    if (formData.serviceType === 'sewer-inspection-roof') {
-      return 'I confirm roof vent access is needed and approve the +$50 roof vent access charge.'
-    }
-    return 'I verified a usable cleanout is accessible. If it is not accessible on-site, I understand alternate access or trip fees may apply.'
-  }
+  const getAccessVerificationCopy = () => accessVerificationCopy(formData.serviceType)
 
   const validateStep = (step: Step): boolean => {
     if (step === 'job-details') {
@@ -302,8 +272,12 @@ export default function ContactForm() {
         toast.error('Please enter a valid email address')
         return false
       }
-      if (!isValidPhone(phone)) {
+      if (!isValidBookingPhone(phone)) {
         toast.error('Please enter a valid phone number')
+        return false
+      }
+      if (!isValidZip(normalizeInput(formData.zipCode))) {
+        toast.error('Please enter the 5-digit ZIP code of the property')
         return false
       }
       return true
@@ -369,7 +343,6 @@ export default function ContactForm() {
           accessMethod: formData.serviceType.includes('toilet') ? 'toilet-pull' : formData.serviceType.includes('roof') ? 'roof-vent' : 'cleanout',
           sewerAccessMethod: normalizeInput(formData.cleanoutLocation),
           addOns: formData.addOns,
-          message: `Occupancy: ${normalizeInput(formData.occupancy)}\nAccess: ${normalizeInput(formData.propertyAccess)}\nCleanout: ${normalizeInput(formData.cleanoutLocation)}\nReferrer: ${normalizeInput(formData.referrerName)}\nBuyer's Agent: ${normalizeInput(formData.buyersAgent)}\nListing Agent: ${normalizeInput(formData.listingAgent)}\nHow heard: ${normalizeInput(formData.howHeardAboutUs)}\nDirections: ${normalizeInput(formData.directions)}`,
           promoCode: activePromoCode,
           appointmentStart: formData.selectedTimeSlot?.start,
           appointmentEnd: formData.selectedTimeSlot?.end,
@@ -388,12 +361,17 @@ export default function ContactForm() {
           propertyCity: normalizeInput(formData.city),
           propertyState: normalizeInput(formData.state),
           propertyZip: normalizeInput(formData.zipCode),
+          agreeToTerms: formData.agreeToTerms,
+          subscribeNewsletter: formData.subscribeNewsletter,
         }),
       })
       const result = await response.json()
       if (result?.url) {
         markConverted()
         window.location.href = result.url
+      } else if (response.status === 400 && typeof result?.error === 'string') {
+        // The server says exactly what to correct; nothing was charged.
+        toast.error(result.error)
       } else {
         throw new Error('Failed to create checkout session')
       }
@@ -523,27 +501,27 @@ export default function ContactForm() {
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="propertyAccess" className="form-label"><span className="text-primary-600">*</span> <T>Property Access Instructions</T></label>
-              <textarea id="propertyAccess" name="propertyAccess" value={formData.propertyAccess} onChange={handleChange} placeholder={t('Lockbox code, gate code, showing instructions, alarm info, etc.')} rows={3} className="form-input resize-none" required />
+              <textarea id="propertyAccess" name="propertyAccess" maxLength={ANSWER_LIMIT} value={formData.propertyAccess} onChange={handleChange} placeholder={t('Lockbox code, gate code, showing instructions, alarm info, etc.')} rows={3} className="form-input resize-none" required />
             </div>
             <div>
               <label htmlFor="cleanoutLocation" className="form-label"><span className="text-primary-600">*</span> <T>Cleanout Location (if known)</T></label>
-              <textarea id="cleanoutLocation" name="cleanoutLocation" value={formData.cleanoutLocation} onChange={handleChange} placeholder={t('Basement, side yard, front yard, unknown, etc.')} rows={3} className="form-input resize-none" required />
+              <textarea id="cleanoutLocation" name="cleanoutLocation" maxLength={ANSWER_LIMIT} value={formData.cleanoutLocation} onChange={handleChange} placeholder={t('Basement, side yard, front yard, unknown, etc.')} rows={3} className="form-input resize-none" required />
             </div>
           </div>
 
           <div>
             <label htmlFor="referrerName" className="form-label"><T>Who referred you? (optional)</T></label>
-            <input id="referrerName" type="text" name="referrerName" value={formData.referrerName} onChange={handleChange} className="form-input" />
+            <input id="referrerName" type="text" name="referrerName" maxLength={ANSWER_LIMIT} value={formData.referrerName} onChange={handleChange} className="form-input" />
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="buyersAgent" className="form-label"><T>Buyer&apos;s Agent Contact Info</T></label>
-              <textarea id="buyersAgent" name="buyersAgent" value={formData.buyersAgent} onChange={handleChange} placeholder={t('Name, phone, or email')} rows={2} className="form-input resize-none" />
+              <textarea id="buyersAgent" name="buyersAgent" maxLength={ANSWER_LIMIT} value={formData.buyersAgent} onChange={handleChange} placeholder={t('Name, phone, or email')} rows={2} className="form-input resize-none" />
             </div>
             <div>
               <label htmlFor="listingAgent" className="form-label"><T>Listing Agent Contact Info</T></label>
-              <textarea id="listingAgent" name="listingAgent" value={formData.listingAgent} onChange={handleChange} placeholder={t('Name, phone, or email')} rows={2} className="form-input resize-none" />
+              <textarea id="listingAgent" name="listingAgent" maxLength={ANSWER_LIMIT} value={formData.listingAgent} onChange={handleChange} placeholder={t('Name, phone, or email')} rows={2} className="form-input resize-none" />
             </div>
           </div>
 
@@ -773,14 +751,14 @@ export default function ContactForm() {
                 </div>
                 <div className="flex items-end gap-2">
                   <div className="min-w-0 flex-1">
-                    <label htmlFor="zipCode" className="form-label"><T>Zip Code</T></label>
-                    <input id="zipCode" type="text" name="zipCode" value={formData.zipCode} onChange={handleChange} placeholder="46227" className="form-input" autoComplete="postal-code" />
+                    <label htmlFor="zipCode" className="form-label"><span className="text-primary-600">*</span> <T>Zip Code</T></label>
+                    <input id="zipCode" type="text" name="zipCode" value={formData.zipCode} onChange={handleChange} placeholder="46227" className="form-input" required inputMode="numeric" maxLength={10} autoComplete="postal-code" />
                   </div>
                 </div>
               </div>
               <div>
                 <label htmlFor="directions" className="form-label"><T>Directions</T></label>
-                <textarea id="directions" name="directions" value={formData.directions} onChange={handleChange} placeholder={t('Any special directions to find the property...')} rows={3} className="form-input resize-none" />
+                <textarea id="directions" name="directions" maxLength={ANSWER_LIMIT} value={formData.directions} onChange={handleChange} placeholder={t('Any special directions to find the property...')} rows={3} className="form-input resize-none" />
               </div>
             </div>
           </div>

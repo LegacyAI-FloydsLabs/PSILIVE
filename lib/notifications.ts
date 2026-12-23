@@ -21,7 +21,13 @@ function getTransporter(config: EmailDeliveryConfig): Transporter {
   if (_transporter && _transportConfig === configKey) return _transporter;
 
   _transporter?.close();
-  _transporter = nodemailer.createTransport(config.transport);
+  // Without limits a silent mail server can hold a request for ten minutes.
+  _transporter = nodemailer.createTransport({
+    ...config.transport,
+    connectionTimeout: 15_000,
+    greetingTimeout: 15_000,
+    socketTimeout: 30_000,
+  });
   _transportConfig = configKey;
 
   return _transporter;
@@ -35,12 +41,14 @@ interface NotificationEmailParams {
   textContent?: string;
   /** Where a reply goes. Ignored unless it is one valid address. */
   replyTo?: string;
+  /** Fixed Message-ID, so a repeated send of the same message can be recognised as the same one. */
+  messageId?: string;
 }
 
 /** Send notification email, restricting every recipient when test mode is active. */
 export async function sendNotificationEmail(
   params: NotificationEmailParams
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{ success: boolean; error?: string; recipientRefused?: boolean }> {
   try {
     // Validate on every send, including when a transport has already been cached.
     const config = getEmailDeliveryConfig();
@@ -55,13 +63,12 @@ export async function sendNotificationEmail(
 
     await transporter.sendMail({
       from: `"Precision Sewer Inspections" <${fromAddress}>`,
-      to: config.testRecipient || (params.recipientName
-        ? `${params.recipientName} <${params.recipientEmail}>`
-        : params.recipientEmail),
+      to: mailRecipient(params, config.testRecipient),
       subject: config.testRecipient ? `[PSI TEST] ${params.subject}` : params.subject,
       html: params.htmlContent,
       text: params.textContent || undefined,
       ...(replyTo ? { replyTo } : {}),
+      ...(params.messageId ? { messageId: params.messageId } : {}),
     });
 
     return { success: true };
@@ -70,8 +77,28 @@ export async function sendNotificationEmail(
     return {
       success: false,
       error: error instanceof Error ? error.message : "Failed to send email",
+      // The mail server permanently refused this address, as opposed to being unavailable.
+      ...(isRecipientRefused(error) ? { recipientRefused: true } : {}),
     };
   }
+}
+
+/**
+ * The name and the address travel separately. Joined into one line, a name such
+ * as `Joe <joe@other.example>` would be read as the address and get the message.
+ */
+export function mailRecipient(
+  params: Pick<NotificationEmailParams, "recipientEmail" | "recipientName">,
+  testRecipient?: string
+): string | { name: string; address: string } {
+  if (testRecipient) return testRecipient;
+  return { name: params.recipientName || "", address: params.recipientEmail };
+}
+
+/** True only when the server refused this recipient for good, not when it refused us as the sender or was busy. */
+function isRecipientRefused(error: unknown): boolean {
+  const failure = error as { code?: string; command?: string; responseCode?: number };
+  return failure?.code === "EENVELOPE" && failure.command === "RCPT TO" && (failure.responseCode ?? 0) >= 500;
 }
 
 // Send admin notification to all admin emails
@@ -120,7 +147,12 @@ export async function sendAdminNotification(
 export function getSecondOpinionNotifyEmails(
   env: Record<string, string | undefined> = process.env
 ): { emails: string[]; invalid: number } {
-  const entries = (env.SECOND_OPINION_NOTIFY_EMAIL ?? "")
+  return parseEmailList(env.SECOND_OPINION_NOTIFY_EMAIL);
+}
+
+/** Read one address or several separated by commas; repeats are dropped and bad entries are counted. */
+function parseEmailList(value: string | undefined): { emails: string[]; invalid: number } {
+  const entries = (value ?? "")
     .split(/[,;]/)
     .map((entry) => entry.trim())
     .filter(Boolean);
@@ -136,6 +168,17 @@ export function getSecondOpinionNotifyEmails(
     }
   }
   return { emails, invalid };
+}
+
+/**
+ * Everyone who gets the complete paid-booking email: the company mailboxes and
+ * any private staff addresses in BOOKING_NOTIFY_EMAIL (kept in Vercel, not in
+ * source). Each address gets its own message.
+ */
+export function getBookingNotifyEmails(
+  env: Record<string, string | undefined> = process.env
+): { emails: string[]; invalid: number } {
+  return parseEmailList([...ADMIN_EMAILS, env.BOOKING_NOTIFY_EMAIL ?? ""].join(","));
 }
 
 // Email templates
@@ -362,63 +405,6 @@ export function getInspectionReturnedEmail(data: {
 function escapeEmailText(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-
-// --- Payment Received (Admin) ---
-export function getPaymentReceivedEmail(data: {
-  customerName: string;
-  customerEmail: string;
-  customerPhone?: string;
-  amount: number;
-  propertyAddress: string;
-  accessMethod: string;
-  promoCode?: string;
-  stripeSessionId: string;
-  appointmentDisplay?: string;
-  appointmentDate?: string;
-  occupancy?: string;
-  propertyAccess?: string;
-  cleanoutLocation?: string;
-  buyersAgent?: string;
-  listingAgent?: string;
-  howHeardAboutUs?: string;
-  directions?: string;
-}): { subject: string; htmlContent: string } {
-  const optionalRows = [
-    data.customerPhone ? `<tr><td style="padding: 5px 0;"><strong>Phone:</strong></td><td><a href="tel:${data.customerPhone}">${data.customerPhone}</a></td></tr>` : '',
-    `<tr><td style="padding: 5px 0;"><strong>Property:</strong></td><td>${data.propertyAddress}</td></tr>`,
-    `<tr><td style="padding: 5px 0;"><strong>Access Method:</strong></td><td>${data.accessMethod}</td></tr>`,
-    data.occupancy ? `<tr><td style="padding: 5px 0;"><strong>Occupancy:</strong></td><td>${data.occupancy}</td></tr>` : '',
-    data.propertyAccess ? `<tr><td style="padding: 5px 0;"><strong>Property Access Instructions:</strong></td><td>${escapeEmailText(data.propertyAccess).replace(/\r\n|\r|\n/g, '<br>')}</td></tr>` : '',
-    data.cleanoutLocation ? `<tr><td style="padding: 5px 0;"><strong>Cleanout Location:</strong></td><td>${data.cleanoutLocation}</td></tr>` : '',
-    data.appointmentDate ? `<tr><td style="padding: 5px 0;"><strong>Appointment Date:</strong></td><td>${escapeEmailText(data.appointmentDate)}</td></tr>` : '',
-    data.appointmentDisplay ? `<tr><td style="padding: 5px 0;"><strong>Appointment:</strong></td><td>${data.appointmentDisplay}</td></tr>` : '',
-    data.buyersAgent ? `<tr><td style="padding: 5px 0;"><strong>Buyer's Agent:</strong></td><td>${data.buyersAgent}</td></tr>` : '',
-    data.listingAgent ? `<tr><td style="padding: 5px 0;"><strong>Listing Agent:</strong></td><td>${data.listingAgent}</td></tr>` : '',
-    data.howHeardAboutUs ? `<tr><td style="padding: 5px 0;"><strong>How They Heard:</strong></td><td>${data.howHeardAboutUs}</td></tr>` : '',
-    data.promoCode ? `<tr><td style="padding: 5px 0;"><strong>Promo Code:</strong></td><td>${data.promoCode}</td></tr>` : '',
-    data.directions ? `<tr><td style="padding: 5px 0;"><strong>Directions/Notes:</strong></td><td>${data.directions}</td></tr>` : '',
-  ].filter(Boolean).join('\n            ');
-
-  return {
-    subject: `💰 Payment Received: $${data.amount.toFixed(2)} from ${data.customerName}`,
-    htmlContent: `
-      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-        <div style="background: #059669; padding: 15px; border-radius: 8px 8px 0 0;">
-          <h2 style="color: white; margin: 0;">💰 Payment Received</h2>
-        </div>
-        <div style="background: #f0fdf4; padding: 20px; border-radius: 0 0 8px 8px; border: 1px solid #bbf7d0;">
-          <p style="font-size: 24px; font-weight: bold; color: #059669; margin: 0 0 15px;">$${data.amount.toFixed(2)}</p>
-          <table style="width: 100%; color: #374151;">
-            <tr><td style="padding: 5px 0;"><strong>Customer:</strong></td><td>${data.customerName}</td></tr>
-            <tr><td style="padding: 5px 0;"><strong>Email:</strong></td><td><a href="mailto:${data.customerEmail}">${data.customerEmail}</a></td></tr>
-            ${optionalRows}
-          </table>
-          <p style="color: #6b7280; font-size: 12px; margin-top: 15px;">Stripe Session: ${data.stripeSessionId}</p>
-        </div>
-      </div>
-    `,
-  };
 }
 
 // --- Booking Confirmation (Client) ---
