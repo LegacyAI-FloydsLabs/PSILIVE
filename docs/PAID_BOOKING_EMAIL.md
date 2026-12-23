@@ -78,5 +78,8 @@ R1 to R10 were checked 2026-12-23 in the cloud workspace, on a local copy with a
 
 ## Release and undo
 
-Release: set `BOOKING_NOTIFY_EMAIL` in Vercel (Production), then the owner merges the pull request. Both need the owner's yes.
-Undo: point production back at the previous deployment. No data has to be changed. First finish any email still waiting: a paid checkout whose `psiEmailState` contains `=p` or `=s` is unfinished, and the earlier version of the website would leave it unsent.
+Released 2026-12-23: PR #49 merged at 1:37 PM EST. `BOOKING_NOTIFY_EMAIL` was set for Production on the owner's yes, and the site was redeployed so that it reads the setting (live 1:45 PM EST).
+
+To turn off only the private copies: remove `BOOKING_NOTIFY_EMAIL` in Vercel and redeploy production. The company mailboxes keep getting the email.
+
+Full undo: point production back at `dpl_428xR2dDbgcsGxUUHjvZwG7anDyQ` (version 1.1.1). No data has to be changed. First finish any email still waiting: a paid checkout whose `psiEmailState` contains `=p` or `=s` is unfinished, and the earlier version of the website would leave it unsent.
