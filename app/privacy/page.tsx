@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             <div className="max-w-4xl mx-auto [overflow-wrap:anywhere]">
               <p className="text-gray-600 mb-8">
                 <strong><T>Effective Date:</T></strong> March 2026<br />
-                <strong><T>Last Updated:</T></strong> March 2026
+                <strong><T>Last Updated:</T></strong> December 2026
               </p>
 
               <p className="text-gray-700 mb-8">
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
                   <li><strong><T>Contact information:</T></strong> <T>Name, email address, phone number</T></li>
                   <li><strong><T>Property information:</T></strong> <T>Service address, access details, property type</T></li>
                   <li><strong><T>Payment information:</T></strong> <T>When you pay online, your payment is processed by Stripe. We do not store your full credit card number. Stripe handles payment processing and may retain payment details per their privacy policy.</T></li>
-                  <li><strong><T>Communications:</T></strong> <T>Messages you send us via our contact form, email, or phone</T></li>
+                  <li><strong><T>Communications:</T></strong> <T>Messages you send us via our contact form, email, phone, or text</T></li>
                   <li><strong><T>Service preferences:</T></strong> <T>Scheduling preferences, special instructions, access notes</T></li>
                 </ul>
 
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
                 <ul className="list-disc pl-6 text-gray-700 space-y-2">
                   <li><strong><T>Device information:</T></strong> <T>Browser type, operating system, device type</T></li>
                   <li><strong><T>Usage data:</T></strong> <T>Pages visited, time spent on site, referring website</T></li>
-                  <li><strong><T>IP address:</T></strong> <T>Used for security and general geographic analytics</T></li>
+                  <li><strong><T>IP address:</T></strong> <T>Used for security and general geographic analytics, and kept with your agreement if you agree to texts</T></li>
                 </ul>
               </div>
 
@@ -118,6 +118,14 @@ export default function PrivacyPage() {
                   <li><strong><T>Legal requirements:</T></strong> <T>If required by law, court order, or government request</T></li>
                   <li><strong><T>Business transfers:</T></strong> <T>If our business is sold or merged, your information may transfer to the new owner</T></li>
                 </ul>
+              </div>
+
+              {/* Texts: kept at #texts, which the booking page links to */}
+              <div id="texts" className="mb-10 scroll-mt-28">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4"><T>Text Messages</T></h2>
+                <p className="text-gray-700 mb-3"><T>We text you about your appointment only if you tick the optional box when you book. We keep your phone number, the time you agreed, the internet address (IP address) you agreed from, the exact words you agreed to, and the texts between us. We keep that record after you stop texts, to show what you agreed to.</T></p>
+                <p className="text-gray-700 mb-3"><T>We do not sell or share your mobile number, or your agreement to be texted, with third parties or affiliates for their marketing. The companies that carry and store our texts handle your number only to provide that service.</T></p>
+                <p className="text-gray-700"><T>Reply STOP to any text to end them.</T> <a href="/texting-terms" className="text-primary-600 underline underline-offset-2"><T>Read the texting terms</T></a>.</p>
               </div>
 
               {/* Section 4 */}

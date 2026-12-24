@@ -42,6 +42,7 @@ Progress is kept in one Stripe metadata field on the checkout, `psiEmailState`. 
 | Add-ons (same-day report, crawl space, cap, second cleanout) | No | Stripe; charged as line items | Add-ons |
 | Tick: terms of service | Yes. New: the tick is recorded | Website, Stripe | Terms of service |
 | Tick: newsletter | No. New: the answer is recorded | Website, Stripe | Newsletter |
+| Tick: appointment texts (release 1.3.0) | No | Website, Stripe, and for a yes the permanent record | Not in the email. See `TEXT_CONSENT.md` |
 
 An optional question left blank prints "Not given". Free-text answers may be up to 1,400 characters each.
 

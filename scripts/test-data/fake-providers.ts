@@ -146,8 +146,11 @@ export async function startFakeProviders(port: number): Promise<FakeProviders> {
     if (request.method === 'GET' && !third) {
       const intent = url.searchParams.get('payment_intent');
       const email = url.searchParams.get('customer_details[email]');
-      const data = [...fake.sessions.values()].filter((session) => (intent ? session.payment_intent?.id === intent : session.customer_email === email));
-      return send(response, 200, { object: 'list', has_more: false, url: '/v1/checkout/sessions', data: data.map((session) => view(session, false)) });
+      const data = [...fake.sessions.values()].filter((session) => (intent ? session.payment_intent?.id === intent : !email || session.customer_email === email)).reverse();
+      // Newest first and in pages, as Stripe lists them.
+      const from = data.findIndex((session) => session.id === url.searchParams.get('starting_after')) + 1;
+      const to = from + Number(url.searchParams.get('limit') || 10);
+      return send(response, 200, { object: 'list', has_more: to < data.length, url: '/v1/checkout/sessions', data: data.slice(from, to).map((session) => view(session, false)) });
     }
     const session = fake.sessions.get(third);
     if (!session) return stripeError(response, 404, 'No such checkout.session', 'resource_missing');

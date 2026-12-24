@@ -3,6 +3,8 @@ import { stripe, STRIPE_PRODUCTS } from '@/lib/stripe';
 import { prisma } from '@/lib/db';
 import { getBookingEndTime, isOfferedSlotStart, isSameDayOrPast } from '@/lib/google-calendar';
 import { BOOKING_ANSWER_KEYS, BOOKING_ANSWER_NAMES, answerLimit, answersToMetadata, composeBookingNotes, firstStripePart, isValidBookingPhone, isValidZip, withoutBrokenCharacters, type BookingAnswers } from '@/lib/booking-answers';
+import { readTextConsent } from '@/lib/text-consent';
+import { keepTextConsent, visitorAddress } from '@/lib/text-consent-record';
 import { ADD_ON_OPTIONS, AddOnId, PROMO_CODE, PROMO_PERCENT, STRIPE_PROMO_COUPON_ID, calculateCheckoutPricing, getAccessMethodForServiceType, getServiceTypeForAccessMethod, normalizeAddOns, isPromoCodeValid } from '@/lib/checkout-pricing';
 
 type RawCheckoutBody = Record<string, unknown>;
@@ -84,6 +86,9 @@ export async function POST(request: NextRequest) {
       // Ticks on the review step
       agreeToTerms,
       subscribeNewsletter,
+      // Optional tick beside the phone number
+      textConsent,
+      textConsentVersion,
     } = body;
 
     const normalizedCustomerEmail = sanitizeString(customerEmail);
@@ -175,6 +180,9 @@ export async function POST(request: NextRequest) {
     }
     const termsAccepted = agreeToTerms === true ? 'yes' : 'not-recorded';
     const newsletterOptIn = subscribeNewsletter === true ? 'yes' : subscribeNewsletter === false ? 'no' : 'not-recorded';
+
+    // Never a reason to refuse a booking: anything but a clear yes to today's words is not a yes.
+    const texts = readTextConsent(textConsent, textConsentVersion, new Date(), visitorAddress(request.headers));
 
     const selectedAddOns = normalizeAddOns(addOns);
 
@@ -294,7 +302,7 @@ export async function POST(request: NextRequest) {
           serviceType: effectiveServiceType,
           source: 'stripe-booking',
           // Text column with no length limit; every answer above is already limited in length.
-          message: `${messageText}\nAccess check ticked: yes\nTerms of service agreed: ${termsAccepted}\nNewsletter: ${newsletterOptIn}`,
+          message: `${messageText}\nAppointment texts: ${texts.answer}${texts.record && ` (${texts.record})`}\nAccess check ticked: yes\nTerms of service agreed: ${termsAccepted}\nNewsletter: ${newsletterOptIn}`,
           status: 'pending-payment',
           propertyAddress: normalizedPropertyAddress,
           propertyCity: normalizedPropertyCity || null,
@@ -342,6 +350,8 @@ export async function POST(request: NextRequest) {
         ...answersToMetadata(answers),
         termsAccepted,
         newsletterOptIn,
+        textConsent: texts.answer,
+        textConsentRecord: texts.record,
         // Calendar booking info
         appointmentStart: normalizedAppointmentStartIso,
         appointmentEnd: normalizedAppointmentEnd,
@@ -368,6 +378,8 @@ export async function POST(request: NextRequest) {
         },
       },
     });
+
+    await keepTextConsent(session.id, session.metadata || {});
 
     return NextResponse.json({ 
       sessionId: session.id,
