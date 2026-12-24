@@ -1171,6 +1171,11 @@ html.dark .hover\:text-primary-700:hover { color:#a5ddfa !important; }
   border-color:var(--ink-3);
   background:var(--paper); color:var(--ink);
 }
+/* .form-label takes its gray through @apply, so the html.dark .text-gray-700
+   remap above never reaches it. */
+html.dark .form-label { color:var(--ink-2); }
+/* Required-field star: red-500 is too pale on the light form backgrounds. */
+html:not(.dark) form label .text-red-500 { color:#b91c1c; }
 .form-input::placeholder { color:var(--ink-3); opacity:1; }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline:3px solid #0369a1 !important;

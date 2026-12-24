@@ -37,7 +37,7 @@ refuses standard Next.js/Prisma environment files to prevent accidental mixing.
 | `npm run test:data` | Check guards, counts, relationships, pricing and scenario coverage |
 | `npm run test:mail` | Send synthetic messages to local capture and verify recipient isolation |
 | `npm run test:booking` | Run made-up bookings, failures included, through the real checkout and webhook code. Stripe and Google are made-up local servers and every other outside call is blocked |
-| `npm run test:browser` | After `test:build`: book through the real page in a browser at phone, desktop and tablet size. Set `BOOKING_CHECK_PICTURES` to a folder to keep pictures |
+| `npm run test:browser` | After `test:build`: book through the real page in a browser at phone, desktop and tablet size, and measure that every label on the public forms can be read in the light and the dark look. Set `BOOKING_CHECK_PICTURES` to a folder to keep pictures |
 | `npm run test:app` | With `test:dev` running, check pages, staff login, jobs and access restrictions |
 | `npm run test:build` | Build using the isolated local configuration |
 | `npm run test:status` | Show local container status |
