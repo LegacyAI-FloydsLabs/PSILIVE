@@ -42,16 +42,16 @@ Filled 2026-12-20 from the agnostic package's `shared/BUSINESS-PROFILE.md`. Sour
 - Facts that may be stated publicly (each is on the live site): InterNACHI Member; Fully Insured; published prices above; HD video; written findings; one-business-day delivery; phone consultation; BBB accredited (profile linked in structured data).
 - Must never be claimed or mentioned: any rating or review count in markup; a street address; any individual plumbing partner (owner decision 2026-12-17); any claim about a section of pipe that was not seen; another brand's services as PSI's own.
 
-## Connections (probed 2026-12-20)
+## Connections (probed 2026-12-20; the Search Console, Business Profile API and rank tracking rows probed again 2026-12-23)
 
 | Source | State | Evidence | Next step |
 | --- | --- | --- | --- |
-| Search Console property | Missing | No Search Console source is connected in the analytics connector; `GOOGLE_SITE_VERIFICATION` is not set in Vercel | Owner: open Search Console signed in as the profile's Google account, add `https://precisionsewerinspections.com/` as a URL-prefix property (not a Domain property, which offers DNS verification only), choose the HTML tag method and report the code. The site renders it from `GOOGLE_SITE_VERIFICATION` with no code change |
+| Search Console property | Connected | Probed 2026-12-23 through the owner's own Google access tool (`google-auth`, on the owner's server): a Domain property for `precisionsewerinspections.com` exists with owner permission, and a query for 2026-11-23 to 2026-12-20 returned 30 clicks, 6,270 impressions and an average position of 31.4. The 2026-12-20 entry said "Missing" because only the analytics connector was checked. A Domain property is verified by DNS, so `GOOGLE_SITE_VERIFICATION` is not needed | Assistant: run the query-based checks the audit could not (F-7) |
 | Google Business Profile (manager access) | Connected | Profile read signed in: verified; fields, reviews, performance and review link returned | None |
-| Business Profile API access for a data tool | Missing | The analytics connector's Business Profile source lists one location, and it is not PSI | Owner: add the PSI profile's Google login to that connector, or approve the API request in the data tool brief |
+| Business Profile API access for a data tool | Connected | Probed 2026-12-23 through `google-auth`: Google's posts, reviews, performance, verification and account services each answered for PSI's profile (15 reviews, 2 live posts and 1 scheduled post listed). The owner asked Google for API access that morning and the services answered the same afternoon; Google's written reply had not arrived. Posts are published and scheduled with the tool's `gbp-post` command, so the analytics connector is no longer needed for them | None. The exact text, image, button and link of each post still need the owner's approval first |
 | Analytics property | Connected | The PSI property returned sessions for 2026-11-23 to 2026-12-20; the live site loads tag `G-7SQJSKFHXC` and sent a `phone_click` hit in a blocked test | None |
 | Bing Webmaster Tools | Connected | Site verified 2026-12-20, sitemap submitted | Read index coverage after 2026-12-27 |
-| Rank tracking for the tracked list | Missing | None configured | Position will come from Search Console average position once connected |
+| Rank tracking for the tracked list | Missing | None configured. Search Console now returns average position (31.4 across the site for 2026-11-23 to 2026-12-20), but no per-query list has been set up | Assistant: read position per tracked query from Search Console |
 
 ## Settings the owner has chosen
 

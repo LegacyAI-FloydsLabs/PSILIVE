@@ -1,6 +1,6 @@
 # Change packets: Precision Sewer Inspections, 2026-12-20
 
-Drafts for the findings in `search-health-audit-2026-12-20.md`. Nothing here is live. Each packet is one change, shown as exact before and after. A packet is applied only after the owner approves that exact text, then read back and logged in `CHANGE-LOG.md`.
+Drafts for the findings in `search-health-audit-2026-12-20.md`. The State column says which packets are live. Each packet is one change, shown as exact before and after. A packet is applied only after the owner approves that exact text, then read back and logged in `CHANGE-LOG.md`.
 
 Google rules relied on are from the packages' `shared/GOOGLE-FACTS.md` (each checked 2026-12-18): no additions to the business name; post types Update, Offer and Event; no phone number in post text (use the button); links to the business's own site; no review or rating markup on the business's own pages. Every fact in the "after" text is on the live site today.
 
@@ -8,8 +8,8 @@ Google rules relied on are from the packages' `shared/GOOGLE-FACTS.md` (each che
 | --- | --- | --- | --- |
 | P-1 | F-1 | Google Business Profile, description | Applied 2026-12-20; Google accepted it (read back) |
 | P-2 | F-6 | Google Business Profile, website link | Applied 2026-12-20; Google accepted it (read back) |
-| P-3 | F-10 | Google Business Profile, post (home buyers) | Website image chosen 2026-12-21, waiting for approval of the exact post |
-| P-4 | F-10 | Google Business Profile, post (second opinion) | Website image chosen 2026-12-21, waiting for approval of the exact post |
+| P-3 | F-10 | Google Business Profile, post (home buyers) | Approved and published 2026-12-23; Google reports it live (read back) |
+| P-4 | F-10 | Google Business Profile, post (second opinion) | Approved 2026-12-23; held by Google for 2026-12-28 9:00 AM Eastern (read back as scheduled) |
 | P-5 | F-2 | Hours on the profile and the site | Verified: profile already correct; site released in PR #44 |
 | P-6 | F-4, F-5 | Site titles | Draft complete, held until 2027-01-13 |
 | P-7 | F-3 | Nextdoor listing, address and hours | Draft complete, needs the owner's sign-in |
@@ -70,10 +70,12 @@ button: Book
 link: https://precisionsewerinspections.com/contact?utm_source=google&utm_medium=organic&utm_campaign=gbp-post-2026-12-home-buyers
 media: the website's home page photo, `public/images/tech_hero.jpg` (owner instruction 2026-12-21: use images from the website or the Google Business Profile, not the Drive job photos)
 proposed_time: UNKNOWN. The profile has too few interactions per day to derive a best time; any weekday morning
-approval: pending
+approval: owner, 2026-12-23 ("I approve P3 and P4. Post them.")
+published: 2026-12-23 12:09 PM EST, through the analytics connector's publishing tool
+read_back: 2026-12-23 1:50 PM EST, from Google's posts list: live, with this text, the Book button, this link and one photo
 measure_to_watch: sessions with this campaign tag; profile interactions in the following 7 days
-look_again_on: 7 days after publishing
-state: Draft complete
+look_again_on: 2026-12-30
+state: Applied
 ```
 
 388 characters. No phone number in the text. Facts: `/pricing`, `/contact`.
@@ -88,10 +90,13 @@ button: Learn more
 link: https://precisionsewerinspections.com/video-review?utm_source=google&utm_medium=organic&utm_campaign=gbp-post-2026-12-second-opinion
 media: the company logo from the website, `public/og-image.png` (owner instruction 2026-12-21, as above)
 proposed_time: one week after P-3
-approval: pending
+approval: owner, 2026-12-23 ("I approve P3 and P4. Post them.")
+scheduled_for: 2026-12-28 9:00 AM Eastern. Brought forward from one week after P-3 so it did not depend on the analytics connector's trial, which ends 2026-12-29
+scheduled_through: the owner's own Google access tool (`gbp-post`), 2026-12-23 1:56 PM EST. Google holds the post until its time; the earlier copy in the analytics connector was cancelled the same minute, so one copy exists
+read_back: 2026-12-23 1:57 PM EST, from Google's posts list: scheduled for 2026-12-28 14:00 UTC, with this text, the Learn more button, this link and one photo
 measure_to_watch: sessions with this campaign tag; second-opinion requests in the following 7 days
-look_again_on: 7 days after publishing
-state: Draft complete
+look_again_on: 2027-01-04
+state: Scheduled (becomes a `CHANGE-LOG.md` row when Google reports it live)
 ```
 
 241 characters. Facts: `/video-review`. Two posts a week apart, not a batch.
@@ -152,7 +157,7 @@ state: Draft complete, not scheduled
 Why it is held, not opened as a pull request now:
 
 1. `docs/seo/LEDGER.md` section 6 set a four-week hold on titles and copy after the 2026-12-16 release so its effect can be read. The hold ends 2027-01-13.
-2. The package requires a query record before a title is rewritten. The profile's search terms are a small sample; Search Console is the proper record and is not connected (F-7).
+2. The package requires a query record before a title is rewritten. The profile's search terms are a small sample; Search Console is the proper record and had not been read when this was drafted (it became readable on 2026-12-23; see F-7 and the connection table).
 3. Moving the city titles off "sewer camera inspection" settles the contested phrase in PSI's favour on the transaction term. That is the owner's decision under the branded package's fence rule (F-5).
 
 When released it goes through `AGENTS.md`: pull request to `main`, Preview, `seo-snapshot.mjs compare` flagging only these fifteen titles, `verify-preview.mjs`, the owner's merge, then a new baseline.
@@ -190,6 +195,6 @@ specialists: search-profile-and-reviews, search-content-and-pages, search-listin
 state: Draft complete
 deliverable: docs/marketing/change-packets-2026-12-20.md
 evidence: before values PROBED 2026-12-20 (profile, signed in; live site); P-7 before read 2026-12-16; Bing text INFERRED
-blocker: P-7 MISSING_ACCESS (Nextdoor sign-in); P-3 and P-4 need the owner to approve the exact post with its photo
-next: re-sync Bing Places; the owner approves the two posts with the website images chosen on 2026-12-21
+blocker: P-7 MISSING_ACCESS (Nextdoor sign-in)
+next: re-sync Bing Places; read P-4 as live on 2026-12-28; look at P-3 again on 2026-12-30
 ```
