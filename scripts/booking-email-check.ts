@@ -15,6 +15,7 @@ import { assertTestDatabase } from './test-data/guard';
 import { startFakeProviders } from './test-data/fake-providers';
 import { getPaidBookingEmail } from '../lib/booking-email';
 import { sample } from './booking-email-samples';
+import { TEXT_CONSENT_VERSION, TEXT_CONSENT_WORDING } from '../lib/text-consent';
 
 const PRIVATE_COPIES = 'private-one@example.test, private-two@example.test, not-an-address';
 const STAFF = ['Ryan@PrecisionSewerInspections.com', 'Douglas@PrecisionSewerInspections.com', 'private-one@example.test', 'private-two@example.test'];
@@ -80,6 +81,8 @@ async function main() {
   const { POST: webhook } = await import('../app/api/stripe/webhook/route');
   const { POST: confirm } = await import('../app/api/booking/confirm/route');
   const { isOfferedSlotStart } = await import('../lib/google-calendar');
+  const { stripe } = await import('../lib/stripe');
+  const { compareTextConsent } = await import('../lib/text-consent-record');
   const quiet = process.env.BOOKING_CHECK_VERBOSE !== '1';
   const say = console.log.bind(console);
   if (quiet) { console.log = () => {}; console.error = () => {}; }
@@ -107,8 +110,9 @@ async function main() {
   };
   const request = (path: string, body: string, headers: Record<string, string> = {}) =>
     new NextRequest(`http://localhost:3001${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json', origin: 'http://localhost:3001', ...headers }, body });
+  const VISITOR = '203.0.113.7';
   async function open(body: Record<string, unknown>): Promise<string> {
-    const response = await checkout(request('/api/stripe/checkout', JSON.stringify(body)));
+    const response = await checkout(request('/api/stripe/checkout', JSON.stringify(body), { 'x-forwarded-for': `${VISITOR}, 198.51.100.9` }));
     const result = await response.json();
     assert.equal(response.status, 200, JSON.stringify(result));
     return result.sessionId;
@@ -203,7 +207,7 @@ async function main() {
     const answers = { propertyAccess: longText('gate'), cleanoutLocation: longText('cleanout'), directions: longText('drive'), buyersAgent: longText('buyer'), listingAgent: longText('seller'), referrerName: '<script>alert(1)</script><img src=x onerror=alert(2)>' };
     const id = await open(form('full', {
       ...answers, sewerAccessMethod: answers.cleanoutLocation, customerName: 'O\'Hara & <b>Sons</b>\r\nBcc: other@example.test', howHeardAboutUs: 'home-inspector', occupancy: 'tenant-occupied',
-      serviceType: 'sewer-inspection-toilet', accessMethod: 'toilet-pull', addOns: ['same-day', 'crawl-space', 'cleanout-cap', 'additional-cleanout'], promoCode: 'save10', subscribeNewsletter: true,
+      serviceType: 'sewer-inspection-toilet', accessMethod: 'toilet-pull', addOns: ['same-day', 'crawl-space', 'cleanout-cap', 'additional-cleanout'], promoCode: 'save10', subscribeNewsletter: true, textConsent: true, textConsentVersion: TEXT_CONSENT_VERSION,
     }));
     const { metadata } = fake.sessions.get(id)!;
     assert.ok(Object.keys(metadata).length <= 46, `room must remain for progress fields: ${Object.keys(metadata).length}`);
@@ -216,6 +220,76 @@ async function main() {
     assert.ok(!/[\r\n]/.test(mail.Subject) && mail.To.length === 1);
     assert.equal(entriesFor(id).length, 1);
     assert.ok(Buffer.byteLength(mail.HTML) < 100_000, 'Gmail hides the end of messages over 102 KB');
+  });
+
+  await check('the texts box: a yes is kept with its time and exact words, anything else is never a yes, and the booking goes ahead either way', async () => {
+    const kept = async (label: string, changes: Record<string, unknown>) => {
+      const before = Date.now();
+      const id = await open(form(label, changes));
+      const { metadata } = fake.sessions.get(id)!;
+      fake.pay(id, { deliver: false });
+      assert.equal(await notify(COMPLETED, id), 200);
+      const mail = await expectOneEach(id);
+      assert.ok(!mail.Text.includes('text me about') && !mail.Text.includes('Appointment texts'), 'the staff email is unchanged');
+      const { message } = await prisma.contactSubmission.findFirstOrThrow({ where: { stripeSessionId: id } });
+      return { metadata, message, before };
+    };
+    const yes = await kept('textyes', { textConsent: true, textConsentVersion: TEXT_CONSENT_VERSION });
+    assert.equal(yes.metadata.textConsent, 'yes');
+    const [at, ip, words] = yes.metadata.textConsentRecord.split(' | ');
+    assert.equal(words, TEXT_CONSENT_WORDING); assert.equal(ip, VISITOR);
+    assert.ok(Date.parse(at) >= yes.before && Date.parse(at) <= Date.now(), at);
+    assert.ok(yes.message.includes(`\nAppointment texts: yes (${at} | ${ip} | ${TEXT_CONSENT_WORDING})\n`), yes.message);
+    for (const [label, changes, answer] of [
+      ['textno', { textConsent: false, textConsentVersion: TEXT_CONSENT_VERSION }, 'no'],
+      ['textoldpage', {}, 'not-recorded'],
+      ['textoldwords', { textConsent: true, textConsentVersion: '0000000000000000' }, 'not-recorded'],
+      ['textnoversion', { textConsent: true }, 'not-recorded'],
+      ['textword', { textConsent: 'yes', textConsentVersion: TEXT_CONSENT_VERSION }, 'not-recorded'],
+    ] as const) {
+      const { metadata, message } = await kept(label, changes);
+      assert.equal(metadata.textConsent, answer, label);
+      assert.equal(metadata.textConsentRecord, undefined, label);
+      assert.ok(message.includes(`\nAppointment texts: ${answer}\n`), message);
+    }
+  });
+
+  await check('the permanent record: a yes adds one row, nothing can change or remove it, and a lost database is rebuilt from Stripe', async () => {
+    const sort = <T extends { checkoutId: string }>(rows: T[]) => rows.map(({ checkoutId, ...row }) => ({ checkoutId, ...row })).sort((a, b) => a.checkoutId.localeCompare(b.checkoutId));
+    const rows = async () => sort((await prisma.textConsentRecord.findMany()).map(({ checkoutId, phone, ip, wording, agreedAt }) => ({ checkoutId, phone, ip, wording, agreedAt: agreedAt.toISOString() })));
+    const mine = async (id: string) => (await rows()).filter((row) => row.checkoutId === id);
+    const ticked = { textConsent: true, textConsentVersion: TEXT_CONSENT_VERSION };
+    const id = await open(form('recordyes', ticked));
+    const [at] = fake.sessions.get(id)!.metadata.textConsentRecord.split(' | ');
+    assert.deepEqual(await mine(id), [{ checkoutId: id, phone: '(317) 555-0142', ip: VISITOR, wording: TEXT_CONSENT_WORDING, agreedAt: at }]);
+    for (const answer of [{ ...ticked, textConsent: false }, { textConsent: true }, {}]) assert.deepEqual(await mine(await open(form('recordno', answer))), []);
+    for (const change of ['UPDATE "TextConsentRecord" SET phone = \'x\'', 'DELETE FROM "TextConsentRecord"', 'TRUNCATE "TextConsentRecord"']) {
+      await assert.rejects(prisma.$executeRawUnsafe(change), /can only be added to/, change);
+    }
+    // Eight people agree at once while the table does not exist yet, as on the first day.
+    await prisma.$executeRawUnsafe('DROP TABLE "TextConsentRecord"');
+    const together = await Promise.all(Array.from({ length: 8 }, () => open(form('recordmany', ticked))));
+    for (const each of together) assert.equal((await mine(each)).length, 1);
+    // The database cannot be written: the booking goes ahead and the yes is still on Stripe.
+    const original = prisma.$queryRaw;
+    Object.defineProperty(prisma, '$queryRaw', { configurable: true, value: async () => { throw new Error('made-up database outage'); } });
+    const unsaved = await open(form('recorddown', ticked));
+    Object.defineProperty(prisma, '$queryRaw', { configurable: true, value: original });
+    assert.deepEqual(await mine(unsaved), []);
+    assert.equal(fake.sessions.get(unsaved)!.metadata.textConsent, 'yes');
+    // The whole table is lost. Looking changes nothing; restoring brings back every yes, once, and it is locked again.
+    const all = [...fake.sessions.values()].filter((session) => session.metadata.textConsent === 'yes').map((session) => session.id);
+    assert.deepEqual(await compareTextConsent(prisma, stripe, true).then(({ missing }) => missing.includes(unsaved)), true);
+    const before = await rows();
+    assert.deepEqual(before.map((row) => row.checkoutId), [...all].sort((a, b) => a.localeCompare(b)));
+    await prisma.$executeRawUnsafe('DROP TABLE "TextConsentRecord"');
+    const looked = await compareTextConsent(prisma, stripe, false);
+    assert.deepEqual([looked.onStripe, looked.inDatabase, looked.missing.length, looked.added], [all.length, 0, all.length, 0]);
+    const restored = await compareTextConsent(prisma, stripe, true);
+    assert.equal(restored.added, all.length);
+    assert.deepEqual(await rows(), before);
+    assert.deepEqual(await compareTextConsent(prisma, stripe, true), { onStripe: all.length, inDatabase: all.length, missing: [], added: 0 });
+    await assert.rejects(prisma.$executeRawUnsafe('DELETE FROM "TextConsentRecord"'), /can only be added to/);
   });
 
   await check('the website failed to save the booking: every answer still reaches the email, and the record is rebuilt', async () => {

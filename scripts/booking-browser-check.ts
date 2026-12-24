@@ -14,12 +14,16 @@ import { setTimeout as delay } from 'node:timers/promises';
 import chromium from '@sparticuz/chromium';
 import puppeteer, { type Browser } from 'puppeteer-core';
 import { startFakeProviders } from './test-data/fake-providers';
+import { assertTestDatabase } from './test-data/guard';
+import { TEXT_CONSENT_WORDING } from '../lib/text-consent';
+import { createPrismaClient } from '../lib/prisma-client';
 
 const SITE = 'http://localhost:3001';
 const fingerprint = (value: string) => createHash('sha256').update(value.trim().toLowerCase()).digest('hex').slice(0, 10);
 interface Mail { MessageID: string; ID: string; Subject: string }
 
 async function main() {
+  const prisma = createPrismaClient(assertTestDatabase());
   const pictures = process.env.BOOKING_CHECK_PICTURES;
   if (pictures) mkdirSync(pictures, { recursive: true });
   const fake = await startFakeProviders(Number(process.env.PSI_FAKE_PROVIDER_PORT));
@@ -46,7 +50,7 @@ async function main() {
     // the page would not send its address. This browser can reach this computer only.
     browser = await puppeteer.launch({ executablePath: await chromium.executablePath(), args: ['--no-sandbox', '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE 127.0.0.1'], headless: 'shell' });
 
-    const book = async (label: string, width: number, height: number, thankYou: boolean) => {
+    const book = async (label: string, width: number, height: number, thankYou: boolean, texts: boolean) => {
       const context = await browser!.createBrowserContext();
       const page = await context.newPage();
       page.setDefaultTimeout(20_000);
@@ -84,6 +88,16 @@ async function main() {
       await press('CONTINUE');
       await fill('firstName', 'Casey'); await fill('lastName', label);
       await fill('phone', '(317) 555-0142'); await fill('email', `casey-${label}@example.test`);
+      // The texts box: empty at first, never needed to go on, its words exactly the ones kept, its links working.
+      const texted = () => page.$eval('#textConsent', (element) => (element as HTMLInputElement).checked);
+      assert.equal(await texted(), false, 'the texts box starts empty');
+      assert.equal(await page.$eval('#textConsent', (element) => (element as HTMLInputElement).required), false);
+      assert.ok((await page.$eval('label:has(#textConsent)', (element) => element.textContent!)).includes(TEXT_CONSENT_WORDING));
+      const links = await page.$$eval('div:has(> label #textConsent) a', (items) => items.map((item) => (item as HTMLAnchorElement).href));
+      assert.deepEqual(links, [`${SITE}/texting-terms`, `${SITE}/privacy#texts`]);
+      if (texts) await tick('#textConsent');
+      if (pictures) await (await page.$('div:has(> label #textConsent)'))!.screenshot({ path: join(pictures, `${label}-2-texts-box.png`) as `${string}.png` });
+      await picture('2-details');
       await fill('streetAddress', '200 Browser Lane'); await fill('city', 'Zionsville');
       await fill('directions', 'Blue house past the bridge');
       await press('CONTINUE');
@@ -92,12 +106,17 @@ async function main() {
       await fill('zipCode', '46077');
       await press('CONTINUE');
       await says('Review & Confirm');
+      await says(texts ? 'Appointment texts: Yes, to this number' : 'Appointment texts: No');
       await tick('input[name="agreeToTerms"]'); await tick('input[name="subscribeNewsletter"]');
       await page.evaluate(() => { [...document.querySelectorAll('form label')].find((item) => item.textContent?.includes('Crawl Space Access'))!.querySelector('input')!.click(); });
       await picture('3-review');
       await press('CONFIRM BOOKING');
       await page.waitForSelector('#pay');
       const id = page.url().split('/pay/')[1];
+      assert.equal(fake.sessions.get(id)!.metadata.textConsent, texts ? 'yes' : 'no');
+      assert.equal(Boolean(fake.sessions.get(id)!.metadata.textConsentRecord?.endsWith(TEXT_CONSENT_WORDING)), texts);
+      const kept = await prisma.textConsentRecord.findMany({ where: { checkoutId: id } });
+      assert.deepEqual(kept.map((row) => [row.phone, row.wording]), texts ? [['(317) 555-0142', TEXT_CONSENT_WORDING]] : [], 'the permanent record');
       if (thankYou) {
         await page.click('#pay');
         await says('Appointment confirmed');
@@ -108,6 +127,35 @@ async function main() {
       }
       await check(id, label, time);
       if (thankYou) await context.close();
+    };
+
+    /** A yes is not brought back by reloading, Spanish keeps the English words, and both linked pages say what they must. */
+    const textsPages = async () => {
+      const context = await browser!.createBrowserContext();
+      const page = await context.newPage();
+      page.setDefaultTimeout(20_000);
+      const draft = (value: unknown) => page.evaluate((saved: string) => sessionStorage.setItem('psiBookingDraft', saved), JSON.stringify(value));
+      await page.goto(`${SITE}/contact`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#serviceType');
+      await delay(500);
+      await draft({ textConsent: true, agreeToTerms: true, firstName: 'Casey' });
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#serviceType');
+      await delay(500);
+      const saved = await page.evaluate(() => JSON.parse(sessionStorage.getItem('psiBookingDraft')!));
+      assert.equal(saved.firstName, 'Casey'); assert.equal(saved.textConsent, false, 'a reload never brings a yes back');
+      for (const [width, height, name] of [[393, 852, 'phone'], [820, 1180, 'tablet'], [1440, 900, 'desktop']] as const) {
+        await page.setViewport({ width, height });
+        for (const path of ['/texting-terms', '/privacy#texts']) {
+          await page.goto(`${SITE}${path}`, { waitUntil: 'domcontentloaded' });
+          const text = (await page.evaluate(() => document.querySelector('main')!.textContent!)).replace(/\s+/g, ' ');
+          for (const part of ['Reply STOP', 'We do not sell or share your mobile number', ...(path === '/texting-terms' ? [TEXT_CONSENT_WORDING, 'Reply HELP', 'Message and data rates may apply', 'Message frequency varies'] : [])]) assert.ok(text.includes(part), `${path} is missing "${part}"`);
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${path} scrolls sideways at ${width}`);
+          if (pictures) await page.screenshot({ path: join(pictures, `Terms-${name}${path.replace(/[^a-z]+/g, '-')}.png`) as `${string}.png`, fullPage: true });
+        }
+      }
+      await context.close();
+      console.log('ok    texts: a reload never restores a yes; the texting terms and privacy pages read right at three sizes');
     };
 
     const check = async (id: string, label: string, time: string) => {
@@ -134,9 +182,10 @@ async function main() {
       console.log(`ok    ${label}: booked through the page at ${time}, one calendar entry, one complete email per address`);
     };
 
-    await book('Phone', 393, 852, true);
-    await book('Desktop', 1440, 900, true);
-    await book('Closedbrowser', 820, 1180, false);
+    await book('Phone', 393, 852, true, true);
+    await book('Desktop', 1440, 900, true, false);
+    await book('Closedbrowser', 820, 1180, false, true);
+    await textsPages();
     assert.ok(fake.deliveries.every((item) => item.status === 200), JSON.stringify(fake.deliveries));
     console.log('booking-browser-check: PASS');
   } finally {

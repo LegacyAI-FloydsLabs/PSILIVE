@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { path: '/videos', changeFrequency: 'monthly' as const, priority: 0.7 },
       { path: '/support', changeFrequency: 'yearly' as const, priority: 0.4 },
       { path: '/privacy', changeFrequency: 'yearly' as const, priority: 0.3 },
+      { path: '/texting-terms', changeFrequency: 'yearly' as const, priority: 0.2 },
     ] as const
   ).map((r) => ({
     url: `${baseUrl}${r.path}`,

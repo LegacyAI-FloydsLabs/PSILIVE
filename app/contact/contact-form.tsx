@@ -9,6 +9,7 @@ import { getPromoDiscount } from '@/components/promo-banner'
 import { ADD_ON_OPTIONS, AddOnId, calculateCheckoutPricing, formatCents, SERVICE_OPTIONS, ServiceType } from '@/lib/checkout-pricing'
 import { ANSWER_LIMIT, HOW_HEARD_OPTIONS, OCCUPANCY_OPTIONS, accessVerificationCopy, isValidBookingPhone, isValidZip } from '@/lib/booking-answers'
 import { COMPANY_INFO } from '@/lib/constants'
+import { TEXTING_TERMS_PATH, TEXTS_HAVE_STARTED, TEXTS_NOT_STARTED_NOTE, TEXT_CONSENT_SPANISH, TEXT_CONSENT_VERSION, TEXT_CONSENT_WORDING } from '@/lib/text-consent'
 import { useLeadCapture } from '@/hooks/use-lead-capture'
 import { T, useDiversity } from '@/components/diversity/diversity-provider'
 
@@ -73,6 +74,7 @@ export default function ContactForm() {
     firstName: '',
     lastName: '',
     phone: '',
+    textConsent: false,
     email: '',
     streetAddress: '',
     city: 'INDIANAPOLIS',
@@ -86,7 +88,7 @@ export default function ContactForm() {
   })
 
   const { captureField, markConverted } = useLeadCapture('booking-form')
-  const { t } = useDiversity()
+  const { t, locale } = useDiversity()
   const [isCheckingOut, setIsCheckingOut] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [promoDiscount, setPromoDiscount] = useState<{ code: string; amount: number } | null>(null)
@@ -118,13 +120,15 @@ export default function ContactForm() {
       ...prev,
       ...savedDraft,
       agreeToTerms: false,
+      // A yes to texts is given on the page in front of the client, never brought back from a draft.
+      textConsent: false,
       promoCode: discount?.code || savedDraft.promoCode || prev.promoCode,
     }))
   }, [])
 
   useEffect(() => {
     try {
-      sessionStorage.setItem('psiBookingDraft', JSON.stringify({ ...formData, agreeToTerms: false }))
+      sessionStorage.setItem('psiBookingDraft', JSON.stringify({ ...formData, agreeToTerms: false, textConsent: false }))
     } catch {
       // Draft persistence is best-effort; checkout must continue even if storage is unavailable.
     }
@@ -363,6 +367,8 @@ export default function ContactForm() {
           propertyZip: normalizeInput(formData.zipCode),
           agreeToTerms: formData.agreeToTerms,
           subscribeNewsletter: formData.subscribeNewsletter,
+          textConsent: formData.textConsent,
+          textConsentVersion: TEXT_CONSENT_VERSION,
         }),
       })
       const result = await response.json()
@@ -726,6 +732,20 @@ export default function ContactForm() {
                 <input id="email" type="email" name="email" value={formData.email} onChange={handleChange} onBlur={handleLeadBlur} className="form-input" required autoComplete="email" />
               </div>
             </div>
+            {/* Optional and empty. The English words stay on the page in every language because they are the words kept. */}
+            <div className="mt-4 p-4 border border-gray-200 rounded-lg text-sm text-gray-700">
+              <p className="font-semibold text-gray-900 mb-2"><T>Appointment texts (optional)</T></p>
+              <label className="flex items-start gap-3 cursor-pointer">
+                <input id="textConsent" type="checkbox" name="textConsent" checked={formData.textConsent} onChange={handleChange} aria-describedby={locale === 'es' ? 'textConsentSpanish' : undefined} className="w-5 h-5 shrink-0 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500 mt-0.5" />
+                <span lang="en" translate="no">{TEXT_CONSENT_WORDING}</span>
+              </label>
+              {locale === 'es' && <p id="textConsentSpanish" lang="es" className="mt-2 ml-8">{TEXT_CONSENT_SPANISH}</p>}
+              {!TEXTS_HAVE_STARTED && <p className="mt-2 ml-8"><T>{TEXTS_NOT_STARTED_NOTE}</T></p>}
+              <p className="mt-2 ml-8 flex flex-wrap gap-x-4 gap-y-1">
+                <a href={TEXTING_TERMS_PATH} target="_blank" rel="noopener" className="text-primary-600 underline underline-offset-2"><T>Texting terms</T></a>
+                <a href="/privacy#texts" target="_blank" rel="noopener" className="text-primary-600 underline underline-offset-2"><T>Privacy Policy</T></a>
+              </p>
+            </div>
           </div>
 
           {/* Service Address */}
@@ -811,6 +831,7 @@ export default function ContactForm() {
               <div className="space-y-1 text-sm">
                 <div className="font-semibold">{formData.firstName} {formData.lastName}</div>
                 <div><span className="text-gray-500"><T>Phone:</T></span> {formData.phone}</div>
+                <div><span className="text-gray-500"><T>Appointment texts:</T></span> {formData.textConsent ? <T>Yes, to this number</T> : <T>No</T>}</div>
                 <div><span className="text-gray-500"><T>Email:</T></span> {formData.email}</div>
                 <div className="pt-2"><span className="text-gray-500"><T>Billing Address:</T></span><br />{formData.streetAddress}<br />{formData.city}, {formData.state} {formData.zipCode}</div>
               </div>

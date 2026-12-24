@@ -40,6 +40,18 @@ model ContactSubmission {
   updatedAt         DateTime @updatedAt
 }
 
+// Every yes to appointment texts, as it happened. Rows are only ever added: the website
+// creates this table and the rule that refuses changes itself (lib/text-consent-record.ts).
+model TextConsentRecord {
+  id         BigInt   @id @default(autoincrement())
+  checkoutId String   @unique
+  phone      String
+  ip         String
+  wording    String
+  agreedAt   DateTime @db.Timestamptz(3)
+  recordedAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
 model ChatConversation {
   id        String   @id @default(cuid())
   sessionId String
