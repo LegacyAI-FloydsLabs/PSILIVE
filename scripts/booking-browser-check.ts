@@ -12,9 +12,10 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import chromium from '@sparticuz/chromium';
-import puppeteer, { type Browser } from 'puppeteer-core';
+import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 import { startFakeProviders } from './test-data/fake-providers';
 import { assertTestDatabase } from './test-data/guard';
+import { measureLabels } from './test-data/label-contrast';
 import { TEXT_CONSENT_WORDING } from '../lib/text-consent';
 import { createPrismaClient } from '../lib/prisma-client';
 
@@ -50,6 +51,20 @@ async function main() {
     // the page would not send its address. This browser can reach this computer only.
     browser = await puppeteer.launch({ executablePath: await chromium.executablePath(), args: ['--no-sandbox', '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost , EXCLUDE 127.0.0.1'], headless: 'shell' });
 
+    const faint: string[] = [];
+    let labels = 0;
+    /** Every label on this form can be read, in the light and the dark look; pictures of both when asked. */
+    const readable = async (page: Page, where: string) => {
+      const result = await measureLabels(page, async (look) => {
+        if (!pictures) return;
+        const forms = await page.$$('form:has(label)');
+        await forms[forms.length - 1].screenshot({ path: join(pictures, `Labels-${where.replace(/[^a-z0-9]+/gi, '-')}-${look}.png`) as `${string}.png` });
+      });
+      labels += result.count;
+      if (!result.count) faint.push(`${where}: no labels found`);
+      faint.push(...result.faint.map((item) => `${where}, ${item.look}: "${item.label}" ${item.contrast}`));
+    };
+
     const book = async (label: string, width: number, height: number, thankYou: boolean, texts: boolean) => {
       const context = await browser!.createBrowserContext();
       const page = await context.newPage();
@@ -81,6 +96,7 @@ async function main() {
       await fill('promoCode', 'SAVE10');
       await tick('input[name="accessVerified"]');
       await picture('1-job');
+      await readable(page, `${label} booking 1-job`);
       await press('CONTINUE');
       const slot = await page.waitForSelector('::-p-xpath(//form//button[not(@disabled) and (contains(., "AM -") or contains(., "PM -"))])');
       const time = await slot!.evaluate((element) => { (element as HTMLElement).click(); return element.textContent!.trim(); });
@@ -98,6 +114,7 @@ async function main() {
       if (texts) await tick('#textConsent');
       if (pictures) await (await page.$('div:has(> label #textConsent)'))!.screenshot({ path: join(pictures, `${label}-2-texts-box.png`) as `${string}.png` });
       await picture('2-details');
+      await readable(page, `${label} booking 2-details`);
       await fill('streetAddress', '200 Browser Lane'); await fill('city', 'Zionsville');
       await fill('directions', 'Blue house past the bridge');
       await press('CONTINUE');
@@ -110,6 +127,7 @@ async function main() {
       await tick('input[name="agreeToTerms"]'); await tick('input[name="subscribeNewsletter"]');
       await page.evaluate(() => { [...document.querySelectorAll('form label')].find((item) => item.textContent?.includes('Crawl Space Access'))!.querySelector('input')!.click(); });
       await picture('3-review');
+      await readable(page, `${label} booking 3-review`);
       await press('CONFIRM BOOKING');
       await page.waitForSelector('#pay');
       const id = page.url().split('/pay/')[1];
@@ -158,6 +176,23 @@ async function main() {
       console.log('ok    texts: a reload never restores a yes; the texting terms and privacy pages read right at three sizes');
     };
 
+    /** The other forms a visitor can fill in. Nothing is typed or sent. */
+    const otherForms = async () => {
+      const context = await browser!.createBrowserContext();
+      const page = await context.newPage();
+      page.setDefaultTimeout(20_000);
+      for (const [width, height, name] of [[393, 852, 'phone'], [820, 1180, 'tablet'], [1440, 900, 'desktop']] as const) {
+        await page.setViewport({ width, height });
+        for (const path of ['/locating', '/video-review', '/realtors']) {
+          await page.goto(`${SITE}${path}`, { waitUntil: 'domcontentloaded' });
+          await page.waitForSelector('form label');
+          await delay(500);
+          await readable(page, `${name} ${path.slice(1)}`);
+        }
+      }
+      await context.close();
+    };
+
     const check = async (id: string, label: string, time: string) => {
       let mine: Mail[] = [];
       for (let attempt = 0; attempt < 40; attempt++) {
@@ -186,6 +221,9 @@ async function main() {
     await book('Desktop', 1440, 900, true, false);
     await book('Closedbrowser', 820, 1180, false, true);
     await textsPages();
+    await otherForms();
+    assert.deepEqual(faint, [], `labels too faint to read:\n${faint.join('\n')}`);
+    console.log(`ok    labels: ${labels} label texts readable, light and dark, on the booking, locating, video review and realtor forms`);
     assert.ok(fake.deliveries.every((item) => item.status === 200), JSON.stringify(fake.deliveries));
     console.log('booking-browser-check: PASS');
   } finally {
