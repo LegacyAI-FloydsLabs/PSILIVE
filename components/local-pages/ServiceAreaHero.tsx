@@ -9,6 +9,7 @@ import { T, useDiversity } from '@/components/diversity/diversity-provider'
 import { MapPin, Clock, DollarSign } from 'lucide-react'
 
 interface ServiceAreaHeroProps {
+  indianapolis?: boolean
   cityName: string
   state: string
   description?: string | null
@@ -23,6 +24,7 @@ const trustBadges = [
 ]
 
 export default function ServiceAreaHero({
+  indianapolis = false,
   cityName,
   state,
   description,
@@ -40,7 +42,7 @@ export default function ServiceAreaHero({
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={indianapolis ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -48,17 +50,34 @@ export default function ServiceAreaHero({
               {cityName}, {state} <T>Sewer Experts</T>
             </span>
             
-            <h1 className="text-hero text-white mb-6">
-              <T>Professional Sewer Inspection in</T> <span className="text-accent-400">{cityName}</span>
-            </h1>
-            
-            <p className="text-xl text-primary-200 mb-4">
-              <T>Clear evidence for your next decision.</T>
-            </p>
-            
-            <p className="text-lg text-primary-200 mb-8 max-w-lg">
-              {description || <><T>Expert sewer camera inspections serving</T> {cityName} <T>and surrounding communities. HD video reports with honest answers.</T></>}
-            </p>
+            {indianapolis ? (
+              <>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl text-white font-bold leading-tight mb-5">
+                  <T>Sewer Camera Inspection in</T> <span className="text-accent-400">Indianapolis</span>
+                </h1>
+                <p className="text-lg text-primary-100 mb-5 max-w-xl">
+                  <T>See how far the camera traveled, what it found and where it had to stop. You get HD video and written findings for the lines we could inspect.</T>
+                </p>
+                <div className="mb-7 flex flex-wrap gap-x-6 gap-y-3 font-semibold text-white underline underline-offset-4">
+                  <a href="#home-scope"><T>Buying a home?</T></a>
+                  <a href="#commercial-scope"><T>Managing a commercial property?</T></a>
+                </div>
+              </>
+            ) : (
+              <>
+                <h1 className="text-hero text-white mb-6">
+                  <T>Professional Sewer Inspection in</T> <span className="text-accent-400">{cityName}</span>
+                </h1>
+
+                <p className="text-xl text-primary-200 mb-4">
+                  <T>Clear evidence for your next decision.</T>
+                </p>
+
+                <p className="text-lg text-primary-200 mb-8 max-w-lg">
+                  {description || <><T>Expert sewer camera inspections serving</T> {cityName} <T>and surrounding communities. HD video reports with honest answers.</T></>}
+                </p>
+              </>
+            )}
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 mb-10">

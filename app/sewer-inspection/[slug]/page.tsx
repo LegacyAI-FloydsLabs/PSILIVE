@@ -1,3 +1,4 @@
+import { getServiceOption } from '@/lib/checkout-pricing'
 import { pageMetadata, serviceAreaDescription } from '@/lib/page-metadata'
 // ============================================================================
 // Dynamic Service Area Page
@@ -90,6 +91,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!area) {
     return { title: 'Service Area Not Found' };
+  }
+
+  if (slug === 'indianapolis-in') {
+    const price = getServiceOption('sewer-inspection').amountCents / 100;
+    return pageMetadata(
+      '/sewer-inspection/indianapolis-in',
+      'Indianapolis Sewer Camera Inspection for Homes & Businesses',
+      `See a sample sewer scope report and inspection video. Standard cleanout access starts at $${price}. Compare home and commercial inspection options in Indianapolis.`,
+    );
   }
 
   return pageMetadata(

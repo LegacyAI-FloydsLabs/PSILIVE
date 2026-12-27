@@ -5,6 +5,8 @@
 
 import { ServiceArea, ServiceOffering, FAQ, TechnicianProfile } from '@prisma/client';
 import { generateLandingPageSchema, getJsonLdScript } from '@/lib/schema/markup';
+import { getServiceOption } from '@/lib/checkout-pricing';
+import Link from 'next/link';
 import ServiceAreaHero from '@/components/local-pages/ServiceAreaHero';
 import ServiceCard from '@/components/local-pages/ServiceCard';
 import FAQAccordion from '@/components/local-pages/FAQAccordion';
@@ -127,6 +129,7 @@ export default function ServiceAreaPage({
       <div className="min-h-screen">
         {/* Hero Section - matches homepage HeroSection styling */}
         <ServiceAreaHero
+          indianapolis={area.slug === 'indianapolis-in'}
           cityName={area.name}
           state={area.state}
           description={area.description}
@@ -171,7 +174,9 @@ export default function ServiceAreaPage({
           </div>
         </section>
 
-        {LOCAL_INSPECTION_CONTENT[area.slug] && <section className="py-12 bg-white"><div className="max-w-4xl mx-auto px-4"><h2 className="text-3xl font-bold mb-5">{LOCAL_INSPECTION_CONTENT[area.slug].title}</h2><p className="text-lg text-gray-700 mb-4">{LOCAL_INSPECTION_CONTENT[area.slug].intro}</p><p className="text-lg text-gray-700">{LOCAL_INSPECTION_CONTENT[area.slug].preparation}</p><p className="mt-5 font-medium">We confirm the exact address, available access and appointment before scheduling.</p></div></section>}
+        {area.slug === 'indianapolis-in' ? <IndianapolisScope /> : (
+          LOCAL_INSPECTION_CONTENT[area.slug] && <section className="py-12 bg-white"><div className="max-w-4xl mx-auto px-4"><h2 className="text-3xl font-bold mb-5">{LOCAL_INSPECTION_CONTENT[area.slug].title}</h2><p className="text-lg text-gray-700 mb-4">{LOCAL_INSPECTION_CONTENT[area.slug].intro}</p><p className="text-lg text-gray-700">{LOCAL_INSPECTION_CONTENT[area.slug].preparation}</p><p className="mt-5 font-medium">We confirm the exact address, available access and appointment before scheduling.</p></div></section>
+        )}
         <InspectionServiceIntro />
 
         {/* Services Section */}
@@ -362,5 +367,40 @@ export default function ServiceAreaPage({
         </section>
       </div>
     </>
+  );
+}
+
+function IndianapolisScope() {
+  const price = getServiceOption('sewer-inspection').amountCents / 100;
+  const link = 'font-semibold underline underline-offset-4';
+  return (
+    <section className="py-12 bg-white text-gray-900">
+      <div className="max-w-5xl mx-auto px-4">
+        <div className="grid md:grid-cols-2 gap-9 md:gap-12 text-lg leading-relaxed">
+          <div id="home-scope" className="scroll-mt-32 space-y-4">
+            <h2 className="text-2xl font-bold"><T>A sewer scope before closing</T></h2>
+            <p><T>{`A standard sewer scope starts at $${price} with a usable cleanout. Ask the seller or agent where the cleanout is and who can let us in. Share your inspection deadline before you choose a time.`}</T></p>
+            <p><T>If the access point is missing or blocked, we explain the alternatives and any extra charge before you decide.</T></p>
+            <p><Link className={link} href="/pricing"><T>Compare access costs</T></Link></p>
+            <p><Link className={link} href="/realtors"><T>Coordinate with your agent</T></Link></p>
+          </div>
+          <div id="commercial-scope" className="scroll-mt-32 space-y-4">
+            <h2 className="text-2xl font-bold"><T>Commercial sewer camera inspection</T></h2>
+            <p><T>For an Indianapolis business or multi-unit building, tell us which units share a line, how many cleanouts you can reach and when we can enter. If you’re unsure, start with the address and the problem.</T></p>
+            <p><T>We quote commercial work separately. Agree on the lines to inspect before the visit. The findings identify each inspected line and any sections we couldn’t reach.</T></p>
+            <p><Link className={link} href="/services#commercial"><T>Review commercial inspection options</T></Link></p>
+          </div>
+        </div>
+        <div className="mt-10 border-t border-gray-300 pt-8 space-y-4 text-lg leading-relaxed">
+          <h2 className="text-2xl font-bold"><T>How to read a sewer lateral inspection</T></h2>
+          <p><T>The lateral is the pipe that carries wastewater from the building toward the public sewer. In our fictional sample report, the inspector saw roots about 48 feet from the cleanout. The camera continued to the public connection at about 96 feet.</T></p>
+          <p><T>Look for both distances. Where the camera saw a problem and where it stopped can be different. If it stops early, the condition of the pipe beyond that point remains unknown.</T></p>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <a className={link} href="/reports/psi-sample-report-demo-v1.pdf"><T>Read the sample report (PDF)</T></a>
+            <Link className={link} href="/videos/root-intrusion-sewer-camera"><T>Watch a separate 15-second root intrusion video</T></Link>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
