@@ -39,7 +39,7 @@ Push branches and open pull requests to `main`. No permission to merge, to chang
 Posts and the owner's own platform (2026-12-23): "I approve P3 and P4. Post them." Then: stop scripting the browser and use the `google-auth` platform on the owner's server; the analytics connector's trial is ending and the owner is building a platform that does the same work without it; "turn on the posting API in your Google Cloud project and add the posting command to google-auth on inference", and turn on everything else needed at the same time.
 
 ## Remaining work
-- R12, added 2026-12-23: P-3 is live. P-4 is held by Google for 2026-12-28 9:00 AM Eastern; read it as live that morning and add its `CHANGE-LOG.md` row. Look at P-3 again on 2026-12-30 and P-4 on 2027-01-04. Run the Search Console checks the audit could not (F-7); the property is readable through `google-auth`. That tool's Google sign-in lapses every 7 days; the owner renews it (next before 2026-12-27 2:54 PM EST). A lapse does not stop P-4, which Google holds.
+- R12, added 2026-12-23: P-3 is live. P-4 went live on 2026-12-28 at 9:00 AM Eastern (read back 9:25 AM EST; row added to `CHANGE-LOG.md`). Look at P-3 again on 2026-12-30 and P-4 on 2027-01-04. Run the Search Console checks the audit could not (F-7); the property is readable through `google-auth`. That tool's Google sign-in lapses every 7 days. It was renewed on 2026-12-27 at 2:26 PM EST by the assistant, on the owner's instruction, through Chrome on the owner's Mac; the next renewal is due before 2027-01-03 2:26 PM EST.
 - R4: closed as not needed, 2026-12-23. Search Console holds a Domain property for the site, verified by DNS, so no `GOOGLE_SITE_VERIFICATION` code is required. (IndexNow sent 2026-12-17; Bing tag live and Bing Webmaster Tools verified 2026-12-20.)
 - R11: a labelled test on 2026-12-20 delivered the staff copy to the owner's inbox; the second address's delivery is for its holder to confirm. The test record can be deleted in the admin.
 - R12: P-1 and P-2 were approved and applied on 2026-12-20 and both were accepted by Google (read back on a fresh load). P-3 and P-4 were approved on 2026-12-23 (see the line above). Packets P-6 and P-7 in `docs/marketing/change-packets-2026-12-20.md` wait for the owner. Bing Places still to be re-synced after P-1. Look-again dates are in `docs/marketing/CHANGE-LOG.md` (first: 2027-01-01).
@@ -52,14 +52,14 @@ Posts and the owner's own platform (2026-12-23): "I approve P3 and P4. Post them
 Cleared 2026-12-23: the two Search Console blockers. The property exists and is readable (see `docs/marketing/BUSINESS-PROFILE.md`, connection table).
 
 ## Next action
-Owner: renew the `google-auth` sign-in before 2026-12-27 2:54 PM EST. Assistant: read P-4 as live on 2026-12-28; run the Search Console checks (F-7); re-sync Bing Places; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.
+Assistant: renew the `google-auth` sign-in before 2027-01-03 2:26 PM EST; look at P-3 again on 2026-12-30 and P-4 on 2027-01-04; run the Search Console checks (F-7); re-sync Bing Places; check Bing Places for Published about 2027-01-01 and Bing Webmaster Tools coverage after 2026-12-27.
 
 ## What could not be verified
 - Why AI assistants recommend the site (no referral or citation data reachable).
 - Whether Bing indexes the site (Bing Webmaster Tools is now verified; data takes days to appear).
 - Apple Maps and Indiana Secretary of State records. (The Google Business Profile was read on 2026-12-20.)
 - Delivery of the staff copy to the second staff address (the first was seen on 2026-12-20).
-- Search rankings, queries and click-through per page and per query. Search Console became readable on 2026-12-23 and gave site totals only (30 clicks, 6,270 impressions, average position 31.4 for 2026-11-23 to 2026-12-20); the breakdowns have not been read. Google's written answer to the API access request of 2026-12-23 (the services answer; no reply had arrived). Whether P-4 publishes on 2026-12-28. The split of profile interactions by type and the profile's services list (the panels did not open).
+- Search rankings, queries and click-through per page and per query. Search Console became readable on 2026-12-23 and gave site totals only (30 clicks, 6,270 impressions, average position 31.4 for 2026-11-23 to 2026-12-20); the breakdowns have not been read. Google's written answer to the API access request of 2026-12-23 (the services answer; no reply had arrived). (P-4 published on 2026-12-28 as scheduled.) The split of profile interactions by type and the profile's services list (the panels did not open).
 - The Codex security review result for PR #33 (never reported), and for the final commits of PRs #35 and #36.
 - Each pictured person's permission (owner's responsibility; the owner merged PR #36).
 - Fleet room briefing on `inference` (not reachable from this cloud container).

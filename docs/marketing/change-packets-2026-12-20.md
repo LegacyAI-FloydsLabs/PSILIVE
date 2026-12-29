@@ -9,7 +9,7 @@ Google rules relied on are from the packages' `shared/GOOGLE-FACTS.md` (each che
 | P-1 | F-1 | Google Business Profile, description | Applied 2026-12-20; Google accepted it (read back) |
 | P-2 | F-6 | Google Business Profile, website link | Applied 2026-12-20; Google accepted it (read back) |
 | P-3 | F-10 | Google Business Profile, post (home buyers) | Approved and published 2026-12-23; Google reports it live (read back) |
-| P-4 | F-10 | Google Business Profile, post (second opinion) | Approved 2026-12-23; held by Google for 2026-12-28 9:00 AM Eastern (read back as scheduled) |
+| P-4 | F-10 | Google Business Profile, post (second opinion) | Approved 2026-12-23; published by Google 2026-12-28 9:00 AM Eastern; Google reports it live (read back) |
 | P-5 | F-2 | Hours on the profile and the site | Verified: profile already correct; site released in PR #44 |
 | P-6 | F-4, F-5 | Site titles | Draft complete, held until 2027-01-13 |
 | P-7 | F-3 | Nextdoor listing, address and hours | Draft complete, needs the owner's sign-in |
@@ -95,8 +95,10 @@ scheduled_for: 2026-12-28 9:00 AM Eastern. Brought forward from one week after P
 scheduled_through: the owner's own Google access tool (`gbp-post`), 2026-12-23 1:56 PM EST. Google holds the post until its time; the earlier copy in the analytics connector was cancelled the same minute, so one copy exists
 read_back: 2026-12-23 1:57 PM EST, from Google's posts list: scheduled for 2026-12-28 14:00 UTC, with this text, the Learn more button, this link and one photo
 measure_to_watch: sessions with this campaign tag; second-opinion requests in the following 7 days
+published: 2026-12-28 9:00 AM Eastern, by Google at the scheduled time
+read_back_live: 2026-12-28 9:25 AM EST, from Google's posts list: live, one copy, with this text, the Learn more button, this link and one photo
 look_again_on: 2027-01-04
-state: Scheduled (becomes a `CHANGE-LOG.md` row when Google reports it live)
+state: Applied
 ```
 
 241 characters. Facts: `/video-review`. Two posts a week apart, not a batch.
@@ -196,5 +198,5 @@ state: Draft complete
 deliverable: docs/marketing/change-packets-2026-12-20.md
 evidence: before values PROBED 2026-12-20 (profile, signed in; live site); P-7 before read 2026-12-16; Bing text INFERRED
 blocker: P-7 MISSING_ACCESS (Nextdoor sign-in)
-next: re-sync Bing Places; read P-4 as live on 2026-12-28; look at P-3 again on 2026-12-30
+next: re-sync Bing Places; look at P-3 again on 2026-12-30 and P-4 on 2027-01-04
 ```
