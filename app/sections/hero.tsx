@@ -34,11 +34,11 @@ export default function HeroSection() {
             </span>
             
             <h1>
-              <T>Clear answers.</T> <em><T>A clearer way forward.</T></em>
+              <T>Independent Sewer Camera Inspections</T> <em><T>in Indianapolis &amp; Central Indiana</T></em>
             </h1>
             
             <p className="price-line">
-              <T>Video evidence. Clear reporting. Your next step.</T>
+              <T>Clear answers. A clearer way forward.</T>
             </p>
             
             <p className="lede-dark">
