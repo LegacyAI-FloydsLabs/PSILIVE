@@ -40,6 +40,11 @@ export default function ResourcesPage() {
         </section>
 
         {/* Blog Posts Grid */}
+        <aside className="bg-gray-50 px-4 py-8 text-center">
+          <a className="text-primary-700 font-semibold underline underline-offset-4" href="https://thespray.precisionsewerinspections.com/">
+            <T>Read The Spray for sewer camera tips and inspection examples</T>
+          </a>
+        </aside>
         <section className="section-padding bg-white">
           <div className="max-w-7xl mx-auto">
             {posts?.length === 0 ? (

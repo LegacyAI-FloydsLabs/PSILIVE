@@ -392,12 +392,18 @@ function IndianapolisScope() {
           </div>
         </div>
         <div className="mt-10 border-t border-gray-300 pt-8 space-y-4 text-lg leading-relaxed">
+          <h2 className="text-2xl font-bold"><T>What roots look like on a sewer camera</T></h2>
+          <p><T>About five seconds into this PSI inspection clip, the camera turns from an orange-stained pipe wall to a mass of pale roots inside the line. The clip shows where roots entered the camera’s view. It cannot tell you how much of the line is affected or whether the pipe needs replacement.</T></p>
+          <div className="flex flex-wrap gap-x-8 gap-y-3">
+            <Link className={link} href="/videos/root-intrusion-sewer-camera"><T>Watch the 15-second inspection clip</T></Link>
+            <Link className={link} href="/pricing"><T>See inspection pricing</T></Link>
+            <Link className={link} href="/contact"><T>Book an Indianapolis inspection</T></Link>
+          </div>
           <h2 className="text-2xl font-bold"><T>How to read a sewer lateral inspection</T></h2>
           <p><T>The lateral is the pipe that carries wastewater from the building toward the public sewer. In our fictional sample report, the inspector saw roots about 48 feet from the cleanout. The camera continued to the public connection at about 96 feet.</T></p>
           <p><T>Look for both distances. Where the camera saw a problem and where it stopped can be different. If it stops early, the condition of the pipe beyond that point remains unknown.</T></p>
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             <a className={link} href="/reports/psi-sample-report-demo-v1.pdf"><T>Read the sample report (PDF)</T></a>
-            <Link className={link} href="/videos/root-intrusion-sewer-camera"><T>Watch a separate 15-second root intrusion video</T></Link>
           </div>
         </div>
       </div>

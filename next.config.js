@@ -8,6 +8,13 @@ const nextConfig = {
 		ignoreBuildErrors: false,
 	},
 	images: { unoptimized: true },
+	async redirects() {
+		return [{
+			source: "/services/commercial-sewer-inspection",
+			destination: "/services#commercial",
+			permanent: true,
+		}];
+	},
 	webpack: (config, { isServer }) => {
 		if (!isServer) {
 			config.output.filename = "static/chunks/[name]-[contenthash:8].js";
